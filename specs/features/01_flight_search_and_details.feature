@@ -19,6 +19,12 @@ Feature: Find a flight on the airport board
     When I search for Barc, Madrid Iberia or IB 0398
     Then the board searches all word prefixes or the exact carrier and number as appropriate
 
+  @happy_path @FS30 @testLiveSearchDisplaysReportedOperation
+  Scenario: Find an operation reported by the public board
+    Given the public board is online and contains a current operation
+    When I search the shipping app for that service number
+    Then I can open a reported occurrence and read its route and scheduled time
+
   @sad_path @FS04 @testRetryAfterUnavailableBoard
   Scenario: Recover from an unavailable board
     Given a search has failed

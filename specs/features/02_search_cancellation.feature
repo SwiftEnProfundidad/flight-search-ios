@@ -7,6 +7,12 @@ Feature: Change a search in progress
     When less than 300 milliseconds elapse between edits
     Then only the final input is sent once it settles
 
+  @happy_path @FS31 @testCancellingSearchStopsURLSession
+  Scenario: Release a live HTTP request when the passenger changes searches
+    Given URLSession has started a flight board request
+    When its caller cancels during the transfer
+    Then the transport is stopped and the caller receives cancellation
+
   @sad_path @FS05 @testSupersededResponsesCannotPublish
   Scenario: Ignore an obsolete success or failure
     Given a search is running
