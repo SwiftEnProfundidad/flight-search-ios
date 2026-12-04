@@ -1,6 +1,6 @@
 # Verification history
 
-Five English Gherkin files contain 37 acceptance scenarios. They link to 48 XCTest methods in both directions. The normal Xcode scheme runs 41 unit tests and six simulator UI tests. A separate scheme runs the public-provider UI journey. The main simulator run used an iPhone 17 Pro on iOS 26.2 with Xcode 26.3.
+The six English Gherkin files cover passenger behavior and delivery validation. Xcode enumerates the enabled tests in the normal and live schemes. SwiftPM enumerates the host-only tooling tests. The original delivery at `4ffed39` contained 37 scenarios and 48 XCTest methods.
 
 ## Behavior-driven increments
 
@@ -42,6 +42,28 @@ Cache and presentation tests share typed `makeSUT` factories. Owned actors, mode
 The paging refactor in `c90d1d4` moved the append-or-replace decision to PageChange. Factory refactors in `4a82e6a`, `744f900`, `118b000` and `c332b1b` passed their suites. The boundary checks in `6dec9b0` verified existing behavior, including a mixed-language device and a continuation expiring during transfer.
 
 The live journey exposed a wire mismatch. The public dataset supplied the terminal as an integer, while the initial sample used a string. The focused regression at `327c059` reproduced the missing flight. Commit `694b6ab` passed both the regression and the real journey.
+
+## Code review regressions
+
+The review scenarios and amended acceptance criteria were committed in `f1c9509`. The table identifies the red input and the check that exercises the corrected behavior. The negative controls ran in separate checkouts.
+
+| Behavior | Red observation | Passing behavior |
+| --- | --- | --- |
+| City spelling | París used a different query and cache key from Paris | Both spellings send one `paris:*` request |
+| Airport status | Three known values appeared untranslated | NOT FINAL, FINAL and EARLY follow the detail language |
+| Board shrinkage | A continuation reported 49 after 50 visible flights | Fetching offset zero replaces both the visible rows and the total |
+| Caller cancellation | The active search and footer stayed busy | The search returns to idle and pagination can retry the same cursor |
+| Cache ownership | Expired payloads survived other reads and the default HTTP configuration retained a URL cache | Reads release expired snapshots and the shipping session bypasses HTTP caching |
+| Sample transport | Looking up IB0412 returned IB0398 | Both the carrier and exact flight number must match |
+| Public provider sampling | An incomplete record invalidated the entire sample | Independently usable records can be selected from a mixed page |
+| HTTP error | Removing the status check accepted a 503 with a valid success payload | The adapter test distinguishes HTTP, envelope and JSON failures |
+| Typing interval | Removing the pre-search cancellation check sent an extra query | The recording repository completes both calls and the test fails promptly |
+| URLSession cancellation | Breaking cancellation propagation left the transfer running | The test fails at its deadline and closes its session |
+| Large text | A single-line value preserved the accessibility string while clipping the visible name | The simulator test checks both VoiceOver and text recognized in the rendered field |
+| Test discovery | Removing a source from the build phase left its test in the source tree | Both Xcode schemes enumerate enabled tests and validation reports the missing method |
+| Simulator selection | A booted iOS 16 device outranked a compatible device | Scheme eligibility and the deployment target are checked before boot state |
+
+Domain and presentation regressions were introduced in `c4cc55f`. Cache lifetime and transport policy have further checks in `db3905f`. The simulator and provider tests begin in `af75c42`, the negative controls for asynchronous and wire errors in `e6164ae`, and the host validation tests in `6270484`.
 
 ## Reproduce
 

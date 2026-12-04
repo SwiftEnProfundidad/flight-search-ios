@@ -6,11 +6,12 @@ sequenceDiagram
   Passenger->>UI: Edit the search text
   UI->>UI: Cancel the previous task and clear its results
   UI->>UI: Wait 300 ms for stable input
-  UI->>Cache: Read the normalized query
+  UI->>Cache: Read folded city prefixes or an exact service
+  Cache->>Cache: Release snapshots past their deadline
   alt Valid first page in memory
     Cache-->>UI: Return saved results
   else No current entry
-    Cache->>API: Send a cancellable URLSession request
+    Cache->>API: Fetch with an ephemeral, uncached URLSession
     API-->>Cache: Report movements and the raw record count
     Cache->>Cache: Check cancellation and response order
     Cache-->>UI: Save the page for 180 seconds and return it
@@ -18,10 +19,10 @@ sequenceDiagram
   UI->>UI: Publish only while the task is current
   Passenger->>UI: Load the next page
   UI->>Cache: Read the cursor's edition and offset
-  alt Same edition within its deadline
+  alt Current edition and consistent range
     Cache-->>UI: Append a saved or freshly fetched page
-  else Expired or renewed edition
-    Cache-->>UI: Replace the list from the first page
+  else Expired, superseded or smaller board
+    Cache-->>UI: Replace the list and total from the first page
   end
   Passenger->>UI: Open a row
   UI-->>Passenger: Show the selected flight with no new request

@@ -15,10 +15,10 @@ Press **⌘U** for the unit and deterministic UI suites. The **FlightSearch-Live
 
 ## Design
 
-- **Search** waits 300 milliseconds for typing to settle. Editing cancels the previous task immediately. Late results and errors cannot replace the current board.
-- **Cache** lives in memory for 180 seconds per normalized query. Pages share their first page's deadline. A renewed board replaces an expired list. A valid cached page is served without a network request.
+- **Search** waits 300 milliseconds for typing to settle. Editing cancels the previous task immediately. Cancelling the active search or page releases its loading state.
+- **Cache** reuses each normalized query in memory for 180 seconds. Accented city spellings share one entry. Reading the board releases expired pages. The shipping URLSession disables HTTP caching. An incompatible continuation refreshes the list from its first page.
 - **Architecture** keeps the search feature's domain, application, data and presentation in a local Swift package. The app owns composition and SwiftUI navigation. Detail renders the selected operation. [Design decisions](docs/architecture/decisions.md)
-- **Acceptance** is organized in five Gherkin files. Expand **BDD** in Xcode's Project navigator. Each scenario references its XCTest. [Behavior specifications](specs/features) · [Verification history](docs/verification.md)
+- **Acceptance** is organized in six English Gherkin files. Expand **BDD** in Xcode's Project navigator. The validation script matches each scenario against tests discovered by Xcode or SwiftPM. [Behavior specifications](specs/features) · [Verification history](docs/verification.md)
 
 ![Module dependencies](docs/architecture/dependencies.svg)
 

@@ -7,3 +7,5 @@ The initial screen has an editable search field and a list. A selection shows th
 ## Acceptance and test plan
 
 The authoritative examples live in `specs/features`. Each scenario names an observable result and its XCTest. Domain tests exercise the search policy through a repository double. Data tests use a controlled clock, remote responses and the published JSON shape. Presentation tests control typing and completion order. Simulator UI tests enter through the app to cover opening, navigation, localization and accessibility. A separate live check exercises the public endpoint. A live result depends on the publisher and the simulator's network.
+
+Accented city names share the same results and cache entry as their unaccented spelling. Cancelling an active operation restores the corresponding search or pagination control. If the published total falls below the requested page range, the app replaces the list with a fresh first page. Delivery checks compare the examples with the tests enabled in both Xcode schemes and the host tooling suite.

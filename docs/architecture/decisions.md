@@ -21,9 +21,9 @@ The publisher supplies local wall times without a time-zone offset. Decoding val
 
 ## Cancellation and cache
 
-Each edit cancels the task that owns the current query or continuation. The same task awaits URLSession. Both success and failure check cancellation before publishing or writing the cache. Releasing the model cancels any remaining task.
+Each edit cancels the task that owns the current query or continuation. The same task awaits URLSession. A search revision owns the main-actor state. A cancellation of the current operation restores its control, while superseded work cannot publish. Both success and failure check cancellation before writing the cache. Releasing the model cancels any remaining task.
 
-Each normalized query owns a snapshot with an edition and an exclusive three-minute deadline measured by a monotonic clock. Continuations carry the edition and raw offset. An older edition leads back to the current first page. When requests overlap, their request sequence protects the most recent successful result. A cancelled or failed request cannot extend the snapshot's lifetime.
+Each normalized query owns a snapshot with an edition and an exclusive three-minute deadline measured by a monotonic clock. Continuations carry the edition and raw offset. An older edition leads back to the current first page. When requests overlap, their request sequence protects the most recent successful result. Reading a query prunes expired payloads across the cache. While first-page readers overlap, the actor keeps the latest successful request sequence until the last reader finishes. If a continuation's range exceeds the new total, the repository invalidates the snapshot and fetches offset zero. The shipping transport uses an ephemeral session with HTTP caching disabled.
 
 ## Diagrams
 
