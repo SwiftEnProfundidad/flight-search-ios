@@ -11,4 +11,12 @@ extension XCTestCase {
         trackForMemoryLeaks(sut, file: file, line: line)
         return sut
     }
+
+    @MainActor
+    func makeSUT(searchRequests capacity: Int, wait: @escaping @Sendable (Duration) async throws -> Void = { _ in },
+                 file: StaticString = #filePath, line: UInt = #line) -> SearchSession {
+        let calls: PendingCalls<SearchTerm, FlightPage> = makePendingCalls(capacity, file: file, line: line)
+        let sut = makeSUT(searching: SearchDouble(firstPage: calls.send), wait: wait, file: file, line: line)
+        return SearchSession(calls: calls, sut: sut)
+    }
 }

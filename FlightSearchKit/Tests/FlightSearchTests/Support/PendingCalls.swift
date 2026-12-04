@@ -47,3 +47,12 @@ final class PendingCalls<Input: Sendable, Output: Sendable>: Sendable {
 
     func wasCancelled(_ index: Int) -> Bool { slots[index].cancelled.withLock { $0 } }
 }
+
+extension XCTestCase {
+    func makePendingCalls<Input: Sendable, Output: Sendable>(_ capacity: Int, file: StaticString = #filePath,
+                                                              line: UInt = #line) -> PendingCalls<Input, Output> {
+        let calls = PendingCalls<Input, Output>(capacity)
+        trackForMemoryLeaks(calls, file: file, line: line)
+        return calls
+    }
+}

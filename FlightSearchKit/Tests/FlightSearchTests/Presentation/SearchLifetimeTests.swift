@@ -5,7 +5,7 @@ import XCTest
 @MainActor
 final class SearchLifetimeTests: XCTestCase {
     func testReleasingSearchBoardCancelsOutstandingWork() async throws {
-        let calls = PendingCalls<SearchTerm, FlightPage>(1)
+        let calls: PendingCalls<SearchTerm, FlightPage> = makePendingCalls(1)
         var sut: SearchBoard? = makeSUT(searching: SearchDouble(firstPage: calls.send))
         let ownerWasReleased = { [weak owner = sut] in owner == nil }
         let search = try XCTUnwrap(sut?.edit("Madrid"))

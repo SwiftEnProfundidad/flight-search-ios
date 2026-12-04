@@ -1,31 +1,25 @@
 import FlightDomain
-import FlightPresentation
 import XCTest
 
 @MainActor
 final class TypingIntervalTests: XCTestCase {
     func testDebounceSendsOnlySettledInput() async throws {
-        let recorder = TimedRepository()
-        let model = SearchBoard(search: FindFlights(repository: recorder), paging: PagingDouble())
-        let edits = ["M", "Ma", "Mad"].map { model.edit($0) }
-        let lastEdit = ContinuousClock.now
-        for edit in edits { await edit?.value }
-        let events = await recorder.events
-        XCTAssertEqual(events.map(\.term), [.prefixes(["mad"])])
-        let first = try XCTUnwrap(events.first)
-        XCTAssertGreaterThanOrEqual(lastEdit.duration(to: first.time), .milliseconds(299))
-    }
-}
-
-private actor TimedRepository: FlightRepository {
-    struct Event {
-        let term: SearchTerm
-        let time: ContinuousClock.Instant
-    }
-    private(set) var events: [Event] = []
-
-    func first(for term: SearchTerm) -> FlightPage {
-        events.append(Event(term: term, time: .now))
-        return FlightPage(flights: [])
+        let waits: PendingCalls<Duration, Void> = makePendingCalls(2)
+        let session = makeSUT(searchRequests: 1, wait: waits.send)
+        let earlier = try XCTUnwrap(session.sut.edit("Ma"))
+        let interrupted = try await waits.request(0)
+        let latest = try XCTUnwrap(session.sut.edit("Mad"))
+        let settled = try await waits.request(1)
+        XCTAssertTrue(waits.wasCancelled(0))
+        XCTAssertEqual(settled.input, .milliseconds(300))
+        interrupted.succeed(())
+        await earlier.value
+        XCTAssertEqual(session.calls.count, 0)
+        settled.succeed(())
+        let request = try await session.calls.request(0)
+        XCTAssertEqual(request.input, .prefixes(["mad"]))
+        request.succeed(FlightPage(flights: []))
+        await latest.value
+        XCTAssertEqual(session.calls.count, 1)
     }
 }
