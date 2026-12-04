@@ -26,16 +26,34 @@ targets:
   BoardUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests]
+    sources: [UITests/Search]
     dependencies:
       - target: FlightSearch
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: org.flightboard.search.uitests
       TEST_TARGET_NAME: FlightSearch
+
+  SampleBoard:
+    type: application
+    platform: iOS
+    sources: [App/Features, Examples/Host]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.flightboard.samples
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+  JourneyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests/Journeys]
+    dependencies:
+      - target: SampleBoard
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.flightboard.samples.uitests
+      TEST_TARGET_NAME: SampleBoard
 schemes:
   FlightSearch:
     build:
       targets:
         FlightSearch: all
     test:
-      targets: [BoardUITests]
+      targets: [BoardUITests, JourneyUITests]

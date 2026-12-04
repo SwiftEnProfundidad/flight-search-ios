@@ -50,6 +50,17 @@
                ReferencedContainer = "container:FlightSearch.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "0C8C6BF1A0E07921E84F1392"
+               BuildableName = "JourneyUITests.xctest"
+               BlueprintName = "JourneyUITests"
+               ReferencedContainer = "container:FlightSearch.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>
