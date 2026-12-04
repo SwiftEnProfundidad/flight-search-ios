@@ -1,3 +1,4 @@
+#if os(macOS)
 import Foundation
 import XCTest
 
@@ -10,10 +11,10 @@ final class DeliveryValidationTests: XCTestCase {
             "com.apple.CoreSimulator.SimRuntime.iOS-16-4": [{"udid": "older", "name": "iPhone 14", "state": "Booted", "isAvailable": True}],
             "com.apple.CoreSimulator.SimRuntime.iOS-17-0": [{"udid": "ready", "name": "iPhone 15", "state": "Shutdown", "isAvailable": True}],
             "com.apple.CoreSimulator.SimRuntime.iOS-18-1": [{"udid": "newest", "name": "iPhone 16", "state": "Shutdown", "isAvailable": True}]}}
-        allowed = {"ready", "newest"}
-        assert choose(phones, allowed) == "newest"
+        allowed = {"older", "ready", "newest"}
+        assert choose(phones, allowed, (17, 0)) == "newest"
         phones["devices"]["com.apple.CoreSimulator.SimRuntime.iOS-17-0"][0]["state"] = "Booted"
-        assert choose(phones, allowed) == "ready"
+        assert choose(phones, allowed, (17, 0)) == "ready"
         """)
         XCTAssertEqual(result.status, 0, result.output)
     }
@@ -26,11 +27,12 @@ final class DeliveryValidationTests: XCTestCase {
         def inventory(enabled):
             return {"errors": [], "values": [{"enabledTests": [{"identifier": method}] if enabled else [],
                     "disabledTests": [] if enabled else [{"identifier": method}]}]}
+        def verify(enabled):
+            verify_links({"testLaunchOffersFlightSearch"}, enabled_methods([inventory(enabled)]))
         """
-        let verify = #"verify_links({"testLaunchOffersFlightSearch"}, enabled_methods([inventory("#
-        let enabled = try run(source + "\n" + verify + "True)]))")
+        let enabled = try run(source + "\nverify(True)")
         XCTAssertEqual(enabled.status, 0, enabled.output)
-        let disabled = try run(source + "\n" + verify + "False)]))")
+        let disabled = try run(source + "\nverify(False)")
         XCTAssertNotEqual(disabled.status, 0)
         XCTAssertTrue(disabled.output.contains("Missing executable XCTest: testLaunchOffersFlightSearch"), disabled.output)
     }
@@ -53,3 +55,4 @@ final class DeliveryValidationTests: XCTestCase {
         }
     }
 }
+#endif

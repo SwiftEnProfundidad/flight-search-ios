@@ -13,21 +13,11 @@ mkdir -p "$parent"
 results="$(mktemp -d "$parent/flight-board.XXXXXXXX")"
 echo "Validation evidence is in $results"
 
-python3 scripts/check_examples.py
+device="$(python3 -B scripts/select_simulator.py)"
+python3 -B scripts/check_examples.py --device "$device" --results "$results"
 xcrun swift test --package-path FlightSearchKit --scratch-path "$results/swift" \
   --disable-swift-testing -Xswiftc -warnings-as-errors --enable-code-coverage
 package_coverage="$(xcrun swift test --package-path FlightSearchKit --scratch-path "$results/swift" --show-codecov-path)"
-
-device="${FLIGHT_SIMULATOR_ID:-}"
-if [[ -z "$device" ]]; then
-  device="$(xcrun simctl list devices available --json | python3 -c '
-import json, sys
-phones = [(dev["state"] == "Booted", tuple(map(int, runtime.rsplit("iOS-", 1)[1].split("-"))), dev["udid"])
-          for runtime, devices in json.load(sys.stdin)["devices"].items() if "iOS-" in runtime
-          for dev in devices if "iPhone" in dev["name"] and dev["isAvailable"]]
-if not phones: sys.exit("Install an iPhone simulator in Xcode Settings > Components")
-print(max(phones)[2])')"
-fi
 
 run_suite() {
   local scheme="$1" report="$2"
