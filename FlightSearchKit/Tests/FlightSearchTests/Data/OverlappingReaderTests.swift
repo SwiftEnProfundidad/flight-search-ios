@@ -27,6 +27,29 @@ final class OverlappingReaderTests: XCTestCase {
         XCTAssertEqual(cached.page.flights.map(\.service), ["NEW"])
     }
 
+    func testObsoleteResponseCannotRestartAnExpiredWindow() async throws {
+        let clock = TestBoardClock()
+        let feed = ControlledFeed(3)
+        let board = RecentBoard(feed: feed, now: clock.now)
+        let city = term
+        let older = Task { try await board.first(for: city) }
+        let obsolete = try await feed.calls.request(0)
+        let newer = Task { try await board.first(for: city) }
+        try await feed.calls.request(1).succeed(.sample(["NEWER"]))
+        _ = try await newer.value
+        clock.set(seconds: 180)
+        obsolete.succeed(.sample(["OBSOLETE"]))
+        do {
+            try await feed.calls.request(2).succeed(.sample(["CURRENT"]))
+        } catch {
+            return XCTFail("An obsolete reply must trigger a fresh first page at the deadline")
+        }
+        let returned = try await older.value
+        let cached = try await board.first(for: city)
+        XCTAssertEqual(returned.flights.map(\.service), ["CURRENT"])
+        XCTAssertEqual(returned, cached)
+    }
+
     private func finishNewestFirst(feed: ControlledFeed, offset: Int,
                                    read: @escaping @Sendable () async throws -> FlightPage) async throws {
         let older = Task { try await read() }
