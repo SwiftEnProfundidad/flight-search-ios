@@ -50,6 +50,16 @@ targets:
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: org.flightboard.samples.uitests
       TEST_TARGET_NAME: SampleBoard
+
+  PublicBoardUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests/Live]
+    dependencies:
+      - target: FlightSearch
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.flightboard.search.livechecks
+      TEST_TARGET_NAME: FlightSearch
 schemes:
   FlightSearch:
     build:
@@ -57,3 +67,9 @@ schemes:
         FlightSearch: all
     test:
       targets: [BoardUITests, JourneyUITests]
+  FlightSearch-Live:
+    build:
+      targets:
+        FlightSearch: all
+    test:
+      targets: [PublicBoardUITests]

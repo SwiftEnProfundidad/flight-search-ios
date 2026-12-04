@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		23C39A990D07E6EB1AB53688 /* BoardLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3267C6D5F041D2BACB17CFF1 /* BoardLaunchTests.swift */; };
+		2D6C2ADB784E5ED70E6050A2 /* PublicBoardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CC45B77470962FDBC3F4313 /* PublicBoardTests.swift */; };
 		6251EE1284828C353B504D50 /* SearchBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837CD0C1C7F67146F9E02A1D /* SearchBoardView.swift */; };
 		ACB455E94DFD4FCC5640D32F /* PassengerJourneyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E74E553FF24542D9CF34ADB /* PassengerJourneyTests.swift */; };
 		B0DBC0048FBDF7E71B3CCB5A /* SampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0D344558A973F58B80932A /* SampleApp.swift */; };
@@ -16,6 +17,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		1A8D92876347195C10C8F6ED /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AC4A59847FE2BC90D801EF3E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1BE4F9E00A28B92907B6210;
+			remoteInfo = FlightSearch;
+		};
 		3FE2D6E5A6D7AC5F65A0FA33 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = AC4A59847FE2BC90D801EF3E /* Project object */;
@@ -35,11 +43,13 @@
 /* Begin PBXFileReference section */
 		21B749C92E2F01115B1BC22D /* FlightSearchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightSearchApp.swift; sourceTree = "<group>"; };
 		27EBF7E9A44CE25EC6D40738 /* FlightSearch.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FlightSearch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		27ECE70CB21DEDC44D9EC76F /* PublicBoardUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PublicBoardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3044141331258C4548014F24 /* product.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = product.md; sourceTree = "<group>"; };
 		3267C6D5F041D2BACB17CFF1 /* BoardLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardLaunchTests.swift; sourceTree = "<group>"; };
 		3D0D344558A973F58B80932A /* SampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleApp.swift; sourceTree = "<group>"; };
 		433C6BCF9565BC9E53D13E06 /* 03_search_cache.feature */ = {isa = PBXFileReference; path = 03_search_cache.feature; sourceTree = "<group>"; };
 		5E74E553FF24542D9CF34ADB /* PassengerJourneyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassengerJourneyTests.swift; sourceTree = "<group>"; };
+		6CC45B77470962FDBC3F4313 /* PublicBoardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicBoardTests.swift; sourceTree = "<group>"; };
 		7095E4A99F7B0A81DB07DD9E /* 05_flight_board_regressions.feature */ = {isa = PBXFileReference; path = 05_flight_board_regressions.feature; sourceTree = "<group>"; };
 		738D802D5BD6BFCE20742A6F /* 02_search_cancellation.feature */ = {isa = PBXFileReference; path = 02_search_cancellation.feature; sourceTree = "<group>"; };
 		76E925A85B436DC0D50E8807 /* JourneyUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = JourneyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -75,6 +85,15 @@
 				21B749C92E2F01115B1BC22D /* FlightSearchApp.swift */,
 			);
 			path = Composition;
+			sourceTree = "<group>";
+		};
+		157DC9F5D737CD0AF9888A49 /* Live */ = {
+			isa = PBXGroup;
+			children = (
+				6CC45B77470962FDBC3F4313 /* PublicBoardTests.swift */,
+			);
+			name = Live;
+			path = UITests/Live;
 			sourceTree = "<group>";
 		};
 		56FF15A50B366FE9938E59F8 /* architecture */ = {
@@ -120,6 +139,7 @@
 				96D5DC004C91AA8488B4EBF9 /* BoardUITests.xctest */,
 				27EBF7E9A44CE25EC6D40738 /* FlightSearch.app */,
 				76E925A85B436DC0D50E8807 /* JourneyUITests.xctest */,
+				27ECE70CB21DEDC44D9EC76F /* PublicBoardUITests.xctest */,
 				99710B789F7905E57C639336 /* SampleBoard.app */,
 			);
 			name = Products;
@@ -149,6 +169,7 @@
 				DA159F5D9947C079AF9F0B38 /* docs */,
 				63A268CF6E43702420E75F71 /* Host */,
 				C19A49FCE9F408D62EBEC20D /* Journeys */,
+				157DC9F5D737CD0AF9888A49 /* Live */,
 				805D4D8CB88FEBF958339793 /* Search */,
 				CDDF76273A61AA0022BAD2EE /* specs */,
 				7EBA3986B4E0765C985054EC /* Products */,
@@ -254,6 +275,24 @@
 			productReference = 27EBF7E9A44CE25EC6D40738 /* FlightSearch.app */;
 			productType = "com.apple.product-type.application";
 		};
+		E6DD11B5D3FB02DFB103F3BF /* PublicBoardUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 69FAF1B2917A6FE1FCCF297A /* Build configuration list for PBXNativeTarget "PublicBoardUITests" */;
+			buildPhases = (
+				9E98295EE54F0D6A25FB11A4 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				34845F27D1A42B47610C56CE /* PBXTargetDependency */,
+			);
+			name = PublicBoardUITests;
+			packageProductDependencies = (
+			);
+			productName = PublicBoardUITests;
+			productReference = 27ECE70CB21DEDC44D9EC76F /* PublicBoardUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -267,6 +306,9 @@
 						TestTargetID = 7C847761B89EDB9E59E9C474;
 					};
 					188A7FFCEAB377F2A5465116 = {
+						TestTargetID = A1BE4F9E00A28B92907B6210;
+					};
+					E6DD11B5D3FB02DFB103F3BF = {
 						TestTargetID = A1BE4F9E00A28B92907B6210;
 					};
 				};
@@ -288,6 +330,7 @@
 				188A7FFCEAB377F2A5465116 /* BoardUITests */,
 				A1BE4F9E00A28B92907B6210 /* FlightSearch */,
 				0C8C6BF1A0E07921E84F1392 /* JourneyUITests */,
+				E6DD11B5D3FB02DFB103F3BF /* PublicBoardUITests */,
 				7C847761B89EDB9E59E9C474 /* SampleBoard */,
 			);
 		};
@@ -320,6 +363,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9E98295EE54F0D6A25FB11A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D6C2ADB784E5ED70E6050A2 /* PublicBoardTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F86860C476131CCA90CACADF /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -335,6 +386,11 @@
 			isa = PBXTargetDependency;
 			target = A1BE4F9E00A28B92907B6210 /* FlightSearch */;
 			targetProxy = A33FD18B1642B6CC9D83460E /* PBXContainerItemProxy */;
+		};
+		34845F27D1A42B47610C56CE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1BE4F9E00A28B92907B6210 /* FlightSearch */;
+			targetProxy = 1A8D92876347195C10C8F6ED /* PBXContainerItemProxy */;
 		};
 		E9BD01C5E7F6417FBC10DE2C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -553,6 +609,22 @@
 			};
 			name = Debug;
 		};
+		94BA3A6F924E41B4FEF49015 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.flightboard.search.livechecks;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FlightSearch;
+			};
+			name = Debug;
+		};
 		B0F9222EC6898F06ACEFF7EB /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -603,6 +675,22 @@
 			};
 			name = Debug;
 		};
+		E70BB070A51BFC71D5877D06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.flightboard.search.livechecks;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FlightSearch;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -620,6 +708,15 @@
 			buildConfigurations = (
 				8C84ECB99D63F7A1D5C517BB /* Debug */,
 				B0F9222EC6898F06ACEFF7EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		69FAF1B2917A6FE1FCCF297A /* Build configuration list for PBXNativeTarget "PublicBoardUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				94BA3A6F924E41B4FEF49015 /* Debug */,
+				E70BB070A51BFC71D5877D06 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
