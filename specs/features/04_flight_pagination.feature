@@ -1,0 +1,50 @@
+# language: en
+Feature: Browse the rest of a board
+
+  @happy_path @FS11 @testDoubleTapLoadsOneContinuation
+  Scenario: Browse further matches once
+    Given more raw rows remain
+    When I request more twice before it completes
+    Then one continuation is issued and the control disappears after the last row
+
+  @happy_path @FS15 @testCachedPagesShareFirstDeadline
+  Scenario: Revisit a board already paged through
+    Given I loaded two pages for a query
+    When I leave and return within three minutes
+    Then both pages can be read from memory until the first page's deadline
+
+  @sad_path @FS12 @testFailedContinuationPreservesRowsAndRetries
+  Scenario: Retry a later page
+    Given the first rows are visible
+    When loading more fails and I try again
+    Then the existing rows remain and the retry requests the same offset
+
+  @edge_case @FS13 @testChangingCityInvalidatesContinuation
+  Scenario: Switch cities while loading more
+    Given a continuation is running for one city
+    When I search another city and the continuation returns late
+    Then the old page never joins the new city's rows
+
+  @edge_case @FS14 @testExpiredContinuationRestartsAtZero
+  Scenario: Reach a deadline while browsing
+    Given the first page's deadline has passed
+    When I ask for the next page, a refresh fails, and I retry
+    Then both attempts start at the beginning and the fresh rows replace the old rows
+
+  @edge_case @FS20 @testOldCursorUsesRenewedBoard
+  Scenario: Use an old window after a separate reader renewed it
+    Given my page belongs to an expired board that another reader has already refreshed
+    When I ask to continue my old board
+    Then I receive the current first page as a replacement
+
+  @edge_case @FS21 @testNewestSuccessfulContinuationOwnsTheCache
+  Scenario: Load the same next page concurrently
+    Given two readers request the same uncached continuation
+    When the older call succeeds last
+    Then future readers get the later successful page
+
+  @edge_case @FS22 @testMergeSortsUniqueOperationsAndCountsRawRows
+  Scenario: Read overlapping or incomplete remote pages
+    Given the board returns duplicate operations, unordered rows or unreadable records
+    When I browse the pages
+    Then valid operations appear once in chronological order and continuation advances by raw records until exhausted

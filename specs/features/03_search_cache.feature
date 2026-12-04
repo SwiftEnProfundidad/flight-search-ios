@@ -1,0 +1,26 @@
+# language: en
+Feature: Reuse recent board results
+
+  @happy_path @FS08 @testCacheBoundaryMeasuredFromLoad
+  Scenario: Reuse the result until its three-minute deadline
+    Given a search was saved three minutes ago or less
+    When I repeat it at 179, 180 and 181 seconds relative to the original load
+    Then the first repeat uses memory, the second refreshes and the third uses the refreshed result
+
+  @happy_path @FS09 @testEmptyResultsAreCachedIndependently
+  Scenario: Remember an empty search by query
+    Given one city returned no flights and another returned flights
+    When I repeat both searches
+    Then each receives its own saved result without a network call
+
+  @sad_path @FS10 @testFailedRefreshRemainsRetryable
+  Scenario: Retry an expired query after a failure
+    Given the entry has expired
+    When the refresh fails and I request the query again
+    Then the new attempt contacts the board and can replace the expired results
+
+  @edge_case @FS18 @testOlderFirstPageCannotOverwriteNewerSuccess
+  Scenario: Protect a renewed first page
+    Given two readers are refreshing the same query
+    When the earlier call finishes after the later successful response
+    Then the cache retains the later reader's result

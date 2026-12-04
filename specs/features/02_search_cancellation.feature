@@ -1,0 +1,38 @@
+# language: en
+Feature: Change a search in progress
+
+  @happy_path @FS29 @testDebounceSendsOnlySettledInput
+  Scenario: Wait for typing to settle
+    Given I am editing the search field
+    When less than 300 milliseconds elapse between edits
+    Then only the final input is sent once it settles
+
+  @sad_path @FS05 @testSupersededResponsesCannotPublish
+  Scenario: Ignore an obsolete success or failure
+    Given a search is running
+    When I enter another query before the original request completes
+    Then the original task is cancelled immediately and neither its rows nor its error appear
+
+  @sad_path @FS26 @testCancellationWinsOverTransportError
+  Scenario: Discard errors reported after cancellation
+    Given a transport will fail after its caller cancels
+    When the response eventually arrives
+    Then the caller receives cancellation and the next search retries the network
+
+  @edge_case @FS06 @testReturningToSameTextDoesNotReviveFirstRequest
+  Scenario: Type the original query again
+    Given I search for Madrid, Rome and Madrid before the first Madrid response arrives
+    When the last Madrid response completes before the first
+    Then only the latest Madrid results are visible
+
+  @edge_case @FS07 @testClearingInvalidatesOutstandingWork
+  Scenario: Clear a pending search
+    Given a search is in flight
+    When I clear the field
+    Then I see the initial board and late results stay hidden
+
+  @edge_case @FS17 @testCancelledSuccessNeverWarmsTheCache
+  Scenario: Cancel either page before a late success
+    Given a first page or a continuation is loading
+    When its caller cancels before the transport returns flights
+    Then a later reader fetches that page again

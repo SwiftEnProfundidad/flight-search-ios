@@ -1,0 +1,32 @@
+# language: en
+Feature: Read the board in the passenger's language
+
+  @happy_path @FS24 @testStatusUsesPassengerLanguage
+  Scenario: Read an airport status
+    Given the board supplies a known status in English
+    When I view an English or Spanish detail
+    Then the status appears in the selected language and an unknown report keeps its original wording
+
+  @happy_path @FS25 @testPreferredSupportedLanguageWins
+  Scenario: Use the preferred supported language
+    Given my device has an ordered list of language preferences
+    When I open the board
+    Then the first supported English or Spanish choice is used with English as the fallback
+
+  @edge_case @FS23 @testCalendarRejectsImpossibleBoardDates
+  Scenario: Keep valid airport dates
+    Given the board includes a leap day or an impossible calendar date
+    When the records are read
+    Then only real calendar dates are shown and the displayed time stays local to the board
+
+  @edge_case @FS27 @testLongAirlineAtAccessibilitySize
+  Scenario: Read a long airline name
+    Given I use the largest accessibility text size
+    When I open a flight with a long airline name
+    Then its full name is accessible and its details can be reached by scrolling
+
+  @edge_case @FS28 @testMalformedClocksAreDiscarded
+  Scenario: Reject malformed airport times
+    Given the board supplies truncated, out-of-range or malformed timestamps
+    When I request matching flights
+    Then only correctly formed local flight times appear
