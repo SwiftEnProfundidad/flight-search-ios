@@ -12,17 +12,10 @@ public enum BoardLanguage: String, Sendable {
 
     public func status(_ report: String?) -> String? {
         guard let report else { return nil }
-        let translation: (english: String, spanish: String)
-        switch report.uppercased() {
-        case "LANDED": translation = ("Landed", "Aterrizado")
-        case "LANDING": translation = ("Landing", "Aterrizando")
-        case "ON TIME": translation = ("On time", "En hora")
-        case "DELAYED": translation = ("Delayed", "Retrasado")
-        case "CANCELED", "CANCELLED": translation = ("Cancelled", "Cancelado")
-        case "DEPARTED": translation = ("Departed", "Ha salido")
-        case "BOARDING": translation = ("Boarding", "Embarcando")
-        default: return report
-        }
-        return self == .spanish ? translation.spanish : translation.english
+        let source = report.uppercased()
+        let key = source == "CANCELED" ? "CANCELLED" : source
+        guard let language = Bundle.module.url(forResource: rawValue, withExtension: "lproj"),
+              let translations = Bundle(url: language) else { return report }
+        return translations.localizedString(forKey: key, value: report, table: "AirportStatus")
     }
 }
