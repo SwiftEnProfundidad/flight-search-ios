@@ -1,10 +1,11 @@
+import FlightData
 import SwiftUI
 
 @main
 struct FlightSearchApp: App {
     var body: some Scene {
         WindowGroup {
-            SearchBoardView()
+            FlightBoardRoot(feed: CKANBoard(session: .shared))
         }
     }
 }

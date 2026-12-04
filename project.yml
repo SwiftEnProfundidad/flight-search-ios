@@ -14,11 +14,21 @@ settings:
     SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
     GENERATE_INFOPLIST_FILE: YES
     CODE_SIGNING_ALLOWED: NO
+packages:
+  FlightSearchKit:
+    path: FlightSearchKit
 targets:
   FlightSearch:
     type: application
     platform: iOS
     sources: [App]
+    dependencies:
+      - package: FlightSearchKit
+        product: FlightDomain
+      - package: FlightSearchKit
+        product: FlightData
+      - package: FlightSearchKit
+        product: FlightPresentation
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: org.flightboard.search
       INFOPLIST_KEY_UILaunchScreen_Generation: YES
@@ -36,7 +46,14 @@ targets:
   SampleBoard:
     type: application
     platform: iOS
-    sources: [App/Features, Examples/Host]
+    sources: [App/Features, App/Composition/Assembly, App/Resources, Examples/Host]
+    dependencies:
+      - package: FlightSearchKit
+        product: FlightDomain
+      - package: FlightSearchKit
+        product: FlightData
+      - package: FlightSearchKit
+        product: FlightPresentation
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: org.flightboard.samples
       INFOPLIST_KEY_UILaunchScreen_Generation: YES
