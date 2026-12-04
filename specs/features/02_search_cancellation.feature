@@ -42,3 +42,9 @@ Feature: Change a search in progress
     Given a first page or a continuation is loading
     When its caller cancels before the transport returns flights
     Then a later reader fetches that page again
+
+  @edge_case @FS36 @testReleasingSearchBoardCancelsOutstandingWork
+  Scenario: Release a board while it is waiting for a flight
+    Given a search is pending when its screen owner is released
+    When the screen's search model leaves memory
+    Then the outstanding request is cancelled and its owner can be released without retaining the search
