@@ -53,6 +53,10 @@ public actor RecentBoard: FlightRepository, FlightPaging {
             return .replace(try await first(for: cursor.term))
         }
         if let latest = entries[cursor.term]?.pages[cursor.offset], latest.sequence > request { return .append(latest.page) }
+        if batch.total < cursor.offset + batch.received {
+            entries[cursor.term] = nil
+            return .replace(try await first(for: cursor.term))
+        }
         let page = batch.page(for: cursor.term, offset: cursor.offset, edition: cursor.edition)
         entries[cursor.term]?.pages[cursor.offset] = SavedPage(sequence: request, page: page)
         return .append(page)
