@@ -5,7 +5,7 @@ options:
   developmentLanguage: en
   knownRegions: [en, es, Base]
 fileGroups:
-  - specs
+  - README.md
   - docs
 settings:
   base:
@@ -31,7 +31,11 @@ targets:
   FlightSearch:
     type: application
     platform: iOS
-    sources: [App]
+    sources:
+      - path: App
+      - path: specs/features
+        name: BDD
+        buildPhase: none
     templates: [BoardModules]
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: org.flightboard.search

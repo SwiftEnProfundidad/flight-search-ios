@@ -1,5 +1,32 @@
-# Architecture decision
+# Flight board design
 
-Build the flight board as vertical features. The search policy owns its repository contract. The data adapter owns CKAN requests, mapping and the in-memory cache. Presentation owns the lifetime of a user's search. Detail reads the selected operation without another request. Composition connects concrete dependencies at the app boundary.
+## Feature boundaries
 
-Use Swift 6 concurrency checking, an actor for mutable shared cache state and the main actor for UI state. Use an injectable monotonic clock for expiry and a controllable wait for typing. Use XCTest through public contracts. Keep examples and tests ahead of their production increment. Preserve the observed red, green and refactor checkpoints in the local delivery history.
+The app composes the shipping URLSession transport, the shared repository and the presentation model. Search owns its input, rows, recovery controls and paging. The detail feature takes one immutable operation from navigation. Both views use native SwiftUI layout and scale with Dynamic Type.
+
+| Component | Responsibility |
+| --- | --- |
+| FlightDomain | Service numbers, airport-local times, operation identity, the search policy and the reading and paging ports |
+| FlightApplication | Continue from the visible page and apply the repository's replacement or append operation |
+| FlightData | Build and decode CKAN requests, skip unusable rows and isolate shared cache state in an actor |
+| FlightPresentation | Manage user intents, task lifetime, localization and observable main-actor state |
+
+The repository has separate first-page and continuation ports. Both accept the same test doubles and production adapter through their public contracts. PageChange owns the decision to append or replace. Only the CKAN adapter knows how to encode exact service filters and word-prefix searches.
+
+## Board semantics
+
+A flight number can recur. An operation is identified by its number, scheduled time, direction and counterpart airport. Incoming pages update operations that have the same identity and are sorted for display. The next offset advances by the number of raw records on the wire, including unusable ones. An empty raw page stops pagination.
+
+The publisher supplies local wall times without a time-zone offset. Decoding validates the Gregorian components and display uses a fixed reference zone, preserving the airport clock when the phone moves. Missing terminal or status information is omitted. Recognized status reports use the passenger's language. Unrecognized text is preserved.
+
+## Cancellation and cache
+
+Each edit cancels the task that owns the current query or continuation. The same task awaits URLSession. Both success and failure check cancellation before publishing or writing the cache. Releasing the model cancels any remaining task.
+
+Each normalized query owns a snapshot with an edition and an exclusive three-minute deadline measured by a monotonic clock. Continuations carry the edition and raw offset. An older edition leads back to the current first page. When requests overlap, their request sequence protects the most recent successful result. A cancelled or failed request cannot extend the snapshot's lifetime.
+
+## Diagrams
+
+![Module dependencies](dependencies.svg)
+
+![Passenger search and pagination sequence](search-lifecycle.svg)
