@@ -24,3 +24,9 @@ Feature: Reuse recent board results
     Given two readers are refreshing the same query
     When the earlier call finishes after the later successful response
     Then the cache retains the later reader's result
+
+  @edge_case @FS35 @testObsoleteResponseCannotRestartAnExpiredWindow
+  Scenario: Finish an obsolete request after the newer snapshot has itself expired
+    Given a later reader has renewed my query while my own request is still in flight
+    When that newer snapshot expires before my older response arrives
+    Then the board obtains fresh results and my old response cannot start a new three-minute window
