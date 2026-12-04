@@ -1,9 +1,12 @@
 import FlightDomain
+import Foundation
 
-public actor RecentBoard: FlightRepository {
+public actor RecentBoard: FlightRepository, FlightPaging {
     private struct Entry {
+        let edition: UUID
         let deadline: Duration
         let first: FlightPage
+        var pages: [Int: FlightPage] = [:]
     }
 
     private let feed: any BoardFeed
@@ -18,10 +21,30 @@ public actor RecentBoard: FlightRepository {
     }
 
     public func first(for term: SearchTerm) async throws -> FlightPage {
-        if let entry = entries[term], now() < entry.deadline { return entry.first }
+        if let entry = validEntry(for: term) { return entry.first }
         let batch = try await feed.read(term, offset: 0)
-        let page = FlightPage(flights: batch.flights)
-        entries[term] = Entry(deadline: now() + lifetime, first: page)
+        let edition = UUID()
+        let page = batch.page(for: term, offset: 0, edition: edition)
+        entries[term] = Entry(edition: edition, deadline: now() + lifetime, first: page)
         return page
+    }
+
+    public func more(_ cursor: PageCursor) async throws -> PageChange {
+        guard let entry = validEntry(for: cursor.term), entry.edition == cursor.edition else {
+            return .replace(try await first(for: cursor.term))
+        }
+        if let cached = entry.pages[cursor.offset] { return .append(cached) }
+        let batch = try await feed.read(cursor.term, offset: cursor.offset)
+        guard validEntry(for: cursor.term)?.edition == cursor.edition else {
+            return .replace(try await first(for: cursor.term))
+        }
+        let page = batch.page(for: cursor.term, offset: cursor.offset, edition: cursor.edition)
+        entries[cursor.term]?.pages[cursor.offset] = page
+        return .append(page)
+    }
+
+    private func validEntry(for term: SearchTerm) -> Entry? {
+        guard let entry = entries[term], now() < entry.deadline else { return nil }
+        return entry
     }
 }
