@@ -5,22 +5,12 @@ import XCTest
 final class PublicBoardTests: XCTestCase {
     func testLiveSearchDisplaysReportedOperation() async throws {
         let flight = try await sampleFromPublisher()
-        let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launch()
-        let field = app.textFields["flightQuery"]
-        field.tap()
-        field.typeText(flight.carrier + flight.number + "\n")
-        let first = app.buttons.matching(identifier: "operationRow").firstMatch
-        guard first.waitForExistence(timeout: 20) else {
-            XCTFail("The shipping app must show a live airport result")
-            return
-        }
-        first.tap()
-        let detail = app.descendants(matching: .any)
-        XCTAssertEqual(detail["flightNumber"].value as? String, flight.carrier + flight.number)
+        let board = makeSUT()
+        board.search(flight.carrier + flight.number)
+        try board.openOccurrence(at: 0, timeout: 20)
+        XCTAssertEqual(board.value("flightNumber"), flight.carrier + flight.number)
         for key in ["origin", "destination", "scheduled"] {
-            XCTAssertFalse((detail[key].value as? String ?? "").isEmpty, key)
+            XCTAssertFalse(board.value(key).isEmpty, key)
         }
     }
 

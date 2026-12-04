@@ -3,7 +3,7 @@ import XCTest
 @MainActor
 final class PassengerRecoveryTests: XCTestCase {
     func testPassengerRetriesSearchAndLaterPage() {
-        let board = PassengerJourney()
+        let board = makeSUT()
         board.search("Madrid")
         let retry = board.app.buttons["Try again"]
         guard retry.waitForExistence(timeout: PassengerJourney.timeout) else {
@@ -24,7 +24,7 @@ final class PassengerRecoveryTests: XCTestCase {
     }
 
     func testUnmatchedQueryExplainsTheEmptyList() {
-        let board = PassengerJourney()
+        let board = makeSUT()
         board.search("NoSuchAirport")
         XCTAssertTrue(board.app.staticTexts["No matching flights"].waitForExistence(timeout: PassengerJourney.timeout),
                       "An empty search needs a visible explanation")

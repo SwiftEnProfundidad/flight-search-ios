@@ -3,11 +3,9 @@ import XCTest
 final class BoardLaunchTests: XCTestCase {
     @MainActor
     func testLaunchOffersFlightSearch() {
-        let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(en)"]
-        app.launch()
+        let app = makeSUT().app
 
-        XCTAssertTrue(app.textFields["flightQuery"].waitForExistence(timeout: 4), "The launch screen needs a flight search field")
+        XCTAssertTrue(app.textFields["flightQuery"].waitForExistence(timeout: PassengerJourney.timeout), "The launch screen needs a flight search field")
         XCTAssertTrue(app.navigationBars["Search flights"].exists)
     }
 }

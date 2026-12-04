@@ -2,12 +2,14 @@ import XCTest
 
 @MainActor
 final class PassengerJourneyTests: XCTestCase {
+    private let longAirline = "Iberia Regional Air Nostrum International Passenger Services"
+
     func testSelectSecondOccurrenceAndReturn() throws {
-        let board = PassengerJourney()
+        let board = makeSUT()
         board.search("IB0398")
-        try board.openSecondOccurrence()
+        try board.openOccurrence(at: 1)
         XCTAssertEqual(board.value("flightNumber"), "IB0398")
-        XCTAssertEqual(board.value("airline"), PassengerJourney.longAirline)
+        XCTAssertEqual(board.value("airline"), longAirline)
         XCTAssertTrue(board.value("origin").contains("MAD"))
         XCTAssertTrue(board.value("destination").contains("TLV"))
         XCTAssertTrue(board.value("scheduled").contains("11"))
@@ -18,11 +20,11 @@ final class PassengerJourneyTests: XCTestCase {
     }
 
     func testLongAirlineAtAccessibilitySize() throws {
-        let board = PassengerJourney(language: "es", accessibilitySize: true)
+        let board = makeSUT(language: "es", accessibilitySize: true)
         XCTAssertTrue(board.app.navigationBars["Buscar vuelos"].waitForExistence(timeout: PassengerJourney.timeout))
         board.search("IB0398")
-        try board.openSecondOccurrence()
-        XCTAssertEqual(board.value("airline"), PassengerJourney.longAirline)
+        try board.openOccurrence(at: 1)
+        XCTAssertEqual(board.value("airline"), longAirline)
         let status = board.element("status")
         for _ in 0..<6 where !status.isHittable { board.app.swipeUp() }
         XCTAssertTrue(status.isHittable)

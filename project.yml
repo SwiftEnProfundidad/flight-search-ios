@@ -41,7 +41,7 @@ targets:
   BoardUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests/Search]
+    sources: [UITests/Search, UITests/Support]
     dependencies:
       - target: FlightSearch
     settings:
@@ -60,7 +60,7 @@ targets:
   JourneyUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests/Journeys]
+    sources: [UITests/Journeys, UITests/Support]
     dependencies:
       - target: SampleBoard
     settings:
@@ -70,7 +70,7 @@ targets:
   PublicBoardUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests/Live]
+    sources: [UITests/Live, UITests/Support]
     dependencies:
       - target: FlightSearch
     settings:
