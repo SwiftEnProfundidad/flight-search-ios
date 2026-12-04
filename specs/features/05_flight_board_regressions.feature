@@ -7,13 +7,13 @@ Feature: Read the board in the passenger's language
     When I view an English or Spanish detail
     Then the status appears in the selected language and an unknown report keeps its original wording
 
-  @happy_path @FS25 @testPreferredSupportedLanguageWins
+  @happy_path @FS25 @testPreferredSupportedLanguageWins @testStatusAndScreenUseTheSamePreferredLanguage
   Scenario: Use the preferred supported language
     Given my device has an ordered list of language preferences
     When I open the board
     Then the first supported English or Spanish choice is used with English as the fallback
 
-  @edge_case @FS23 @testCalendarRejectsImpossibleBoardDates
+  @edge_case @FS23 @testCalendarRejectsImpossibleBoardDates @testWallClockFormattingPreservesAirportTime
   Scenario: Keep valid airport dates
     Given the board includes a leap day or an impossible calendar date
     When the records are read

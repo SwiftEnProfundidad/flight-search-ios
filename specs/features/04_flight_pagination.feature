@@ -25,7 +25,7 @@ Feature: Browse the rest of a board
     When I search another city and the continuation returns late
     Then the old page never joins the new city's rows
 
-  @edge_case @FS14 @testExpiredContinuationRestartsAtZero @testRenewedWindowReplacesThePreviouslyVisibleFlights
+  @edge_case @FS14 @testExpiredContinuationRestartsAtZero @testRenewedWindowReplacesThePreviouslyVisibleFlights @testExpiryDuringContinuationDiscardsItsRows
   Scenario: Reach a deadline while browsing
     Given the first page's deadline has passed
     When I ask for the next page, a refresh fails, and I retry
