@@ -4,7 +4,7 @@ import SwiftUI
 struct FlightSearchApp: App {
     var body: some Scene {
         WindowGroup {
-            Color.clear
+            SearchBoardView()
         }
     }
 }

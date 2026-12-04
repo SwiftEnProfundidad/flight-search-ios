@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6251EE1284828C353B504D50 /* SearchBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837CD0C1C7F67146F9E02A1D /* SearchBoardView.swift */; };
 		D0A93C2C4C315A98F9AC7A99 /* FlightSearchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21B749C92E2F01115B1BC22D /* FlightSearchApp.swift */; };
 		DE29613053072FD2373108A4 /* BoardLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60A20AA9B8BB0479A1FB2576 /* BoardLaunchTests.swift */; };
 /* End PBXBuildFile section */
@@ -30,6 +31,7 @@
 		7095E4A99F7B0A81DB07DD9E /* 05_flight_board_regressions.feature */ = {isa = PBXFileReference; path = 05_flight_board_regressions.feature; sourceTree = "<group>"; };
 		738D802D5BD6BFCE20742A6F /* 02_search_cancellation.feature */ = {isa = PBXFileReference; path = 02_search_cancellation.feature; sourceTree = "<group>"; };
 		7E27141318AE789327D6FBFB /* decisions.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = decisions.md; sourceTree = "<group>"; };
+		837CD0C1C7F67146F9E02A1D /* SearchBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBoardView.swift; sourceTree = "<group>"; };
 		96D5DC004C91AA8488B4EBF9 /* BoardUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BoardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AEE04CE3BC19FE468955C0E5 /* 01_flight_search_and_details.feature */ = {isa = PBXFileReference; path = 01_flight_search_and_details.feature; sourceTree = "<group>"; };
 		F0874F74077538909C406169 /* 04_flight_pagination.feature */ = {isa = PBXFileReference; path = 04_flight_pagination.feature; sourceTree = "<group>"; };
@@ -40,8 +42,17 @@
 			isa = PBXGroup;
 			children = (
 				1204354754310E362C959DAB /* Composition */,
+				07805F7D7CFCDD841ED04EE3 /* Features */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		07805F7D7CFCDD841ED04EE3 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				AC82A19476843B09A718D173 /* FlightSearch */,
+			);
+			path = Features;
 			sourceTree = "<group>";
 		};
 		1204354754310E362C959DAB /* Composition */ = {
@@ -80,6 +91,14 @@
 			path = features;
 			sourceTree = "<group>";
 		};
+		6C37AA10E7DBAB0C2C9A9DF5 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				837CD0C1C7F67146F9E02A1D /* SearchBoardView.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
 		7EBA3986B4E0765C985054EC /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -95,6 +114,14 @@
 				60A20AA9B8BB0479A1FB2576 /* BoardLaunchTests.swift */,
 			);
 			path = Search;
+			sourceTree = "<group>";
+		};
+		AC82A19476843B09A718D173 /* FlightSearch */ = {
+			isa = PBXGroup;
+			children = (
+				6C37AA10E7DBAB0C2C9A9DF5 /* Presentation */,
+			);
+			path = FlightSearch;
 			sourceTree = "<group>";
 		};
 		BECA9FF37158096D5A7C1C18 = {
@@ -203,6 +230,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D0A93C2C4C315A98F9AC7A99 /* FlightSearchApp.swift in Sources */,
+				6251EE1284828C353B504D50 /* SearchBoardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
