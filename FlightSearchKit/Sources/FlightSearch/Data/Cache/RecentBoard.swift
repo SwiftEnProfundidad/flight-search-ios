@@ -2,15 +2,21 @@ import FlightDomain
 import Foundation
 
 public actor RecentBoard: FlightRepository, FlightPaging {
+    private struct SavedPage {
+        let sequence: UInt64
+        let page: FlightPage
+    }
+
     private struct Entry {
         let edition: UUID
         let deadline: Duration
-        let first: FlightPage
-        var pages: [Int: FlightPage] = [:]
+        let first: SavedPage
+        var pages: [Int: SavedPage] = [:]
     }
 
     private let feed: any BoardFeed
     private let now: @Sendable () -> Duration
+    private var sequence: UInt64 = 0
     private let lifetime = Duration.seconds(180)
     private var entries: [SearchTerm: Entry] = [:]
 
@@ -22,11 +28,13 @@ public actor RecentBoard: FlightRepository, FlightPaging {
 
     public func first(for term: SearchTerm) async throws -> FlightPage {
         try Task.checkCancellation()
-        if let entry = validEntry(for: term) { return entry.first }
+        if let entry = validEntry(for: term) { return entry.first.page }
+        let request = nextSequence()
         let batch = try await fetch(term, offset: 0)
+        if let latest = validEntry(for: term)?.first, latest.sequence > request { return latest.page }
         let edition = UUID()
         let page = batch.page(for: term, offset: 0, edition: edition)
-        entries[term] = Entry(edition: edition, deadline: now() + lifetime, first: page)
+        entries[term] = Entry(edition: edition, deadline: now() + lifetime, first: SavedPage(sequence: request, page: page))
         return page
     }
 
@@ -35,14 +43,21 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         guard let entry = validEntry(for: cursor.term), entry.edition == cursor.edition else {
             return .replace(try await first(for: cursor.term))
         }
-        if let cached = entry.pages[cursor.offset] { return .append(cached) }
+        if let cached = entry.pages[cursor.offset] { return .append(cached.page) }
+        let request = nextSequence()
         let batch = try await fetch(cursor.term, offset: cursor.offset)
         guard validEntry(for: cursor.term)?.edition == cursor.edition else {
             return .replace(try await first(for: cursor.term))
         }
+        if let latest = entries[cursor.term]?.pages[cursor.offset], latest.sequence > request { return .append(latest.page) }
         let page = batch.page(for: cursor.term, offset: cursor.offset, edition: cursor.edition)
-        entries[cursor.term]?.pages[cursor.offset] = page
+        entries[cursor.term]?.pages[cursor.offset] = SavedPage(sequence: request, page: page)
         return .append(page)
+    }
+
+    private func nextSequence() -> UInt64 {
+        sequence += 1
+        return sequence
     }
 
     private func fetch(_ term: SearchTerm, offset: Int) async throws -> BoardBatch {
