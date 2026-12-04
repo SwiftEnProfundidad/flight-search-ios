@@ -1,0 +1,10 @@
+name: Flight board checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/validate.sh

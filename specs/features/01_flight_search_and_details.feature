@@ -7,13 +7,13 @@ Feature: Find a flight on the airport board
     When the board appears
     Then I can enter a flight, airport, city or airline
 
-  @happy_path @FS01 @testSelectSecondOccurrenceAndReturn
+  @happy_path @FS01 @testSelectSecondOccurrenceAndReturn @testDatedOccurrencesAndOppositeDirectionsHaveTheirOwnIdentity
   Scenario: Inspect one occurrence of a recurring flight
     Given the same flight number is listed on two dates
     When I open the second row and return
     Then I see its own airline, route and scheduled time before returning to my results
 
-  @happy_path @FS02 @testQueriesUseBoardSearchSemantics
+  @happy_path @FS02 @testQueriesUseBoardSearchSemantics @testKeywordAndServiceRequestsReachThePublishedDataset @testValidInputReturnsTheMatchingRepositoryPage
   Scenario: Search by words or a service number
     Given the board accepts airport codes, cities, airlines and service numbers
     When I search for Barc, Madrid Iberia or IB 0398
@@ -25,7 +25,7 @@ Feature: Find a flight on the airport board
     When I search the shipping app for that service number
     Then I can open a reported occurrence and read its route and scheduled time
 
-  @sad_path @FS04 @testRetryAfterUnavailableBoard
+  @sad_path @FS04 @testRetryAfterUnavailableBoard @testRejectsHTTPFailureInvalidEnvelopeAndMalformedJSON
   Scenario: Recover from an unavailable board
     Given a search has failed
     When I retry the same search
@@ -37,7 +37,7 @@ Feature: Find a flight on the airport board
     When I retry the search and then retry loading more
     Then I see the original rows while retrying the page and the final count and list are correct
 
-  @edge_case @FS03 @testBlankInputSkipsRepository
+  @edge_case @FS03 @testBlankInputSkipsRepository @testEmptyAndBlankHaveDifferentStates
   Scenario: Ignore blank input
     Given the field contains only spaces or punctuation
     When I submit it

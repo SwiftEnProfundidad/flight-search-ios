@@ -43,7 +43,7 @@ Feature: Browse the rest of a board
     When the older call succeeds last
     Then future readers get the later successful page
 
-  @edge_case @FS22 @testMergeSortsUniqueOperationsAndCountsRawRows
+  @edge_case @FS22 @testMergeSortsUniqueOperationsAndCountsRawRows @testReadsUsableOperationsAndCountsAllRawRows
   Scenario: Read overlapping or incomplete remote pages
     Given the board returns duplicate operations, unordered rows or unreadable records
     When I browse the pages
