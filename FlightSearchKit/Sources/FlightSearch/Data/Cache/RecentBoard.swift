@@ -31,7 +31,10 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         if let entry = validEntry(for: term) { return entry.first.page }
         let request = nextSequence()
         let batch = try await fetch(term, offset: 0)
-        if let latest = validEntry(for: term)?.first, latest.sequence > request { return latest.page }
+        if let latest = entries[term], latest.first.sequence > request {
+            if now() < latest.deadline { return latest.first.page }
+            return try await first(for: term)
+        }
         let edition = UUID()
         let page = batch.page(for: term, offset: 0, edition: edition)
         entries[term] = Entry(edition: edition, deadline: now() + lifetime, first: SavedPage(sequence: request, page: page))
