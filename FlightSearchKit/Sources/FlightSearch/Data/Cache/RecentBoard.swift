@@ -21,8 +21,9 @@ public actor RecentBoard: FlightRepository, FlightPaging {
     }
 
     public func first(for term: SearchTerm) async throws -> FlightPage {
+        try Task.checkCancellation()
         if let entry = validEntry(for: term) { return entry.first }
-        let batch = try await feed.read(term, offset: 0)
+        let batch = try await fetch(term, offset: 0)
         let edition = UUID()
         let page = batch.page(for: term, offset: 0, edition: edition)
         entries[term] = Entry(edition: edition, deadline: now() + lifetime, first: page)
@@ -30,17 +31,29 @@ public actor RecentBoard: FlightRepository, FlightPaging {
     }
 
     public func more(_ cursor: PageCursor) async throws -> PageChange {
+        try Task.checkCancellation()
         guard let entry = validEntry(for: cursor.term), entry.edition == cursor.edition else {
             return .replace(try await first(for: cursor.term))
         }
         if let cached = entry.pages[cursor.offset] { return .append(cached) }
-        let batch = try await feed.read(cursor.term, offset: cursor.offset)
+        let batch = try await fetch(cursor.term, offset: cursor.offset)
         guard validEntry(for: cursor.term)?.edition == cursor.edition else {
             return .replace(try await first(for: cursor.term))
         }
         let page = batch.page(for: cursor.term, offset: cursor.offset, edition: cursor.edition)
         entries[cursor.term]?.pages[cursor.offset] = page
         return .append(page)
+    }
+
+    private func fetch(_ term: SearchTerm, offset: Int) async throws -> BoardBatch {
+        do {
+            let batch = try await feed.read(term, offset: offset)
+            try Task.checkCancellation()
+            return batch
+        } catch {
+            try Task.checkCancellation()
+            throw error
+        }
     }
 
     private func validEntry(for term: SearchTerm) -> Entry? {
