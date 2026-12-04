@@ -27,6 +27,8 @@ public final class SearchBoard {
         self.wait = wait
     }
 
+    deinit { current?.cancel() }
+
     @discardableResult
     public func edit(_ text: String) -> Task<Void, Never>? {
         current?.cancel()
