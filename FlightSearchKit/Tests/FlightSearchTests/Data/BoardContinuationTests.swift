@@ -50,4 +50,22 @@ final class BoardContinuationTests: XCTestCase {
         XCTAssertEqual(continuation, .replace(current))
         await assertOffsets([0, 0], from: feed)
     }
+
+    func testExpiryDuringContinuationDiscardsItsRows() async throws {
+        let (sut, feed, clock) = makeSUT(pending: 3)
+        let term = city
+        let first = Task { try await sut.first(for: term) }
+        try await feed.calls.request(0).succeed(.sample(["FIRST"], total: 3))
+        let page = try await first.value
+        let cursor = try XCTUnwrap(page.next)
+        let load = Task { try await sut.more(cursor) }
+        let stale = try await feed.calls.request(1)
+        clock.set(seconds: 180)
+        stale.succeed(.sample(["OBSOLETE"]))
+        let refresh = try await feed.calls.request(2)
+        XCTAssertEqual(refresh.input.offset, 0)
+        refresh.succeed(.sample(["FRESH"]))
+        let change = try await load.value
+        XCTAssertEqual(change, .replace(FlightPage(flights: [FlightSamples.operation("FRESH")])))
+    }
 }

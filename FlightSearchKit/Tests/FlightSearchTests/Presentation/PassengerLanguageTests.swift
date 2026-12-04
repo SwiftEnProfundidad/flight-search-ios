@@ -1,3 +1,4 @@
+import FlightDomain
 import FlightPresentation
 import XCTest
 
@@ -20,5 +21,11 @@ final class PassengerLanguageTests: XCTestCase {
         }
         XCTAssertEqual(BoardLanguage.spanish.status("Gate change"), "Gate change")
         XCTAssertNil(BoardLanguage.spanish.status(nil))
+    }
+
+    func testWallClockFormattingPreservesAirportTime() throws {
+        let scheduled = try XCTUnwrap(BoardTime("2026-07-14T17:42:00"))
+        XCTAssertTrue(scheduled.formatted(for: Locale(identifier: "es_ES")).contains("17:42"))
+        XCTAssertTrue(scheduled.formatted(for: Locale(identifier: "en_US")).contains("5:42"))
     }
 }

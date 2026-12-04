@@ -36,8 +36,14 @@ struct PassengerJourney {
 extension XCTestCase {
     @MainActor
     func makeSUT(language: String = "en", accessibilitySize: Bool = false) -> PassengerJourney {
+        makeSUT(preferences: [language], region: language == "es" ? "es_ES" : "en_US", accessibilitySize: accessibilitySize)
+    }
+
+    @MainActor
+    func makeSUT(preferences: [String], region: String, accessibilitySize: Bool = false) -> PassengerJourney {
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(" + language + ")", "-AppleLocale", language == "es" ? "es_ES" : "en_US"]
+        let languages = "(" + preferences.joined(separator: ",") + ")"
+        app.launchArguments = ["-AppleLanguages", languages, "-AppleLocale", region]
         if accessibilitySize {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         }
