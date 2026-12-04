@@ -1,0 +1,48 @@
+# Verification history
+
+Five English Gherkin files contain 37 acceptance scenarios. They link to 48 XCTest methods in both directions. The normal Xcode scheme runs 41 unit tests and six simulator UI tests. A separate scheme runs the public-provider UI journey. The main simulator run used an iPhone 17 Pro on iOS 26.2 with Xcode 26.3.
+
+## Behavior-driven increments
+
+The root commit `1fcfd34` contains the initial scenarios and design decision. Later scenarios and refinements have their own specification commits. The table records the first observed red and the passing implementation for each increment. A missing public Swift contract stopped compilation. A failed assertion ran the executable test and observed the wrong result. The launch, navigation and live rows ran on the simulator.
+
+| Behavior | Observed red | Test commit | Green commit |
+| --- | --- | --- | --- |
+| Launch into search | Failed assertion | `f64e49a` | `081b47f` |
+| Normalize search words and identify services | Missing public contract | `268f92d` | `8febe80` |
+| Carrier shapes, suffixes and leading zeros | Failed assertion | `676bbf4` | `210e02d` |
+| Calendar and timestamp validation | Missing public contract | `7a9a047` | `bca7532` |
+| Operation identity and route direction | Missing public contract | `2ac5c9e` | `35eb6ab` |
+| Input policy through a repository double | Missing public contract | `9c1c01f` | `38feeb4` |
+| CKAN endpoint and filters | Missing public contract | `700cd3b` | `4c4b11d` |
+| Wire records, optionals and raw counts | Missing public contract | `4410d53` | `f2ed56a` |
+| Cache hit, expiry and retry | Missing public contract | `bf41ef8` | `05f7c70` |
+| Cached and expired continuations | Missing public contract | `013dc34` | `2513cd6` |
+| Cancellation before late success or failure | Failed assertion | `fedf094` | `9d19c82` |
+| Overlapping reads finishing in reverse order | Failed assertion | `767e73f` | `8e5d0f0` |
+| Chronology, identity and page merging | Missing public contract | `2eefe99` | `5b0c218` |
+| Search states and retry | Missing public contract | `8e01f46` | `b2732df` |
+| Edit, clear and return to the same query | Failed assertion | `37046e0` | `fd4d4ae` |
+| Typing interval | Failed assertion | `984f43f` | `8ea5dd1` |
+| Page actions, retry and changing city | Missing public contract | `de64cf0` | `a579c8b` |
+| Device language and airport status | Missing public contract | `023518b` | `9960a4c` |
+| Cancellation at the URLSession boundary | Missing public contract | `2261486` | `9e30203` |
+| Detail, return navigation and accessibility size | Failed assertion | `6213e2c` | `0ed2d1a` |
+| Shipping app with the public provider | Failed assertion | `f413e39` | `694b6ab` |
+| Numeric or unreadable optional terminal | Failed assertion | `327c059` | `694b6ab` |
+| Visible retry and empty search | Failed assertion | `84f235e` | `bc01857` |
+| Obsolete response after the newer window expires | Failed assertion | `5e2f1c8` | `37514a0` |
+| Continuation through the application port | Missing public contract | `45a304c` | `4c5d25e` |
+| Releasing the model cancels its request | Failed assertion | `35f6df4` | `685182a` |
+
+## Refactoring and regression
+
+Cache and presentation tests share typed `makeSUT` factories. Owned actors, models and controlled request objects are weakly checked from XCTest teardown with `trackForMemoryLeaks`. Value types are exercised through their public initializers and behavior. Simulator tests share one app driver. Test fixtures can complete an earlier request after a newer one. A controlled wait verifies the exact typing interval without sleeping.
+
+The paging refactor in `c90d1d4` moved the append-or-replace decision to PageChange. Factory refactors in `4a82e6a`, `744f900`, `118b000` and `c332b1b` passed their suites. The boundary checks in `6dec9b0` verified existing behavior, including a mixed-language device and a continuation expiring during transfer.
+
+The live journey exposed a wire mismatch. The public dataset supplied the terminal as an integer, while the initial sample used a string. The focused regression at `327c059` reproduced the missing flight. Commit `694b6ab` passed both the regression and the real journey.
+
+## Reproduce
+
+Run `./scripts/validate.sh --live` from the repository root. The command prints its evidence directory, checks Xcode's BDD group, runs SwiftPM and simulator XCTest, checks production line coverage and exercises the live board. Inspect the resulting `Checks.xcresult` and `Live.xcresult` in Xcode. The live check requires network access and a nonempty public board.

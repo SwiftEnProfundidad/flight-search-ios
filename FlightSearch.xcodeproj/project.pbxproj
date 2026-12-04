@@ -133,6 +133,7 @@
 		6C79895BF2B5BCE75020CC93 /* BoardCancellationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardCancellationTests.swift; sourceTree = "<group>"; };
 		6CC45B77470962FDBC3F4313 /* PublicBoardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicBoardTests.swift; sourceTree = "<group>"; };
 		76E925A85B436DC0D50E8807 /* JourneyUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = JourneyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7CBB3844CCF6C7ECFB194FF4 /* verification.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = verification.md; sourceTree = "<group>"; };
 		7E27141318AE789327D6FBFB /* decisions.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = decisions.md; sourceTree = "<group>"; };
 		837CD0C1C7F67146F9E02A1D /* SearchBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBoardView.swift; sourceTree = "<group>"; };
 		8590AF5D7DDE59DC18A23BD3 /* FlightBoardRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightBoardRoot.swift; sourceTree = "<group>"; };
@@ -478,6 +479,7 @@
 			isa = PBXGroup;
 			children = (
 				3044141331258C4548014F24 /* product.md */,
+				7CBB3844CCF6C7ECFB194FF4 /* verification.md */,
 				56FF15A50B366FE9938E59F8 /* architecture */,
 			);
 			path = docs;
