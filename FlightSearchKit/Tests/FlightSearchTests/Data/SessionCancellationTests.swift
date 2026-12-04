@@ -23,10 +23,20 @@ final class SessionCancellationTests: XCTestCase {
         defer { session.invalidateAndCancel() }
         let search = makeSUT(feed: CKANBoard(session: session))
 
-        let task = Task { try await search.first(for: term) }
-        await fulfillment(of: [events.started], timeout: 3)
+        let deadline: TimeInterval = 3
+        let finished = XCTestExpectation(description: "The search caller finished")
+        let task = Task {
+            defer { finished.fulfill() }
+            return try await search.first(for: term)
+        }
+        guard await XCTWaiter.fulfillment(of: [events.started], timeout: deadline) == .completed else {
+            task.cancel()
+            return XCTFail("URL loading never started")
+        }
         task.cancel()
-        await fulfillment(of: [events.stopped], timeout: 3)
+        guard await XCTWaiter.fulfillment(of: [events.stopped, finished], timeout: deadline) == .completed else {
+            return XCTFail("Cancellation did not stop the transfer and finish the caller before the deadline")
+        }
         do {
             _ = try await task.value
             XCTFail("The cancelled URLSession request must end")

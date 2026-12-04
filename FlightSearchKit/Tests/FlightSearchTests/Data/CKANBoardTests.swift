@@ -21,11 +21,20 @@ final class CKANBoardTests: XCTestCase {
     }
 
     func testRejectsHTTPFailureInvalidEnvelopeAndMalformedJSON() async {
-        for (body, status) in [("{}", 503), (#"{"success":false,"result":{"total":0,"records":[]}}"#, 200), ("{", 200)] {
+        let valid = #"{"success":true,"result":{"total":0,"records":[]}}"#
+        let refused = #"{"success":false,"result":{"total":0,"records":[]}}"#
+        let cases: [(String, Int, (any Error) -> Bool)] = [
+            (valid, 503, { ($0 as? URLError)?.code == .badServerResponse }),
+            (refused, 200, { ($0 as? URLError)?.code == .cannotParseResponse }),
+            ("{", 200, { $0 is DecodingError })
+        ]
+        for (body, status, matches) in cases {
             do {
                 _ = try await makeSUT(body: body, status: status).read(.prefixes(["mad"]), offset: 0)
-                XCTFail("An unavailable board must be retryable")
-            } catch {}
+                XCTFail("Accepted invalid board response with HTTP \(status)")
+            } catch {
+                XCTAssertTrue(matches(error), "Unexpected error for HTTP \(status): \(error)")
+            }
         }
     }
 

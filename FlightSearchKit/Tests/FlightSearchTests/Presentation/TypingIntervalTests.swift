@@ -5,21 +5,21 @@ import XCTest
 final class TypingIntervalTests: XCTestCase {
     func testDebounceSendsOnlySettledInput() async throws {
         let waits: PendingCalls<Duration, Void> = makePendingCalls(2)
-        let session = makeSUT(searchRequests: 1, wait: waits.send)
-        let earlier = try XCTUnwrap(session.sut.edit("Ma"))
+        let repository = makeRecordingRepository()
+        let sut = makeSUT(searching: repository, wait: waits.send)
+        let earlier = try XCTUnwrap(sut.edit("Ma"))
         let interrupted = try await waits.request(0)
-        let latest = try XCTUnwrap(session.sut.edit("Mad"))
+        let latest = try XCTUnwrap(sut.edit("Mad"))
         let settled = try await waits.request(1)
         XCTAssertTrue(waits.wasCancelled(0))
         XCTAssertEqual(settled.input, .milliseconds(300))
         interrupted.succeed(())
         await earlier.value
-        XCTAssertEqual(session.calls.count, 0)
+        let interruptedTerms = await repository.terms
+        XCTAssertTrue(interruptedTerms.isEmpty, "Interrupted input reached the repository")
         settled.succeed(())
-        let request = try await session.calls.request(0)
-        XCTAssertEqual(request.input, .prefixes(["mad"]))
-        request.succeed(FlightPage(flights: []))
         await latest.value
-        XCTAssertEqual(session.calls.count, 1)
+        let sent = await repository.terms
+        XCTAssertEqual(sent, [.prefixes(["mad"])])
     }
 }

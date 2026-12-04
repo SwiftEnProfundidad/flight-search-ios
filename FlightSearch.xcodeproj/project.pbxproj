@@ -61,6 +61,7 @@
 		D0B6626A5205A7FE797AA1D6 /* FlightDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 2D93815086837ECC6277E5C4 /* FlightDomain */; };
 		D65DA7CBE63C5196F567DDDA /* FlightSamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91491744569FF7655C07AAB8 /* FlightSamples.swift */; };
 		D76BB599D95D05E7B98507D6 /* FlightApplication in Frameworks */ = {isa = PBXBuildFile; productRef = 5B069B223237C98A7F99EA46 /* FlightApplication */; };
+		DF2AE9C9C6678A3B2D594E97 /* RecordingRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E8838B76B41D06AA0D7081D /* RecordingRepository.swift */; };
 		E295A2E81732171010E9B052 /* OverlappingReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF2DFFEA474BC4ACF54FB57E /* OverlappingReaderTests.swift */; };
 		EC67639679FBCA0E05BBE1BC /* SearchBoardStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8F25E3D06546D3FE7ACDE5 /* SearchBoardStateTests.swift */; };
 		ECB0C64BCAD65A4BAA49FE69 /* LoadNextFlightsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC7669AF078C6E5A15580DE3 /* LoadNextFlightsTests.swift */; };
@@ -136,6 +137,7 @@
 		7E27141318AE789327D6FBFB /* decisions.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = decisions.md; sourceTree = "<group>"; };
 		837CD0C1C7F67146F9E02A1D /* SearchBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBoardView.swift; sourceTree = "<group>"; };
 		8590AF5D7DDE59DC18A23BD3 /* FlightBoardRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightBoardRoot.swift; sourceTree = "<group>"; };
+		8E8838B76B41D06AA0D7081D /* RecordingRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingRepository.swift; sourceTree = "<group>"; };
 		91491744569FF7655C07AAB8 /* FlightSamples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightSamples.swift; sourceTree = "<group>"; };
 		96D5DC004C91AA8488B4EBF9 /* BoardUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BoardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		99710B789F7905E57C639336 /* SampleBoard.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SampleBoard.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -430,6 +432,7 @@
 				91491744569FF7655C07AAB8 /* FlightSamples.swift */,
 				0B9CACDB061A1EF5C330574A /* PagingDouble.swift */,
 				2CC2796A8CD1A5BAF5492B53 /* PendingCalls.swift */,
+				8E8838B76B41D06AA0D7081D /* RecordingRepository.swift */,
 				C8EE3EC798D05A4272FC1159 /* SearchDouble.swift */,
 				4F6AB867ED2B943F5382823B /* SearchSession.swift */,
 				F7782078BAECCF1623620D7E /* Data */,
@@ -753,6 +756,7 @@
 				AFA5CD6E6041222C5D3BC99D /* PassengerLanguageTests.swift in Sources */,
 				12CB970B1E329850C0412BF0 /* PendingCalls.swift in Sources */,
 				C67534C1A2B7119E34053DDB /* RecentBoardTests.swift in Sources */,
+				DF2AE9C9C6678A3B2D594E97 /* RecordingRepository.swift in Sources */,
 				EC67639679FBCA0E05BBE1BC /* SearchBoardStateTests.swift in Sources */,
 				FA4E7C1C9245134A7FB165CB /* SearchDouble.swift in Sources */,
 				3CA474D8C003083E4E692338 /* SearchLifetimeTests.swift in Sources */,
