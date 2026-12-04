@@ -6,6 +6,22 @@ import XCTest
 final class BoardContinuationTests: XCTestCase {
     private let city = SearchTerm.prefixes(["barcelona"])
 
+    func testShrinkingBoardReplacesIncompatiblePages() async throws {
+        let visible = (1...50).map { "FL\($0)" }
+        let fresh = Array(visible.dropLast())
+        let (sut, feed, _) = makeSUT(replies: [.success(.sample(visible, total: 51)), .success(.sample([], total: 49)),
+                                               .success(.sample(fresh))])
+        let previous = try await sut.first(for: city)
+        let cursor = try XCTUnwrap(previous.next)
+        let change = try await sut.more(cursor)
+        let replacement = FlightPage(flights: fresh.map { FlightSamples.operation($0) })
+        XCTAssertEqual(change, .replace(replacement))
+        XCTAssertEqual(previous.applying(change), replacement)
+        let cached = try await sut.first(for: city)
+        XCTAssertEqual(cached, replacement)
+        await assertOffsets([0, 50, 0], from: feed)
+    }
+
     func testCachedPagesShareFirstDeadline() async throws {
         let (sut, feed, clock) = makeSUT(replies: [.success(.sample(["FIRST"], total: 3)), .success(.sample(["LAST"], total: 3, raw: 2)),
                                  .success(.sample(["RENEWED"]))])

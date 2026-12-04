@@ -7,6 +7,21 @@ final class RecentBoardTests: XCTestCase {
     private let madrid = SearchTerm.prefixes(["madrid"])
     private let rome = SearchTerm.prefixes(["rome"])
 
+    func testAccentedPrefixesShareTheWireQueryAndCachedPage() async throws {
+        let (sut, feed, _) = makeSUT(replies: [.success(.sample(["PAR1"]))])
+        let first = try XCTUnwrap(SearchTerm.parse("París"))
+        let second = try XCTUnwrap(SearchTerm.parse("PARIS"))
+        XCTAssertEqual(first, second)
+        let url = try BoardEndpoint().url(for: first, offset: 0)
+        let parameters = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+        XCTAssertEqual(parameters?.first { $0.name == "q" }?.value, "paris:*")
+        for spelling in [first, second] {
+            let page = try await sut.first(for: spelling)
+            XCTAssertEqual(page.flights.map(\.service), ["PAR1"])
+        }
+        await assertOffsets([0], from: feed)
+    }
+
     func testCacheBoundaryMeasuredFromLoad() async throws {
         let (sut, feed, clock) = makeSUT(replies: [.success(.sample(["FIRST"])), .success(.sample(["FRESH"]))])
         for (second, expected) in [(0, "FIRST"), (179, "FIRST"), (180, "FRESH"), (181, "FRESH")] {

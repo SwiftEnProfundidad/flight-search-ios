@@ -25,6 +25,23 @@ final class BrowseMoreTests: XCTestCase {
 
     private let finalPage = FlightPage(flights: [FlightSamples.operation("MAD2")], total: 2)
 
+    func testCancellingCurrentContinuationAllowsRetry() async throws {
+        let board = try await makeSUT(pageAttempts: 2)
+        let task = try XCTUnwrap(board.sut.loadMore())
+        let pending = try await board.calls.request(0)
+        task.cancel()
+        pending.succeed(.append(finalPage))
+        await task.value
+        XCTAssertEqual(board.sut.phase, .matches(board.first))
+        XCTAssertEqual(board.sut.footer, .ready)
+        let retry = try XCTUnwrap(board.sut.loadMore())
+        let next = try await board.calls.request(1)
+        XCTAssertEqual(next.input, pending.input)
+        next.succeed(.append(finalPage))
+        await retry.value
+        XCTAssertEqual(board.sut.phase, .matches(board.first.applying(.append(finalPage))))
+    }
+
     func testDoubleTapLoadsOneContinuation() async throws {
         let board = try await makeSUT(pageAttempts: 1)
         let more = try XCTUnwrap(board.sut.loadMore())

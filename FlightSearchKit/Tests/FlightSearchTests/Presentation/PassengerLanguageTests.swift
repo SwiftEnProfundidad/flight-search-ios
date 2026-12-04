@@ -14,7 +14,8 @@ final class PassengerLanguageTests: XCTestCase {
         let terms = [("LANDED", "Landed", "Aterrizado"), ("LANDING", "Landing", "Aterrizando"),
                      ("ON TIME", "On time", "En hora"), ("DELAYED", "Delayed", "Retrasado"),
                      ("CANCELED", "Cancelled", "Cancelado"), ("CANCELLED", "Cancelled", "Cancelado"),
-                     ("DEPARTED", "Departed", "Ha salido"), ("BOARDING", "Boarding", "Embarcando")]
+                     ("NOT FINAL", "Not final", "Provisional"), ("FINAL", "Final", "Confirmado"),
+                     ("EARLY", "Early", "Adelantado"), ("DEPARTED", "Departed", "Ha salido"), ("BOARDING", "Boarding", "Embarcando")]
         for (report, english, spanish) in terms {
             XCTAssertEqual(BoardLanguage.english.status(report), english)
             XCTAssertEqual(BoardLanguage.spanish.status(report.lowercased()), spanish)

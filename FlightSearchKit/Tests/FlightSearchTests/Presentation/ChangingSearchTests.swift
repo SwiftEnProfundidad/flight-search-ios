@@ -7,6 +7,20 @@ final class ChangingSearchTests: XCTestCase {
     private let current = FlightPage(flights: [FlightSamples.operation("NEW")])
     private let old = FlightPage(flights: [FlightSamples.operation("OLD")])
 
+    func testCancellingCurrentSearchAllowsRetry() async throws {
+        let session = makeSUT(searchRequests: 2)
+        let (task, first) = try await session.start("MAD", at: 0)
+        task.cancel()
+        first.succeed(old)
+        await task.value
+        XCTAssertEqual(session.sut.phase, .idle)
+        XCTAssertEqual(session.sut.query, "MAD")
+        let retry = try XCTUnwrap(session.sut.retry())
+        try await session.calls.request(1).succeed(current)
+        await retry.value
+        XCTAssertEqual(session.sut.phase, .matches(current))
+    }
+
     func testSupersededResponsesCannotPublish() async throws {
         for lateFailure in [true, false] {
             let session = makeSUT(searchRequests: 2)
