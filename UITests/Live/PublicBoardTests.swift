@@ -14,6 +14,26 @@ final class PublicBoardTests: XCTestCase {
         }
     }
 
+    func testPublisherSampleSkipsUnsearchableRows() throws {
+        let usable = ["CHOPER": "IB", "CHFLTN": "0398", "CHOPERD": "Iberia", "CHAORD": "A",
+                      "CHLOC1": "MAD", "CHLOC1T": "Madrid", "CHSTOL": "2024-02-29T12:15:00"]
+        var records: [Any] = [NSNull()]
+        for (field, invalid) in [("CHFLTN", ""), ("CHOPER", "12"), ("CHFLTN", "12-7"),
+                                 ("CHSTOL", "2025-02-29T12:15:00"), ("CHSTOL", "2026-10-10T25:00:00"),
+                                 ("CHLOC1", " "), ("CHLOC1T", ""), ("CHAORD", "?"), ("CHOPERD", "")] {
+            var broken = usable
+            broken["CHFLTN"] = "9999"
+            broken[field] = invalid
+            records.append(broken)
+        }
+        let invalid = try JSONSerialization.data(withJSONObject: ["success": true, "result": ["records": records]])
+        XCTAssertNil(try candidate(in: invalid))
+        records.append(usable)
+        let mixed = try JSONSerialization.data(withJSONObject: ["success": true, "result": ["records": records]])
+        let report = try XCTUnwrap(candidate(in: mixed))
+        XCTAssertEqual(report.carrier + report.number, "IB0398")
+    }
+
     private func sampleFromPublisher() async throws -> Report {
         var address = URLComponents()
         address.scheme = "https"
@@ -25,8 +45,12 @@ final class PublicBoardTests: XCTestCase {
         let (data, response) = try await URLSession.shared.data(from: XCTUnwrap(address.url))
         let http = try XCTUnwrap(response as? HTTPURLResponse)
         XCTAssertEqual(http.statusCode, 200, "The public board must be available for the live check")
+        return try XCTUnwrap(candidate(in: data))
+    }
+
+    private func candidate(in data: Data) throws -> Report? {
         let board = try JSONDecoder().decode(PublishedBoard.self, from: data)
-        return try XCTUnwrap(board.result.records.first { !$0.carrier.isEmpty && !$0.number.isEmpty })
+        return board.result.records.first { !$0.carrier.isEmpty && !$0.number.isEmpty }
     }
 
     private struct Report: Decodable {

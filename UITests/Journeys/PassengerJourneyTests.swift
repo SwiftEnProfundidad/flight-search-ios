@@ -1,8 +1,22 @@
+import Vision
 import XCTest
 
 @MainActor
 final class PassengerJourneyTests: XCTestCase {
     private let longAirline = "Iberia Regional Air Nostrum International Passenger Services"
+
+    func testSampleSearchHonoursBothServiceFilters() throws {
+        let board = makeSUT()
+        board.search("IB0412")
+        try board.openOccurrence(at: 0)
+        XCTAssertEqual(board.value("flightNumber"), "IB0412")
+        for service in ["XX0398", "IB398"] {
+            let unmatched = makeSUT()
+            unmatched.search(service)
+            XCTAssertTrue(unmatched.app.staticTexts["No matching flights"].waitForExistence(timeout: PassengerJourney.timeout), service)
+            XCTAssertEqual(unmatched.rows.count, 0)
+        }
+    }
 
     func testSelectSecondOccurrenceAndReturn() throws {
         let board = makeSUT()
@@ -25,6 +39,16 @@ final class PassengerJourneyTests: XCTestCase {
         board.search("IB0398")
         try board.openOccurrence(at: 1)
         XCTAssertEqual(board.value("airline"), longAirline)
+        let field = board.element("airline")
+        let screenshot = field.screenshot()
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.recognitionLanguages = ["es-ES", "en-US"]
+        let image = try XCTUnwrap(screenshot.image.cgImage)
+        try VNImageRequestHandler(cgImage: image).perform([request])
+        let visibleWords = request.results?.compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ") ?? ""
+        let letters: (String) -> String = { $0.lowercased().filter(\.isLetter) }
+        XCTAssertTrue(letters(visibleWords).contains(letters(longAirline)), "Airline text visible on screen: \(visibleWords)")
         let status = board.element("status")
         for _ in 0..<6 where !status.isHittable { board.app.swipeUp() }
         XCTAssertTrue(status.isHittable)
