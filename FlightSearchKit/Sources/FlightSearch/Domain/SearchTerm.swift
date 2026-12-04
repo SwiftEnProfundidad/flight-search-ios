@@ -7,9 +7,10 @@ public enum SearchTerm: Hashable, Sendable {
     public static func parse(_ input: String) -> Self? {
         let words = input.lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init)
         guard !words.isEmpty else { return nil }
-        if words.count == 2, words[0].count == 2, words[0].allSatisfy(\.isLetter),
-           words[1].allSatisfy(\.isNumber) {
-            return .service(carrier: words[0].uppercased(), number: words[1])
+        let candidate = input.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        if let match = candidate.wholeMatch(of: /([A-Z]{3}|[A-Z0-9]{2})[\s-]*([0-9]{1,4}[A-Z]?)/),
+           match.1.contains(where: \.isLetter) {
+            return .service(carrier: String(match.1), number: String(match.2))
         }
         return .prefixes(words)
     }
