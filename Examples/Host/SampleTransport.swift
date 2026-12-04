@@ -17,9 +17,13 @@ actor SampleTransport {
         if words == "madrid:*" {
             total = rows.count
             visible = Array(rows.dropFirst(offset).prefix(2))
-        } else if words == nil {
-            visible = rows.filter { ($0["CHFLTN"] as? String) == "0398" }
-            total = visible.count
+        } else if words == nil, let filters = parameters.first(where: { $0.name == "filters" })?.value,
+                  let service = try? JSONDecoder().decode(Service.self, from: Data(filters.utf8)) {
+            let matches = rows.filter { row in
+                row["CHOPER"] as? String == service.carrier && row["CHFLTN"] as? String == service.number
+            }
+            visible = Array(matches.dropFirst(offset))
+            total = matches.count
         } else {
             visible = []
             total = 0
@@ -29,6 +33,15 @@ actor SampleTransport {
             throw URLError(.badURL)
         }
         return (try JSONSerialization.data(withJSONObject: envelope), response)
+    }
+
+    private struct Service: Decodable {
+        let carrier: String
+        let number: String
+
+        enum CodingKeys: String, CodingKey {
+            case carrier = "CHOPER", number = "CHFLTN"
+        }
     }
 
     private func reportedRows() throws -> [[String: Any]] {
