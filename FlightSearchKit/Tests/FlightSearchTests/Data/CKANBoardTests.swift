@@ -5,10 +5,7 @@ import XCTest
 
 final class CKANBoardTests: XCTestCase {
     func testReadsUsableOperationsAndCountsAllRawRows() async throws {
-        let valid = """
-        {"CHOPER":" IB ","CHFLTN":"0398","CHOPERD":"Iberia","CHAORD":"A",
-         "CHLOC1":"MAD","CHLOC1T":"Madrid","CHSTOL":"2026-10-10T12:15:00","CHTERM":"3","CHRMINE":"LANDED"}
-        """
+        let valid = Self.arrival
         let departure = valid.replacingOccurrences(of: "\"A\"", with: "\"D\"")
             .replacingOccurrences(of: "\"3\"", with: "null")
             .replacingOccurrences(of: "\"LANDED\"", with: "\" \"")
@@ -29,6 +26,21 @@ final class CKANBoardTests: XCTestCase {
                 _ = try await remote(body, status: status).read(.prefixes(["mad"]), offset: 0)
                 XCTFail("An unavailable board must be retryable")
             } catch {}
+        }
+    }
+
+    private static let arrival = """
+    {"CHOPER":" IB ","CHFLTN":"0398","CHOPERD":"Iberia","CHAORD":"A",
+     "CHLOC1":"MAD","CHLOC1T":"Madrid","CHSTOL":"2026-10-10T12:15:00","CHTERM":"3","CHRMINE":"LANDED"}
+    """
+
+    func testNumericAndUnexpectedOptionalTerminalsKeepTheFlight() async throws {
+        for (wire, expected) in [("3", "3"), ("\"T4S\"", "T4S"), ("null", nil), ("{}", nil)] {
+            let record = Self.arrival.replacingOccurrences(of: "\"CHTERM\":\"3\"", with: "\"CHTERM\":" + wire)
+            let body = #"{"success":true,"result":{"total":1,"records":["# + record + "]}}"
+            let batch = try await remote(body).read(.service(carrier: "IB", number: "0398"), offset: 0)
+            let flight = try XCTUnwrap(batch.flights.first, "Valid flight disappeared for terminal " + wire)
+            XCTAssertEqual(flight.terminal, expected)
         }
     }
 
