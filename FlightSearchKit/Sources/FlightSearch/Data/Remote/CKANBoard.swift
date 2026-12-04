@@ -9,6 +9,10 @@ public struct CKANBoard: BoardFeed {
 
     public init(load: @escaping Load) { self.load = load }
 
+    public init(session: URLSession) {
+        self.init { try await session.data(from: $0) }
+    }
+
     public func read(_ term: SearchTerm, offset: Int) async throws -> BoardBatch {
         let (data, response) = try await load(endpoint.url(for: term, offset: offset))
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
