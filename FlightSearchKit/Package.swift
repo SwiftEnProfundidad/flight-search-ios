@@ -6,11 +6,13 @@ let package = Package(
     platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         .library(name: "FlightDomain", targets: ["FlightDomain"]),
-        .library(name: "FlightData", targets: ["FlightData"])
+        .library(name: "FlightData", targets: ["FlightData"]),
+        .library(name: "FlightPresentation", targets: ["FlightPresentation"])
     ],
     targets: [
         .target(name: "FlightDomain", dependencies: [], path: "Sources/FlightSearch/Domain"),
         .target(name: "FlightData", dependencies: ["FlightDomain"], path: "Sources/FlightSearch/Data"),
-        .testTarget(name: "FlightSearchTests", dependencies: ["FlightDomain", "FlightData"])
+        .target(name: "FlightPresentation", dependencies: ["FlightDomain"], path: "Sources/FlightSearch/Presentation"),
+        .testTarget(name: "FlightSearchTests", dependencies: ["FlightDomain", "FlightData", "FlightPresentation"])
     ]
 )
