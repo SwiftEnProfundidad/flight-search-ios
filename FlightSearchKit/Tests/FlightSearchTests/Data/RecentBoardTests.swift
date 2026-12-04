@@ -7,6 +7,30 @@ final class RecentBoardTests: XCTestCase {
     private let madrid = SearchTerm.prefixes(["madrid"])
     private let rome = SearchTerm.prefixes(["rome"])
 
+    func testReadingAnotherKeyReleasesExpiredSnapshots() {
+        let deadline = Duration.seconds(180)
+        var storage = ExpiringCache<SearchTerm, NSObject>()
+        weak var first: NSObject?
+        weak var other: NSObject?
+        weak var fresh: NSObject?
+        func save(_ term: SearchTerm, until expiry: Duration) -> NSObject {
+            let payload = NSObject()
+            trackForMemoryLeaks(payload)
+            storage.insert(payload, for: term, until: expiry)
+            return payload
+        }
+        first = save(madrid, until: deadline)
+        other = save(rome, until: deadline)
+        let paris = SearchTerm.prefixes(["paris"])
+        fresh = save(paris, until: deadline + .seconds(1))
+        XCTAssertNotNil(first)
+        XCTAssertNotNil(other)
+        XCTAssertTrue(storage.value(for: paris, at: deadline) === fresh)
+        XCTAssertNil(first)
+        XCTAssertNil(other)
+        XCTAssertNotNil(fresh)
+    }
+
     func testAccentedPrefixesShareTheWireQueryAndCachedPage() async throws {
         let (sut, feed, _) = makeSUT(replies: [.success(.sample(["PAR1"]))])
         let first = try XCTUnwrap(SearchTerm.parse("París"))

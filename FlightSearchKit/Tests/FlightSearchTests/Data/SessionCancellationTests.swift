@@ -5,6 +5,12 @@ import os
 import XCTest
 
 final class SessionCancellationTests: XCTestCase {
+    func testBoardTransportBypassesHTTPCaching() {
+        let configuration = URLSessionConfiguration.flightBoard
+        XCTAssertNil(configuration.urlCache)
+        XCTAssertEqual(configuration.requestCachePolicy, .reloadIgnoringLocalCacheData)
+    }
+
     func testCancellingSearchStopsURLSession() async throws {
         let term = SearchTerm.prefixes([UUID().uuidString.lowercased()])
         let url = try BoardEndpoint().url(for: term, offset: 0)
