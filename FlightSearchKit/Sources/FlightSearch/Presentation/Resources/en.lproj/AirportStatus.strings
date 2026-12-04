@@ -5,3 +5,6 @@
 "CANCELLED" = "Cancelled";
 "DEPARTED" = "Departed";
 "BOARDING" = "Boarding";
+"NOT FINAL" = "Not final";
+"FINAL" = "Final";
+"EARLY" = "Early";

@@ -5,13 +5,13 @@ public enum SearchTerm: Hashable, Sendable {
     case service(carrier: String, number: String)
 
     public static func parse(_ input: String) -> Self? {
-        let words = input.lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init)
-        guard !words.isEmpty else { return nil }
         let candidate = input.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         if let match = candidate.wholeMatch(of: /([A-Z]{3}|[A-Z0-9]{2})[\s-]*([0-9]{1,4}[A-Z]?)/),
            match.1.contains(where: \.isLetter) {
             return .service(carrier: String(match.1), number: String(match.2))
         }
-        return .prefixes(words)
+        let words = input.folding(options: [.diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+            .lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init)
+        return words.isEmpty ? nil : .prefixes(words)
     }
 }

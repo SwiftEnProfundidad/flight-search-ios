@@ -5,3 +5,6 @@
 "CANCELLED" = "Cancelado";
 "DEPARTED" = "Ha salido";
 "BOARDING" = "Embarcando";
+"NOT FINAL" = "Provisional";
+"FINAL" = "Confirmado";
+"EARLY" = "Adelantado";
