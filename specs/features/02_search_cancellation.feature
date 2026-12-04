@@ -5,13 +5,13 @@ Feature: Change a search in progress
   Scenario: Wait for typing to settle
     Given I am editing the search field
     When less than 300 milliseconds elapse between edits
-    Then only the final input is sent once it settles
+    Then only the final input is sent once it settles and the check finishes even if an extra query reaches the repository
 
   @happy_path @FS31 @testCancellingSearchStopsURLSession
   Scenario: Release a live HTTP request when the passenger changes searches
     Given URLSession has started a flight board request
     When its caller cancels during the transfer
-    Then the transport is stopped and the caller receives cancellation
+    Then the transport is stopped and the caller receives cancellation within the test deadline
 
   @sad_path @FS05 @testSupersededResponsesCannotPublish
   Scenario: Ignore an obsolete success or failure
@@ -24,6 +24,12 @@ Feature: Change a search in progress
     Given a transport will fail after its caller cancels
     When the response eventually arrives
     Then the caller receives cancellation and the next search retries the network
+
+  @sad_path @FS40 @testCancellingCurrentSearchAllowsRetry
+  Scenario: Cancel the active search
+    Given a passenger search is in progress
+    When its caller cancels and the flight board finishes responding
+    Then the search leaves its loading state and the same query can be retried
 
   @edge_case @FS06 @testReturningToSameTextDoesNotReviveFirstRequest
   Scenario: Type the original query again

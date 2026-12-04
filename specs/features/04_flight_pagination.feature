@@ -19,6 +19,12 @@ Feature: Browse the rest of a board
     When loading more fails and I try again
     Then the existing rows remain and the retry requests the same offset
 
+  @sad_path @FS41 @testCancellingCurrentContinuationAllowsRetry
+  Scenario: Cancel loading more flights
+    Given I am viewing flights and the next page is loading
+    When its caller cancels the request
+    Then the same rows and load-more control are available and I can retry the same page
+
   @edge_case @FS13 @testChangingCityInvalidatesContinuation
   Scenario: Switch cities while loading more
     Given a continuation is running for one city
@@ -48,3 +54,9 @@ Feature: Browse the rest of a board
     Given the board returns duplicate operations, unordered rows or unreadable records
     When I browse the pages
     Then valid operations appear once in chronological order and continuation advances by raw records until exhausted
+
+  @edge_case @FS42 @testShrinkingBoardReplacesIncompatiblePages
+  Scenario: Browse a board that shrank between pages
+    Given the board has reported 50 of 51 records
+    When the continuation reports only 49 records in total
+    Then the list restarts at the beginning and the count and rows come from the refreshed board

@@ -19,6 +19,18 @@ Feature: Find a flight on the airport board
     When I search for Barc, Madrid Iberia or IB 0398
     Then the board searches all word prefixes or the exact carrier and number as appropriate
 
+  @happy_path @FS37 @testAccentedPrefixesShareTheWireQueryAndCachedPage
+  Scenario: Find the same flight with either spelling of a city
+    Given the airport publishes a Paris flight
+    When I search for París and then Paris within three minutes
+    Then both spellings return the same flights through one paris prefix request
+
+  @happy_path @FS38 @testSampleSearchHonoursBothServiceFilters
+  Scenario: Select exactly the requested sample service
+    Given two carriers or flight numbers can differ by one field
+    When I search the sample board for a specific service
+    Then only matching carrier and number pairs are returned and incomplete filters return no flights
+
   @happy_path @FS30 @testLiveSearchDisplaysReportedOperation
   Scenario: Find an operation reported by the public board
     Given the public board is online and contains a current operation
@@ -30,12 +42,19 @@ Feature: Find a flight on the airport board
     Given a search has failed
     When I retry the same search
     Then a new request can display its results
+    And a failing HTTP status takes precedence over a valid board payload
 
   @sad_path @FS33 @testPassengerRetriesSearchAndLaterPage
   Scenario: Recover through the visible search and pagination controls
     Given the board initially fails and a later page also fails once
     When I retry the search and then retry loading more
     Then I see the original rows while retrying the page and the final count and list are correct
+
+  @sad_path @FS39 @testPublisherSampleSkipsUnsearchableRows
+  Scenario: Choose a navigable service from a mixed publisher page
+    Given some published rows lack a searchable service, route or valid local time
+    When the live check chooses a service from that page
+    Then one independently usable record supplies the service and incomplete records cannot prevent navigation
 
   @edge_case @FS03 @testBlankInputSkipsRepository @testEmptyAndBlankHaveDifferentStates
   Scenario: Ignore blank input

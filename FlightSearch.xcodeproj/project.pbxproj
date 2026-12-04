@@ -148,6 +148,7 @@
 		BE4758568DF9739BE05D0360 /* dependencies.svg */ = {isa = PBXFileReference; path = dependencies.svg; sourceTree = "<group>"; };
 		C8EE3EC798D05A4272FC1159 /* SearchDouble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchDouble.swift; sourceTree = "<group>"; };
 		C9F00D612D8AA4D169C41E23 /* FlightRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightRow.swift; sourceTree = "<group>"; };
+		CDAE781E49C2719F68F642A9 /* 06_delivery_validation.feature */ = {isa = PBXFileReference; path = 06_delivery_validation.feature; sourceTree = "<group>"; };
 		CEE24F46D353B6AAAB28752B /* BoardMergingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardMergingTests.swift; sourceTree = "<group>"; };
 		D2023E25DA1540561F1C441B /* FlightOperationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightOperationTests.swift; sourceTree = "<group>"; };
 		D3E31DEB93054D4595D92351 /* 01_flight_search_and_details.feature */ = {isa = PBXFileReference; path = 01_flight_search_and_details.feature; sourceTree = "<group>"; };
@@ -267,6 +268,7 @@
 				FCD64E82E416A0E196270A85 /* 03_search_cache.feature */,
 				EF4228F9AB10F2A775A6798D /* 04_flight_pagination.feature */,
 				A0497DD9F551B81B203C7A28 /* 05_flight_board_regressions.feature */,
+				CDAE781E49C2719F68F642A9 /* 06_delivery_validation.feature */,
 			);
 			name = BDD;
 			path = specs/features;

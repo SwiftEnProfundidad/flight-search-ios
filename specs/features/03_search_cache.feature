@@ -13,6 +13,12 @@ Feature: Reuse recent board results
     When I repeat both searches
     Then each receives its own saved result without a network call
 
+  @happy_path @FS43 @testBoardTransportBypassesHTTPCaching
+  Scenario: Keep the repository in charge of reusing flight searches
+    Given the airport can mark HTTP responses as cacheable
+    When the shipping flight board opens its transport
+    Then requests bypass the HTTP cache and the session retains no URL cache
+
   @sad_path @FS10 @testFailedRefreshRemainsRetryable
   Scenario: Retry an expired query after a failure
     Given the entry has expired
@@ -30,3 +36,9 @@ Feature: Reuse recent board results
     Given a later reader has renewed my query while my own request is still in flight
     When that newer snapshot expires before my older response arrives
     Then the board obtains fresh results and my old response cannot start a new three-minute window
+
+  @edge_case @FS44 @testReadingAnotherKeyReleasesExpiredSnapshots
+  Scenario: Release expired flight data while browsing other queries
+    Given several saved query snapshots share a deadline and another is still fresh
+    When a passenger reads a different query at that deadline
+    Then expired payloads are released together and the fresh snapshot remains available

@@ -3,7 +3,7 @@ Feature: Read the board in the passenger's language
 
   @happy_path @FS24 @testStatusUsesPassengerLanguage
   Scenario: Read an airport status
-    Given the board supplies a known status in English
+    Given the board supplies a known status in English, including NOT FINAL, FINAL or EARLY
     When I view an English or Spanish detail
     Then the status appears in the selected language and an unknown report keeps its original wording
 
@@ -23,7 +23,7 @@ Feature: Read the board in the passenger's language
   Scenario: Read a long airline name
     Given I use the largest accessibility text size
     When I open a flight with a long airline name
-    Then its full name is accessible and its details can be reached by scrolling
+    Then the entire airline name is visible on screen, VoiceOver reads the same name and I can scroll through the details
 
   @edge_case @FS28 @testMalformedClocksAreDiscarded
   Scenario: Reject malformed airport times
