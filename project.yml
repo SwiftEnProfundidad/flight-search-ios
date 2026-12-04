@@ -13,7 +13,6 @@ settings:
     SWIFT_STRICT_CONCURRENCY: complete
     SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
     GENERATE_INFOPLIST_FILE: YES
-    CODE_SIGNING_ALLOWED: NO
 targetTemplates:
   BoardModules:
     dependencies:
@@ -38,6 +37,13 @@ targets:
       PRODUCT_BUNDLE_IDENTIFIER: org.flightboard.search
       INFOPLIST_KEY_UILaunchScreen_Generation: YES
       INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+  BoardUnitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [FlightSearchKit/Tests/FlightSearchTests]
+    templates: [BoardModules]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.flightboard.search.unittests
   BoardUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -82,7 +88,8 @@ schemes:
       targets:
         FlightSearch: all
     test:
-      targets: [BoardUITests, JourneyUITests]
+      gatherCoverageData: true
+      targets: [BoardUnitTests, BoardUITests, JourneyUITests]
   FlightSearch-Live:
     build:
       targets:

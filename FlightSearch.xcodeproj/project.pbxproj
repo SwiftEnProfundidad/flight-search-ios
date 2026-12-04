@@ -7,37 +7,70 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0CFACFEEBFF2D87CE87E51B9 /* CKANBoardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D698ED5ED132DA93F3B356F1 /* CKANBoardTests.swift */; };
+		12CB970B1E329850C0412BF0 /* PendingCalls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CC2796A8CD1A5BAF5492B53 /* PendingCalls.swift */; };
+		146D47B42DDB07908EF49147 /* FindFlightsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CB34A40F68C6929AA5D8833 /* FindFlightsTests.swift */; };
 		1943F6665C5530311A357EBE /* FlightDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0230A8E0A0046705549B2C2F /* FlightDetailView.swift */; };
+		1AC45E6443CA05ECC4A51F69 /* FlightDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 3F23E00066D20E9F263506DD /* FlightDomain */; };
 		1CF0359AF94C62231A330E1C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3D062872AE59A9FF01E487BD /* Localizable.xcstrings */; };
 		23C39A990D07E6EB1AB53688 /* BoardLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3267C6D5F041D2BACB17CFF1 /* BoardLaunchTests.swift */; };
+		2A0CC6D66F0C71FEF1BD4BF8 /* FlightData in Frameworks */ = {isa = PBXBuildFile; productRef = 6A7C8A53846193A1C5B49405 /* FlightData */; };
+		2A7F6E56BC697CE69653F233 /* ChangingSearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E639D1106ED1D5821BFC0102 /* ChangingSearchTests.swift */; };
 		2D6C2ADB784E5ED70E6050A2 /* PublicBoardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CC45B77470962FDBC3F4313 /* PublicBoardTests.swift */; };
+		2F58C6FD9034D79A800DED6E /* FlightOperationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2023E25DA1540561F1C441B /* FlightOperationTests.swift */; };
 		32AF2BCF2C99E1149A2671C1 /* FlightPresentation in Frameworks */ = {isa = PBXBuildFile; productRef = 38C1EBDDD1EEEA996DBE438C /* FlightPresentation */; };
+		3378417B0814DE245AE98B26 /* BoardMergingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE24F46D353B6AAAB28752B /* BoardMergingTests.swift */; };
 		3B0853193E5063E0AFC7D3DE /* FlightBoardRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8590AF5D7DDE59DC18A23BD3 /* FlightBoardRoot.swift */; };
 		3B91C12CC436309A873BAB40 /* FlightBoardRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8590AF5D7DDE59DC18A23BD3 /* FlightBoardRoot.swift */; };
+		3CA474D8C003083E4E692338 /* SearchLifetimeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E1AD3ED3D665FFCFEB79BB /* SearchLifetimeTests.swift */; };
 		5A06B3CFA9B4A24065E9A5FC /* PassengerJourney.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A0AB30CE87F1B6673791162 /* PassengerJourney.swift */; };
 		6251EE1284828C353B504D50 /* SearchBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837CD0C1C7F67146F9E02A1D /* SearchBoardView.swift */; };
+		63773B9D9B53C88158073A5C /* TypingIntervalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C3112DED5DC624DDF782B0B /* TypingIntervalTests.swift */; };
+		6DCC66FD883E066B30640FA2 /* SearchTermTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 675276B6FF948F6C6EE4F8C3 /* SearchTermTests.swift */; };
 		70D1E7804567C47739A935A6 /* FlightData in Frameworks */ = {isa = PBXBuildFile; productRef = C856D01A443959BBB9F56EE1 /* FlightData */; };
+		729E23157213DAF2019BC5A5 /* BoardEndpointTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D81510CFCADC78804338AEE5 /* BoardEndpointTests.swift */; };
 		8AD2C4CAE900CD1EA8BC8BC4 /* FlightRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F00D612D8AA4D169C41E23 /* FlightRow.swift */; };
+		8CB17C36406E945364525175 /* FlightPresentation in Frameworks */ = {isa = PBXBuildFile; productRef = B51E0729C5A2F3ED92666421 /* FlightPresentation */; };
 		921F4C4DB05325F3F30E0174 /* FlightPresentation in Frameworks */ = {isa = PBXBuildFile; productRef = 5D0D302AE5488C51553C7CFC /* FlightPresentation */; };
 		955E802E8C6737793AF3C7B6 /* PassengerJourney.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A0AB30CE87F1B6673791162 /* PassengerJourney.swift */; };
+		95DC52F1BA5DE1E06AA331C0 /* FlightApplication in Frameworks */ = {isa = PBXBuildFile; productRef = 04DA6CAD046EB18AC187C08A /* FlightApplication */; };
+		98E143EAC9958FFAD5C743F0 /* BrowseMoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B123F323E1568BB0B2216AF /* BrowseMoreTests.swift */; };
+		9AE72644E911828D09FCCB72 /* SearchSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F6AB867ED2B943F5382823B /* SearchSession.swift */; };
 		9B16E5402575A44000246F25 /* FlightData in Frameworks */ = {isa = PBXBuildFile; productRef = 2264E8C130A26F4A26860F81 /* FlightData */; };
+		9C98EEBD50E5FAFE361A4524 /* BoardTimeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162C43329C99A5D41918460E /* BoardTimeTests.swift */; };
 		9F1754BFDF04B04B3CBDCE3E /* SampleTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC3D3EBFBAF147C047BF5EF /* SampleTransport.swift */; };
 		A6ED32345A9A4CA40EED0675 /* BoardResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6897F3A74E0EA56859420CB0 /* BoardResultsView.swift */; };
 		A99A66D52B939319117AFCA3 /* FlightRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F00D612D8AA4D169C41E23 /* FlightRow.swift */; };
 		ACB455E94DFD4FCC5640D32F /* PassengerJourneyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E74E553FF24542D9CF34ADB /* PassengerJourneyTests.swift */; };
 		AE1DE4B25747F6ED1362F024 /* PassengerJourney.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A0AB30CE87F1B6673791162 /* PassengerJourney.swift */; };
+		AFA5CD6E6041222C5D3BC99D /* PassengerLanguageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B177859C58A9E4ACE0C69523 /* PassengerLanguageTests.swift */; };
 		B09F1C2DF3D1842BB92632BB /* PassengerRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9C738D4F8A52C62720CEC93 /* PassengerRecoveryTests.swift */; };
 		B0DBC0048FBDF7E71B3CCB5A /* SampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0D344558A973F58B80932A /* SampleApp.swift */; };
 		B10152D1F2BA92CCDEB93908 /* recurring-services.json in Resources */ = {isa = PBXBuildFile; fileRef = 68FD1DF73EB662AF3B379FC8 /* recurring-services.json */; };
+		B31706D6618942D8A389EF1E /* XCTestCase+SearchBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15C330C227F17BD92128E46E /* XCTestCase+SearchBoard.swift */; };
+		B3804919C5759107931A1B4C /* ControlledFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 438230B19EAF2629A4336AF8 /* ControlledFeed.swift */; };
+		B394E8B1811540DBBEC40F0D /* SessionCancellationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB6F4756C90979A92019AE6 /* SessionCancellationTests.swift */; };
 		B53721094ED2E82495D3A4C2 /* FlightDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 8D6AD624012175443B44F400 /* FlightDomain */; };
 		B6E7E98C98DA930BC08C9972 /* FlightApplication in Frameworks */ = {isa = PBXBuildFile; productRef = BA61BC5331F307142CF3C4AA /* FlightApplication */; };
 		B73EDF934EAF07AB4031584B /* FlightDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0230A8E0A0046705549B2C2F /* FlightDetailView.swift */; };
 		BF16214E8F74AAF938D3F4F7 /* SearchBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837CD0C1C7F67146F9E02A1D /* SearchBoardView.swift */; };
+		C67534C1A2B7119E34053DDB /* RecentBoardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F3A7CF30A61D06B842FE19A /* RecentBoardTests.swift */; };
+		C9D28136EA648FEB59BA9492 /* PagingDouble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B9CACDB061A1EF5C330574A /* PagingDouble.swift */; };
 		D0A93C2C4C315A98F9AC7A99 /* FlightSearchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21B749C92E2F01115B1BC22D /* FlightSearchApp.swift */; };
 		D0B6626A5205A7FE797AA1D6 /* FlightDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 2D93815086837ECC6277E5C4 /* FlightDomain */; };
+		D65DA7CBE63C5196F567DDDA /* FlightSamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91491744569FF7655C07AAB8 /* FlightSamples.swift */; };
 		D76BB599D95D05E7B98507D6 /* FlightApplication in Frameworks */ = {isa = PBXBuildFile; productRef = 5B069B223237C98A7F99EA46 /* FlightApplication */; };
+		E295A2E81732171010E9B052 /* OverlappingReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF2DFFEA474BC4ACF54FB57E /* OverlappingReaderTests.swift */; };
 		E29EC10ADF23093D9D444E2C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3D062872AE59A9FF01E487BD /* Localizable.xcstrings */; };
+		EC67639679FBCA0E05BBE1BC /* SearchBoardStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8F25E3D06546D3FE7ACDE5 /* SearchBoardStateTests.swift */; };
+		ECB0C64BCAD65A4BAA49FE69 /* LoadNextFlightsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC7669AF078C6E5A15580DE3 /* LoadNextFlightsTests.swift */; };
+		F851DC10845E604773356FF6 /* BoardDoubles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BB77C54661523C006A7A84E /* BoardDoubles.swift */; };
+		FA4E7C1C9245134A7FB165CB /* SearchDouble.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8EE3EC798D05A4272FC1159 /* SearchDouble.swift */; };
+		FA76E2B9F84A71675A942D57 /* XCTestCase+MemoryLeaks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22D633B0EFC4CB6D52DE7681 /* XCTestCase+MemoryLeaks.swift */; };
+		FB7C4041F68727C31DD3608C /* BoardContinuationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A19628DA3E9A854581A6364F /* BoardContinuationTests.swift */; };
 		FBB5A03870C69C6B2E9E89E4 /* BoardResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6897F3A74E0EA56859420CB0 /* BoardResultsView.swift */; };
+		FDC54AF2CE381157DA32CB4F /* XCTestCase+RecentBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 453D193C5A373C125DC2241A /* XCTestCase+RecentBoard.swift */; };
+		FDC6ADE72847771022AFD5F6 /* BoardCancellationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C79895BF2B5BCE75020CC93 /* BoardCancellationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -67,18 +100,35 @@
 /* Begin PBXFileReference section */
 		0230A8E0A0046705549B2C2F /* FlightDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightDetailView.swift; sourceTree = "<group>"; };
 		02381D77396AFB2EC194ADB2 /* FlightSearchKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FlightSearchKit; path = FlightSearchKit; sourceTree = SOURCE_ROOT; };
+		0B9CACDB061A1EF5C330574A /* PagingDouble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PagingDouble.swift; sourceTree = "<group>"; };
+		15C330C227F17BD92128E46E /* XCTestCase+SearchBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCTestCase+SearchBoard.swift"; sourceTree = "<group>"; };
+		162C43329C99A5D41918460E /* BoardTimeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardTimeTests.swift; sourceTree = "<group>"; };
+		1B123F323E1568BB0B2216AF /* BrowseMoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseMoreTests.swift; sourceTree = "<group>"; };
+		1CB34A40F68C6929AA5D8833 /* FindFlightsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindFlightsTests.swift; sourceTree = "<group>"; };
 		21B749C92E2F01115B1BC22D /* FlightSearchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightSearchApp.swift; sourceTree = "<group>"; };
+		22D633B0EFC4CB6D52DE7681 /* XCTestCase+MemoryLeaks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCTestCase+MemoryLeaks.swift"; sourceTree = "<group>"; };
 		27EBF7E9A44CE25EC6D40738 /* FlightSearch.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FlightSearch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		27ECE70CB21DEDC44D9EC76F /* PublicBoardUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PublicBoardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2C3112DED5DC624DDF782B0B /* TypingIntervalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingIntervalTests.swift; sourceTree = "<group>"; };
+		2CC2796A8CD1A5BAF5492B53 /* PendingCalls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingCalls.swift; sourceTree = "<group>"; };
 		3044141331258C4548014F24 /* product.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = product.md; sourceTree = "<group>"; };
 		3267C6D5F041D2BACB17CFF1 /* BoardLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardLaunchTests.swift; sourceTree = "<group>"; };
 		3D062872AE59A9FF01E487BD /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		3D0D344558A973F58B80932A /* SampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleApp.swift; sourceTree = "<group>"; };
+		3F8F25E3D06546D3FE7ACDE5 /* SearchBoardStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBoardStateTests.swift; sourceTree = "<group>"; };
 		433C6BCF9565BC9E53D13E06 /* 03_search_cache.feature */ = {isa = PBXFileReference; path = 03_search_cache.feature; sourceTree = "<group>"; };
+		438230B19EAF2629A4336AF8 /* ControlledFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlledFeed.swift; sourceTree = "<group>"; };
+		453D193C5A373C125DC2241A /* XCTestCase+RecentBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCTestCase+RecentBoard.swift"; sourceTree = "<group>"; };
+		4F6AB867ED2B943F5382823B /* SearchSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchSession.swift; sourceTree = "<group>"; };
+		5BB77C54661523C006A7A84E /* BoardDoubles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardDoubles.swift; sourceTree = "<group>"; };
+		5DB6F4756C90979A92019AE6 /* SessionCancellationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCancellationTests.swift; sourceTree = "<group>"; };
 		5E74E553FF24542D9CF34ADB /* PassengerJourneyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassengerJourneyTests.swift; sourceTree = "<group>"; };
+		5F3A7CF30A61D06B842FE19A /* RecentBoardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentBoardTests.swift; sourceTree = "<group>"; };
+		675276B6FF948F6C6EE4F8C3 /* SearchTermTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchTermTests.swift; sourceTree = "<group>"; };
 		6897F3A74E0EA56859420CB0 /* BoardResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardResultsView.swift; sourceTree = "<group>"; };
 		68FD1DF73EB662AF3B379FC8 /* recurring-services.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "recurring-services.json"; sourceTree = "<group>"; };
 		6A0AB30CE87F1B6673791162 /* PassengerJourney.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassengerJourney.swift; sourceTree = "<group>"; };
+		6C79895BF2B5BCE75020CC93 /* BoardCancellationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardCancellationTests.swift; sourceTree = "<group>"; };
 		6CC45B77470962FDBC3F4313 /* PublicBoardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicBoardTests.swift; sourceTree = "<group>"; };
 		7095E4A99F7B0A81DB07DD9E /* 05_flight_board_regressions.feature */ = {isa = PBXFileReference; path = 05_flight_board_regressions.feature; sourceTree = "<group>"; };
 		738D802D5BD6BFCE20742A6F /* 02_search_cancellation.feature */ = {isa = PBXFileReference; path = 02_search_cancellation.feature; sourceTree = "<group>"; };
@@ -86,16 +136,40 @@
 		7E27141318AE789327D6FBFB /* decisions.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = decisions.md; sourceTree = "<group>"; };
 		837CD0C1C7F67146F9E02A1D /* SearchBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBoardView.swift; sourceTree = "<group>"; };
 		8590AF5D7DDE59DC18A23BD3 /* FlightBoardRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightBoardRoot.swift; sourceTree = "<group>"; };
+		91491744569FF7655C07AAB8 /* FlightSamples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightSamples.swift; sourceTree = "<group>"; };
 		96D5DC004C91AA8488B4EBF9 /* BoardUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BoardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		99710B789F7905E57C639336 /* SampleBoard.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SampleBoard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9BC3D3EBFBAF147C047BF5EF /* SampleTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleTransport.swift; sourceTree = "<group>"; };
+		A19628DA3E9A854581A6364F /* BoardContinuationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardContinuationTests.swift; sourceTree = "<group>"; };
 		AEE04CE3BC19FE468955C0E5 /* 01_flight_search_and_details.feature */ = {isa = PBXFileReference; path = 01_flight_search_and_details.feature; sourceTree = "<group>"; };
+		B177859C58A9E4ACE0C69523 /* PassengerLanguageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassengerLanguageTests.swift; sourceTree = "<group>"; };
+		B7E1AD3ED3D665FFCFEB79BB /* SearchLifetimeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchLifetimeTests.swift; sourceTree = "<group>"; };
+		C8EE3EC798D05A4272FC1159 /* SearchDouble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchDouble.swift; sourceTree = "<group>"; };
 		C9F00D612D8AA4D169C41E23 /* FlightRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightRow.swift; sourceTree = "<group>"; };
+		CEE24F46D353B6AAAB28752B /* BoardMergingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardMergingTests.swift; sourceTree = "<group>"; };
+		D2023E25DA1540561F1C441B /* FlightOperationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightOperationTests.swift; sourceTree = "<group>"; };
+		D698ED5ED132DA93F3B356F1 /* CKANBoardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CKANBoardTests.swift; sourceTree = "<group>"; };
+		D81510CFCADC78804338AEE5 /* BoardEndpointTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardEndpointTests.swift; sourceTree = "<group>"; };
+		DC7669AF078C6E5A15580DE3 /* LoadNextFlightsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadNextFlightsTests.swift; sourceTree = "<group>"; };
+		DF2DFFEA474BC4ACF54FB57E /* OverlappingReaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlappingReaderTests.swift; sourceTree = "<group>"; };
+		E639D1106ED1D5821BFC0102 /* ChangingSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangingSearchTests.swift; sourceTree = "<group>"; };
 		E9C738D4F8A52C62720CEC93 /* PassengerRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassengerRecoveryTests.swift; sourceTree = "<group>"; };
 		F0874F74077538909C406169 /* 04_flight_pagination.feature */ = {isa = PBXFileReference; path = 04_flight_pagination.feature; sourceTree = "<group>"; };
+		F232D7482084C3520986122F /* BoardUnitTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BoardUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		09742CEE5CAA3ADCDCBADC50 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1AC45E6443CA05ECC4A51F69 /* FlightDomain in Frameworks */,
+				95DC52F1BA5DE1E06AA331C0 /* FlightApplication in Frameworks */,
+				2A0CC6D66F0C71FEF1BD4BF8 /* FlightData in Frameworks */,
+				8CB17C36406E945364525175 /* FlightPresentation in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		233679E088D2663454DBD48E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -131,6 +205,27 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		04D86DBE92CE27E3D91708FD /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				1B123F323E1568BB0B2216AF /* BrowseMoreTests.swift */,
+				E639D1106ED1D5821BFC0102 /* ChangingSearchTests.swift */,
+				B177859C58A9E4ACE0C69523 /* PassengerLanguageTests.swift */,
+				3F8F25E3D06546D3FE7ACDE5 /* SearchBoardStateTests.swift */,
+				B7E1AD3ED3D665FFCFEB79BB /* SearchLifetimeTests.swift */,
+				2C3112DED5DC624DDF782B0B /* TypingIntervalTests.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		06FCDAD4056A0E320DF88C78 /* Lifetime */ = {
+			isa = PBXGroup;
+			children = (
+				22D633B0EFC4CB6D52DE7681 /* XCTestCase+MemoryLeaks.swift */,
+			);
+			path = Lifetime;
+			sourceTree = "<group>";
+		};
 		07805F7D7CFCDD841ED04EE3 /* Features */ = {
 			isa = PBXGroup;
 			children = (
@@ -138,6 +233,14 @@
 				AC82A19476843B09A718D173 /* FlightSearch */,
 			);
 			path = Features;
+			sourceTree = "<group>";
+		};
+		0868AA0563415300C014DCC1 /* Application */ = {
+			isa = PBXGroup;
+			children = (
+				DC7669AF078C6E5A15580DE3 /* LoadNextFlightsTests.swift */,
+			);
+			path = Application;
 			sourceTree = "<group>";
 		};
 		1204354754310E362C959DAB /* Composition */ = {
@@ -172,6 +275,17 @@
 				8590AF5D7DDE59DC18A23BD3 /* FlightBoardRoot.swift */,
 			);
 			path = Assembly;
+			sourceTree = "<group>";
+		};
+		2C6B3D7FD4075769367C7DA6 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				162C43329C99A5D41918460E /* BoardTimeTests.swift */,
+				1CB34A40F68C6929AA5D8833 /* FindFlightsTests.swift */,
+				D2023E25DA1540561F1C441B /* FlightOperationTests.swift */,
+				675276B6FF948F6C6EE4F8C3 /* SearchTermTests.swift */,
+			);
+			path = Domain;
 			sourceTree = "<group>";
 		};
 		56FF15A50B366FE9938E59F8 /* architecture */ = {
@@ -219,6 +333,7 @@
 			isa = PBXGroup;
 			children = (
 				96D5DC004C91AA8488B4EBF9 /* BoardUITests.xctest */,
+				F232D7482084C3520986122F /* BoardUnitTests.xctest */,
 				27EBF7E9A44CE25EC6D40738 /* FlightSearch.app */,
 				76E925A85B436DC0D50E8807 /* JourneyUITests.xctest */,
 				27ECE70CB21DEDC44D9EC76F /* PublicBoardUITests.xctest */,
@@ -236,12 +351,35 @@
 			path = UITests/Search;
 			sourceTree = "<group>";
 		};
+		87A4C1CE6495F1C880071F57 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				6C79895BF2B5BCE75020CC93 /* BoardCancellationTests.swift */,
+				A19628DA3E9A854581A6364F /* BoardContinuationTests.swift */,
+				D81510CFCADC78804338AEE5 /* BoardEndpointTests.swift */,
+				CEE24F46D353B6AAAB28752B /* BoardMergingTests.swift */,
+				D698ED5ED132DA93F3B356F1 /* CKANBoardTests.swift */,
+				DF2DFFEA474BC4ACF54FB57E /* OverlappingReaderTests.swift */,
+				5F3A7CF30A61D06B842FE19A /* RecentBoardTests.swift */,
+				5DB6F4756C90979A92019AE6 /* SessionCancellationTests.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
 		AC82A19476843B09A718D173 /* FlightSearch */ = {
 			isa = PBXGroup;
 			children = (
 				6C37AA10E7DBAB0C2C9A9DF5 /* Presentation */,
 			);
 			path = FlightSearch;
+			sourceTree = "<group>";
+		};
+		BD33080506AC58C257AC8A8A /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				15C330C227F17BD92128E46E /* XCTestCase+SearchBoard.swift */,
+			);
+			path = Presentation;
 			sourceTree = "<group>";
 		};
 		BD8D396CA7BBAC380AA2E86B /* Resources */ = {
@@ -257,6 +395,7 @@
 			children = (
 				01D5E914742571B179C8FC62 /* App */,
 				DA159F5D9947C079AF9F0B38 /* docs */,
+				CF6A4BFF7AEFEE70E7326586 /* FlightSearchTests */,
 				63A268CF6E43702420E75F71 /* Host */,
 				C19A49FCE9F408D62EBEC20D /* Journeys */,
 				157DC9F5D737CD0AF9888A49 /* Live */,
@@ -266,6 +405,23 @@
 				FDBC51F548606A51912073DD /* Support */,
 				7EBA3986B4E0765C985054EC /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		BFBE8A76924B7F7918514450 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				5BB77C54661523C006A7A84E /* BoardDoubles.swift */,
+				438230B19EAF2629A4336AF8 /* ControlledFeed.swift */,
+				91491744569FF7655C07AAB8 /* FlightSamples.swift */,
+				0B9CACDB061A1EF5C330574A /* PagingDouble.swift */,
+				2CC2796A8CD1A5BAF5492B53 /* PendingCalls.swift */,
+				C8EE3EC798D05A4272FC1159 /* SearchDouble.swift */,
+				4F6AB867ED2B943F5382823B /* SearchSession.swift */,
+				F7782078BAECCF1623620D7E /* Data */,
+				06FCDAD4056A0E320DF88C78 /* Lifetime */,
+				BD33080506AC58C257AC8A8A /* Presentation */,
+			);
+			path = Support;
 			sourceTree = "<group>";
 		};
 		C19A49FCE9F408D62EBEC20D /* Journeys */ = {
@@ -302,6 +458,19 @@
 			path = Fixtures;
 			sourceTree = "<group>";
 		};
+		CF6A4BFF7AEFEE70E7326586 /* FlightSearchTests */ = {
+			isa = PBXGroup;
+			children = (
+				0868AA0563415300C014DCC1 /* Application */,
+				87A4C1CE6495F1C880071F57 /* Data */,
+				2C6B3D7FD4075769367C7DA6 /* Domain */,
+				04D86DBE92CE27E3D91708FD /* Presentation */,
+				BFBE8A76924B7F7918514450 /* Support */,
+			);
+			name = FlightSearchTests;
+			path = FlightSearchKit/Tests/FlightSearchTests;
+			sourceTree = "<group>";
+		};
 		DA159F5D9947C079AF9F0B38 /* docs */ = {
 			isa = PBXGroup;
 			children = (
@@ -317,6 +486,14 @@
 				1D56913ECB6219580920420B /* Presentation */,
 			);
 			path = FlightDetail;
+			sourceTree = "<group>";
+		};
+		F7782078BAECCF1623620D7E /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				453D193C5A373C125DC2241A /* XCTestCase+RecentBoard.swift */,
+			);
+			path = Data;
 			sourceTree = "<group>";
 		};
 		FDBC51F548606A51912073DD /* Support */ = {
@@ -413,6 +590,28 @@
 			productReference = 27EBF7E9A44CE25EC6D40738 /* FlightSearch.app */;
 			productType = "com.apple.product-type.application";
 		};
+		DB9D5862295464977836CF76 /* BoardUnitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E3A61C8AA8B2898DC446D8E2 /* Build configuration list for PBXNativeTarget "BoardUnitTests" */;
+			buildPhases = (
+				2C2C1A0A83B6DFAF92D4314B /* Sources */,
+				09742CEE5CAA3ADCDCBADC50 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BoardUnitTests;
+			packageProductDependencies = (
+				3F23E00066D20E9F263506DD /* FlightDomain */,
+				04DA6CAD046EB18AC187C08A /* FlightApplication */,
+				6A7C8A53846193A1C5B49405 /* FlightData */,
+				B51E0729C5A2F3ED92666421 /* FlightPresentation */,
+			);
+			productName = BoardUnitTests;
+			productReference = F232D7482084C3520986122F /* BoardUnitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		E6DD11B5D3FB02DFB103F3BF /* PublicBoardUITests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 69FAF1B2917A6FE1FCCF297A /* Build configuration list for PBXNativeTarget "PublicBoardUITests" */;
@@ -470,6 +669,7 @@
 			projectRoot = "";
 			targets = (
 				188A7FFCEAB377F2A5465116 /* BoardUITests */,
+				DB9D5862295464977836CF76 /* BoardUnitTests */,
 				A1BE4F9E00A28B92907B6210 /* FlightSearch */,
 				0C8C6BF1A0E07921E84F1392 /* JourneyUITests */,
 				E6DD11B5D3FB02DFB103F3BF /* PublicBoardUITests */,
@@ -519,6 +719,42 @@
 				8AD2C4CAE900CD1EA8BC8BC4 /* FlightRow.swift in Sources */,
 				D0A93C2C4C315A98F9AC7A99 /* FlightSearchApp.swift in Sources */,
 				6251EE1284828C353B504D50 /* SearchBoardView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2C2C1A0A83B6DFAF92D4314B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FDC6ADE72847771022AFD5F6 /* BoardCancellationTests.swift in Sources */,
+				FB7C4041F68727C31DD3608C /* BoardContinuationTests.swift in Sources */,
+				F851DC10845E604773356FF6 /* BoardDoubles.swift in Sources */,
+				729E23157213DAF2019BC5A5 /* BoardEndpointTests.swift in Sources */,
+				3378417B0814DE245AE98B26 /* BoardMergingTests.swift in Sources */,
+				9C98EEBD50E5FAFE361A4524 /* BoardTimeTests.swift in Sources */,
+				98E143EAC9958FFAD5C743F0 /* BrowseMoreTests.swift in Sources */,
+				0CFACFEEBFF2D87CE87E51B9 /* CKANBoardTests.swift in Sources */,
+				2A7F6E56BC697CE69653F233 /* ChangingSearchTests.swift in Sources */,
+				B3804919C5759107931A1B4C /* ControlledFeed.swift in Sources */,
+				146D47B42DDB07908EF49147 /* FindFlightsTests.swift in Sources */,
+				2F58C6FD9034D79A800DED6E /* FlightOperationTests.swift in Sources */,
+				D65DA7CBE63C5196F567DDDA /* FlightSamples.swift in Sources */,
+				ECB0C64BCAD65A4BAA49FE69 /* LoadNextFlightsTests.swift in Sources */,
+				E295A2E81732171010E9B052 /* OverlappingReaderTests.swift in Sources */,
+				C9D28136EA648FEB59BA9492 /* PagingDouble.swift in Sources */,
+				AFA5CD6E6041222C5D3BC99D /* PassengerLanguageTests.swift in Sources */,
+				12CB970B1E329850C0412BF0 /* PendingCalls.swift in Sources */,
+				C67534C1A2B7119E34053DDB /* RecentBoardTests.swift in Sources */,
+				EC67639679FBCA0E05BBE1BC /* SearchBoardStateTests.swift in Sources */,
+				FA4E7C1C9245134A7FB165CB /* SearchDouble.swift in Sources */,
+				3CA474D8C003083E4E692338 /* SearchLifetimeTests.swift in Sources */,
+				9AE72644E911828D09FCCB72 /* SearchSession.swift in Sources */,
+				6DCC66FD883E066B30640FA2 /* SearchTermTests.swift in Sources */,
+				B394E8B1811540DBBEC40F0D /* SessionCancellationTests.swift in Sources */,
+				63773B9D9B53C88158073A5C /* TypingIntervalTests.swift in Sources */,
+				FA76E2B9F84A71675A942D57 /* XCTestCase+MemoryLeaks.swift in Sources */,
+				FDC54AF2CE381157DA32CB4F /* XCTestCase+RecentBoard.swift in Sources */,
+				B31706D6618942D8A389EF1E /* XCTestCase+SearchBoard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -674,7 +910,6 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGNING_ALLOWED = NO;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -734,7 +969,6 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGNING_ALLOWED = NO;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -799,6 +1033,21 @@
 				TEST_TARGET_NAME = FlightSearch;
 			};
 			name = Debug;
+		};
+		A185008474F60A953FB7AA99 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.flightboard.search.unittests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
 		};
 		B0F9222EC6898F06ACEFF7EB /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -866,6 +1115,21 @@
 			};
 			name = Release;
 		};
+		F36973BBF80AF057420DD81A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.flightboard.search.unittests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -923,6 +1187,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		E3A61C8AA8B2898DC446D8E2 /* Build configuration list for PBXNativeTarget "BoardUnitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F36973BBF80AF057420DD81A /* Debug */,
+				A185008474F60A953FB7AA99 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -933,6 +1206,10 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		04DA6CAD046EB18AC187C08A /* FlightApplication */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightApplication;
+		};
 		2264E8C130A26F4A26860F81 /* FlightData */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = FlightData;
@@ -945,6 +1222,10 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = FlightPresentation;
 		};
+		3F23E00066D20E9F263506DD /* FlightDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDomain;
+		};
 		5B069B223237C98A7F99EA46 /* FlightApplication */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = FlightApplication;
@@ -953,9 +1234,17 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = FlightPresentation;
 		};
+		6A7C8A53846193A1C5B49405 /* FlightData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightData;
+		};
 		8D6AD624012175443B44F400 /* FlightDomain */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = FlightDomain;
+		};
+		B51E0729C5A2F3ED92666421 /* FlightPresentation */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightPresentation;
 		};
 		BA61BC5331F307142CF3C4AA /* FlightApplication */ = {
 			isa = XCSwiftPackageProductDependency;
