@@ -3,10 +3,9 @@ import XCTest
 
 final class FindFlightsTests: XCTestCase {
     func testBlankInputSkipsRepository() async throws {
-        let board = RecordingRepository()
-        let search = FindFlights(repository: board)
+        let (sut, board) = makeSUT()
         for input in ["", "  ", " -- / "] {
-            let page = try await search(input)
+            let page = try await sut(input)
             XCTAssertNil(page)
         }
         let terms = await board.terms
@@ -14,11 +13,16 @@ final class FindFlightsTests: XCTestCase {
     }
 
     func testValidInputReturnsTheMatchingRepositoryPage() async throws {
-        let board = RecordingRepository()
-        let result = try await FindFlights(repository: board)("  MaDrid  ")
+        let (sut, board) = makeSUT()
+        let result = try await sut("  MaDrid  ")
         let terms = await board.terms
         XCTAssertEqual(terms, [.prefixes(["madrid"])])
         XCTAssertEqual(result?.flights, [FlightSamples.operation()])
+    }
+    private func makeSUT(file: StaticString = #filePath, line: UInt = #line) -> (FindFlights, RecordingRepository) {
+        let board = RecordingRepository()
+        trackForMemoryLeaks(board, file: file, line: line)
+        return (FindFlights(repository: board), board)
     }
 }
 

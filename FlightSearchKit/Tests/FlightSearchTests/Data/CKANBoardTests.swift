@@ -13,7 +13,7 @@ final class CKANBoardTests: XCTestCase {
         let body = """
         {"success":true,"result":{"total":19,"records":[\(valid),\(departure),\(skipped),{}]}}
         """
-        let page = try await remote(body).read(.prefixes(["madrid"]), offset: 0)
+        let page = try await makeSUT(body: body).read(.prefixes(["madrid"]), offset: 0)
         XCTAssertEqual(page.received, 4)
         XCTAssertEqual(page.total, 19)
         XCTAssertEqual(page.flights, [FlightSamples.operation("IB0398", terminal: "3", status: "LANDED"),
@@ -23,7 +23,7 @@ final class CKANBoardTests: XCTestCase {
     func testRejectsHTTPFailureInvalidEnvelopeAndMalformedJSON() async {
         for (body, status) in [("{}", 503), (#"{"success":false,"result":{"total":0,"records":[]}}"#, 200), ("{", 200)] {
             do {
-                _ = try await remote(body, status: status).read(.prefixes(["mad"]), offset: 0)
+                _ = try await makeSUT(body: body, status: status).read(.prefixes(["mad"]), offset: 0)
                 XCTFail("An unavailable board must be retryable")
             } catch {}
         }
@@ -38,13 +38,13 @@ final class CKANBoardTests: XCTestCase {
         for (wire, expected) in [("3", "3"), ("\"T4S\"", "T4S"), ("null", nil), ("{}", nil)] {
             let record = Self.arrival.replacingOccurrences(of: "\"CHTERM\":\"3\"", with: "\"CHTERM\":" + wire)
             let body = #"{"success":true,"result":{"total":1,"records":["# + record + "]}}"
-            let batch = try await remote(body).read(.service(carrier: "IB", number: "0398"), offset: 0)
+            let batch = try await makeSUT(body: body).read(.service(carrier: "IB", number: "0398"), offset: 0)
             let flight = try XCTUnwrap(batch.flights.first, "Valid flight disappeared for terminal " + wire)
             XCTAssertEqual(flight.terminal, expected)
         }
     }
 
-    private func remote(_ body: String, status: Int = 200) -> CKANBoard {
+    private func makeSUT(body: String, status: Int = 200) -> CKANBoard {
         CKANBoard { url in
             let response = try XCTUnwrap(HTTPURLResponse(url: url, statusCode: status,
                                                         httpVersion: nil, headerFields: nil))
