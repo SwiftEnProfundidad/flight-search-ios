@@ -1,25 +1,34 @@
 # Flight Search
 
-Search arrivals and departures at Ben Gurion Airport by service number, airline, city or airport. Select a row to see its route, airline and scheduled local time. Try `MAD`, `Barc` or a flight number from the current board. The app reads the Israel Airports Authority's public CKAN dataset without credentials. [Public flight board](https://data.gov.il/dataset/flydata)
+Search arrivals and departures at Tel Aviv’s Ben Gurion Airport by flight number, airline, city or airport. Try `MAD` or `París`, then open a flight to see its airline, origin, destination and scheduled local time. Available flights depend on the reporting window.
+
+The app uses the Israel Airports Authority’s public CKAN flight board. Searches call `datastore_search` without an API key. [Dataset metadata](https://data.gov.il/api/3/action/package_show?id=flydata) · [Sample API response](https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&limit=1)
 
 ## Run
 
-Open `FlightSearch.xcodeproj`, select the **FlightSearch** scheme and an iPhone simulator, then press **⌘R**. The project targets iOS 17 and later and was verified with Xcode 26.3. English and Spanish follow the device's preferred languages.
-
-Press **⌘U** for the unit and deterministic UI suites. The **FlightSearch-Live** scheme exercises the shipping app against a service number sampled from the provider. The full command-line checks are available from the repository root.
+If you received `FlightSearch.bundle`, clone it from the directory containing the file.
 
 ~~~sh
-./scripts/validate.sh
-./scripts/validate.sh --live
+git clone ./FlightSearch.bundle FlightSearch
+cd FlightSearch
 ~~~
+
+Open `FlightSearch.xcodeproj`, select the **FlightSearch** scheme and an iPhone simulator running iOS 17 or later, then press **⌘R**. The SwiftUI interface follows the device’s English or Spanish language preference. The project was verified with Xcode 26.3.
 
 ## Design
 
-- **Search** waits 300 milliseconds for typing to settle. Editing cancels the previous task immediately. Cancelling the active search or page releases its loading state.
-- **Cache** reuses each normalized query in memory for 180 seconds. Accented city spellings share one entry. Reading the board releases expired pages. The shipping URLSession disables HTTP caching. An incompatible continuation refreshes the list from its first page.
-- **Architecture** keeps the search feature's domain, application, data and presentation in a local Swift package. The app owns composition and SwiftUI navigation. Detail renders the selected operation. [Design decisions](docs/architecture/decisions.md)
-- **Acceptance** is organized in six English Gherkin files. Expand **BDD** in Xcode's Project navigator. The validation script matches each scenario against tests discovered by Xcode or SwiftPM. [Behavior specifications](specs/features) · [Verification history](docs/verification.md)
+- `FlightDomain` defines flight models and repository protocols. `FlightApplication` coordinates pagination, `FlightData` adapts CKAN and owns the cache, and `FlightPresentation` manages screen state on the main actor. The app composes these modules and groups SwiftUI views by feature. [Architecture decisions](docs/architecture/decisions.md)
+- **Each edit cancels the previous task immediately.** After 300 ms of stable input, the new search starts. Only the current search can publish results or an error. Cancelling a page request keeps the visible rows and allows a retry.
+- **Cached pages share a 180-second deadline** from the first successful load. Equivalent queries such as `París` and `Paris` reuse the same in-memory entry. After expiry, the next read fetches and caches a fresh first page. A conflicting page total also restarts the list. The ephemeral `URLSession` disables HTTP caching. [Search and pagination sequence](docs/architecture/search-lifecycle.svg)
 
 ![Module dependencies](docs/architecture/dependencies.svg)
 
-[Search, cancellation and cache sequence diagram](docs/architecture/search-lifecycle.svg)
+## Tests
+
+Press **⌘U** in **FlightSearch** for unit and deterministic UI tests. From the repository root, `./scripts/validate.sh` also checks BDD links and production coverage. Add `--live` to run the **FlightSearch-Live** scheme, which finds and opens a flight from the public board over the network.
+
+~~~sh
+./scripts/validate.sh --live
+~~~
+
+Expand **BDD** in Xcode’s Project navigator to read the 47 scenarios across six English Gherkin files. The verified suite passed 58 distinct XCTest methods across Xcode and SwiftPM. [Behavior specifications](specs/features) · [BDD and TDD verification history](docs/verification.md)
