@@ -29,7 +29,7 @@ final class BoardCancellationTests: XCTestCase {
         let pending = try await feed.calls.request(index)
         cancelled.cancel()
         XCTAssertTrue(feed.calls.wasCancelled(index))
-        if lateFailure { pending.fail(URLError(.timedOut)) } else { pending.succeed(.sample(["OBSOLETE"])) }
+        if lateFailure { pending.fail(URLError(.timedOut)) } else { pending.succeed(.sample(["OBSOLETE"], total: index + 1)) }
         do {
             _ = try await cancelled.value
             XCTFail("Expected a cancelled search")
@@ -38,7 +38,7 @@ final class BoardCancellationTests: XCTestCase {
         let retry = Task { try await read() }
         let current = try await feed.calls.request(index + 1)
         XCTAssertEqual(current.input.offset, index)
-        current.succeed(.sample(["CURRENT"]))
+        current.succeed(.sample(["CURRENT"], total: index + 1))
         let result = try await retry.value
         XCTAssertEqual(result.flights.map(\.service), ["CURRENT"])
     }

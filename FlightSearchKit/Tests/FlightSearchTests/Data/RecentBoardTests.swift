@@ -9,12 +9,13 @@ final class RecentBoardTests: XCTestCase {
 
     func testReadingAnotherKeyReleasesExpiredSnapshots() {
         let deadline = Duration.seconds(180)
-        var storage = ExpiringCache<SearchTerm, NSObject>()
-        weak var first: NSObject?
-        weak var other: NSObject?
-        weak var fresh: NSObject?
-        func save(_ term: SearchTerm, until expiry: Duration) -> NSObject {
-            let payload = NSObject()
+        final class Payload: Sendable {}
+        var storage = ExpiringCache<SearchTerm, Payload>()
+        weak var first: Payload?
+        weak var other: Payload?
+        weak var fresh: Payload?
+        func save(_ term: SearchTerm, until expiry: Duration) -> Payload {
+            let payload = Payload()
             trackForMemoryLeaks(payload)
             storage.insert(payload, for: term, until: expiry)
             return payload

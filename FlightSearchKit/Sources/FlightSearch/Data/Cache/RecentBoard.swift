@@ -7,18 +7,28 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         let page: FlightPage
     }
 
-    private struct Entry {
+    private final class Entry {
         let edition: UUID
-        let deadline: Duration
-        let first: SavedPage
+        let first: FlightPage
         var pages: [Int: SavedPage] = [:]
+
+        init(edition: UUID, first: FlightPage) {
+            self.edition = edition
+            self.first = first
+        }
+    }
+
+    private struct Readers {
+        var count = 0
+        var lastSuccess: UInt64 = 0
     }
 
     private let feed: any BoardFeed
     private let now: @Sendable () -> Duration
     private var sequence: UInt64 = 0
     private let lifetime = Duration.seconds(180)
-    private var entries: [SearchTerm: Entry] = [:]
+    private var entries = ExpiringCache<SearchTerm, Entry>()
+    private var firstReaders: [SearchTerm: Readers] = [:]
 
     public init(feed: any BoardFeed, now: (@Sendable () -> Duration)? = nil) {
         self.feed = feed
@@ -28,16 +38,18 @@ public actor RecentBoard: FlightRepository, FlightPaging {
 
     public func first(for term: SearchTerm) async throws -> FlightPage {
         try Task.checkCancellation()
-        if let entry = validEntry(for: term) { return entry.first.page }
+        if let entry = validEntry(for: term) { return entry.first }
         let request = nextSequence()
+        firstReaders[term, default: Readers()].count += 1
+        defer { finishReader(for: term) }
         let batch = try await fetch(term, offset: 0)
-        if let latest = entries[term], latest.first.sequence > request {
-            if now() < latest.deadline { return latest.first.page }
+        if let latest = firstReaders[term]?.lastSuccess, latest > request {
             return try await first(for: term)
         }
         let edition = UUID()
         let page = batch.page(for: term, offset: 0, edition: edition)
-        entries[term] = Entry(edition: edition, deadline: now() + lifetime, first: SavedPage(sequence: request, page: page))
+        entries.insert(Entry(edition: edition, first: page), for: term, until: now() + lifetime)
+        firstReaders[term]?.lastSuccess = request
         return page
     }
 
@@ -49,16 +61,16 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         if let cached = entry.pages[cursor.offset] { return .append(cached.page) }
         let request = nextSequence()
         let batch = try await fetch(cursor.term, offset: cursor.offset)
-        guard validEntry(for: cursor.term)?.edition == cursor.edition else {
+        guard let current = validEntry(for: cursor.term), current.edition == cursor.edition else {
             return .replace(try await first(for: cursor.term))
         }
-        if let latest = entries[cursor.term]?.pages[cursor.offset], latest.sequence > request { return .append(latest.page) }
+        if let latest = current.pages[cursor.offset], latest.sequence > request { return .append(latest.page) }
         if batch.total < cursor.offset + batch.received {
-            entries[cursor.term] = nil
+            entries.removeValue(for: cursor.term)
             return .replace(try await first(for: cursor.term))
         }
         let page = batch.page(for: cursor.term, offset: cursor.offset, edition: cursor.edition)
-        entries[cursor.term]?.pages[cursor.offset] = SavedPage(sequence: request, page: page)
+        current.pages[cursor.offset] = SavedPage(sequence: request, page: page)
         return .append(page)
     }
 
@@ -79,7 +91,11 @@ public actor RecentBoard: FlightRepository, FlightPaging {
     }
 
     private func validEntry(for term: SearchTerm) -> Entry? {
-        guard let entry = entries[term], now() < entry.deadline else { return nil }
-        return entry
+        entries.value(for: term, at: now())
+    }
+
+    private func finishReader(for term: SearchTerm) {
+        firstReaders[term]?.count -= 1
+        if firstReaders[term]?.count == 0 { firstReaders.removeValue(forKey: term) }
     }
 }

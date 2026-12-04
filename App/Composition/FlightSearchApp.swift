@@ -5,7 +5,7 @@ import SwiftUI
 struct FlightSearchApp: App {
     var body: some Scene {
         WindowGroup {
-            FlightBoardRoot(feed: CKANBoard(session: .shared))
+            FlightBoardRoot(feed: CKANBoard(session: URLSession(configuration: .flightBoard)))
         }
     }
 }

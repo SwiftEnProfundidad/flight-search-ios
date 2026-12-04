@@ -49,9 +49,9 @@ final class OverlappingReaderTests: XCTestCase {
         let firstCall = try await feed.calls.request(offset)
         let newer = Task { try await read() }
         let secondCall = try await feed.calls.request(offset + 1)
-        secondCall.succeed(.sample(["NEW"]))
+        secondCall.succeed(.sample(["NEW"], total: offset + 1))
         _ = try await newer.value
-        firstCall.succeed(.sample(["OLD"]))
+        firstCall.succeed(.sample(["OLD"], total: offset + 1))
         _ = try await older.value
     }
 }
