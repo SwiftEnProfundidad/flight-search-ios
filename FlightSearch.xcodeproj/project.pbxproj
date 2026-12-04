@@ -10,6 +10,7 @@
 		1943F6665C5530311A357EBE /* FlightDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0230A8E0A0046705549B2C2F /* FlightDetailView.swift */; };
 		1CF0359AF94C62231A330E1C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3D062872AE59A9FF01E487BD /* Localizable.xcstrings */; };
 		23C39A990D07E6EB1AB53688 /* BoardLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3267C6D5F041D2BACB17CFF1 /* BoardLaunchTests.swift */; };
+		24AC47AD66F9D78BF3C53B41 /* PassengerJourney.swift in Sources */ = {isa = PBXBuildFile; fileRef = D021EDA9C6FB725803CC2DB9 /* PassengerJourney.swift */; };
 		2D6C2ADB784E5ED70E6050A2 /* PublicBoardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CC45B77470962FDBC3F4313 /* PublicBoardTests.swift */; };
 		3B0853193E5063E0AFC7D3DE /* FlightBoardRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8590AF5D7DDE59DC18A23BD3 /* FlightBoardRoot.swift */; };
 		3B91C12CC436309A873BAB40 /* FlightBoardRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8590AF5D7DDE59DC18A23BD3 /* FlightBoardRoot.swift */; };
@@ -19,6 +20,7 @@
 		9B16E5402575A44000246F25 /* FlightPresentation in Frameworks */ = {isa = PBXBuildFile; productRef = 38C1EBDDD1EEEA996DBE438C /* FlightPresentation */; };
 		A99A66D52B939319117AFCA3 /* FlightRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F00D612D8AA4D169C41E23 /* FlightRow.swift */; };
 		ACB455E94DFD4FCC5640D32F /* PassengerJourneyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E74E553FF24542D9CF34ADB /* PassengerJourneyTests.swift */; };
+		B09F1C2DF3D1842BB92632BB /* PassengerRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9C738D4F8A52C62720CEC93 /* PassengerRecoveryTests.swift */; };
 		B0DBC0048FBDF7E71B3CCB5A /* SampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0D344558A973F58B80932A /* SampleApp.swift */; };
 		B10152D1F2BA92CCDEB93908 /* recurring-services.json in Resources */ = {isa = PBXBuildFile; fileRef = 68FD1DF73EB662AF3B379FC8 /* recurring-services.json */; };
 		B53721094ED2E82495D3A4C2 /* FlightDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 8D6AD624012175443B44F400 /* FlightDomain */; };
@@ -79,6 +81,8 @@
 		99710B789F7905E57C639336 /* SampleBoard.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SampleBoard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AEE04CE3BC19FE468955C0E5 /* 01_flight_search_and_details.feature */ = {isa = PBXFileReference; path = 01_flight_search_and_details.feature; sourceTree = "<group>"; };
 		C9F00D612D8AA4D169C41E23 /* FlightRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightRow.swift; sourceTree = "<group>"; };
+		D021EDA9C6FB725803CC2DB9 /* PassengerJourney.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassengerJourney.swift; sourceTree = "<group>"; };
+		E9C738D4F8A52C62720CEC93 /* PassengerRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassengerRecoveryTests.swift; sourceTree = "<group>"; };
 		F0874F74077538909C406169 /* 04_flight_pagination.feature */ = {isa = PBXFileReference; path = 04_flight_pagination.feature; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -219,6 +223,14 @@
 			path = UITests/Search;
 			sourceTree = "<group>";
 		};
+		8562C8AB3D6FC487D79A0496 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				D021EDA9C6FB725803CC2DB9 /* PassengerJourney.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
 		AC82A19476843B09A718D173 /* FlightSearch */ = {
 			isa = PBXGroup;
 			children = (
@@ -254,6 +266,8 @@
 			isa = PBXGroup;
 			children = (
 				5E74E553FF24542D9CF34ADB /* PassengerJourneyTests.swift */,
+				E9C738D4F8A52C62720CEC93 /* PassengerRecoveryTests.swift */,
+				8562C8AB3D6FC487D79A0496 /* Support */,
 			);
 			name = Journeys;
 			path = UITests/Journeys;
@@ -473,7 +487,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				24AC47AD66F9D78BF3C53B41 /* PassengerJourney.swift in Sources */,
 				ACB455E94DFD4FCC5640D32F /* PassengerJourneyTests.swift in Sources */,
+				B09F1C2DF3D1842BB92632BB /* PassengerRecoveryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
