@@ -16,7 +16,7 @@ def choose(inventory, eligible, minimum):
         if not version:
             continue
         release = tuple(map(int, version[1].split("-")))
-        if release < minimum:
+        if release + (0,) * max(0, len(minimum) - len(release)) < minimum:
             continue
         for device in devices:
             if device["isAvailable"] and device["udid"] in eligible and device["name"].startswith("iPhone"):
@@ -35,7 +35,8 @@ def selected_device():
         if override not in eligible:
             raise SystemExit(f"Simulator {override} is not a FlightSearch destination")
         return override
-    settings = json.loads(subprocess.check_output([*PROJECT, "-sdk", "iphonesimulator", "-showBuildSettings", "-json"]))
+    settings = json.loads(subprocess.check_output([*PROJECT, "-destination", "generic/platform=iOS Simulator",
+                                                   "-showBuildSettings", "-json"]))
     app = next(item["buildSettings"] for item in settings if item["target"] == "FlightSearch")
     minimum = tuple(map(int, app["IPHONEOS_DEPLOYMENT_TARGET"].split(".")))
     inventory = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "--json"]))

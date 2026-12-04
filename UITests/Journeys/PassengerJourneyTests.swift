@@ -39,16 +39,7 @@ final class PassengerJourneyTests: XCTestCase {
         board.search("IB0398")
         try board.openOccurrence(at: 1)
         XCTAssertEqual(board.value("airline"), longAirline)
-        let field = board.element("airline")
-        let screenshot = field.screenshot()
-        let request = VNRecognizeTextRequest()
-        request.recognitionLevel = .accurate
-        request.recognitionLanguages = ["es-ES", "en-US"]
-        let image = try XCTUnwrap(screenshot.image.cgImage)
-        try VNImageRequestHandler(cgImage: image).perform([request])
-        let visibleWords = request.results?.compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ") ?? ""
-        let letters: (String) -> String = { $0.lowercased().filter(\.isLetter) }
-        XCTAssertTrue(letters(visibleWords).contains(letters(longAirline)), "Airline text visible on screen: \(visibleWords)")
+        try assertVisibleName(longAirline, on: board.element("airline"))
         let status = board.element("status")
         for _ in 0..<6 where !status.isHittable { board.app.swipeUp() }
         XCTAssertTrue(status.isHittable)
@@ -62,5 +53,21 @@ final class PassengerJourneyTests: XCTestCase {
         XCTAssertTrue(board.app.staticTexts["Vuelos mostrados: 2 de 2"].waitForExistence(timeout: PassengerJourney.timeout))
         try board.openOccurrence(at: 0)
         XCTAssertEqual(board.value("status"), "Aterrizado")
+    }
+
+    private func assertVisibleName(_ expected: String, on field: XCUIElement,
+                                   file: StaticString = #filePath, line: UInt = #line) throws {
+        let screenshot = field.screenshot()
+        let attachment = XCTAttachment(screenshot: screenshot)
+        attachment.name = "Airline at maximum Dynamic Type"
+        add(attachment)
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.recognitionLanguages = ["es-ES", "en-US"]
+        let image = try XCTUnwrap(screenshot.image.cgImage, file: file, line: line)
+        try VNImageRequestHandler(cgImage: image).perform([request])
+        let visible = request.results?.compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ") ?? ""
+        func letters(_ text: String) -> String { text.lowercased().filter(\.isLetter) }
+        XCTAssertTrue(letters(visible).contains(letters(expected)), "Airline text visible on screen: \(visible)", file: file, line: line)
     }
 }

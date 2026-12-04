@@ -3,9 +3,11 @@ import SwiftUI
 
 @main
 struct FlightSearchApp: App {
+    private let feed = CKANBoard(session: URLSession(configuration: .flightBoard))
+
     var body: some Scene {
         WindowGroup {
-            FlightBoardRoot(feed: CKANBoard(session: URLSession(configuration: .flightBoard)))
+            FlightBoardRoot(feed: feed)
         }
     }
 }
