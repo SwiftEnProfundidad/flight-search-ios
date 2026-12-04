@@ -30,3 +30,9 @@ Feature: Read the board in the passenger's language
     Given the board supplies truncated, out-of-range or malformed timestamps
     When I request matching flights
     Then only correctly formed local flight times appear
+
+  @edge_case @FS32 @testNumericAndUnexpectedOptionalTerminalsKeepTheFlight
+  Scenario: Read a terminal supplied as a number, a label or an unfamiliar optional value
+    Given the airport sometimes sends a numeric terminal and sometimes a text label
+    When I inspect a flight with either form or an unreadable optional terminal
+    Then a number or label is displayed as reported and the flight remains visible even without a usable terminal

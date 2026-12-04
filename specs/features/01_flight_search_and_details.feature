@@ -31,6 +31,12 @@ Feature: Find a flight on the airport board
     When I retry the same search
     Then a new request can display its results
 
+  @sad_path @FS33 @testPassengerRetriesSearchAndLaterPage
+  Scenario: Recover through the visible search and pagination controls
+    Given the board initially fails and a later page also fails once
+    When I retry the search and then retry loading more
+    Then I see the original rows while retrying the page and the final count and list are correct
+
   @edge_case @FS03 @testBlankInputSkipsRepository
   Scenario: Ignore blank input
     Given the field contains only spaces or punctuation
@@ -48,3 +54,9 @@ Feature: Find a flight on the airport board
     Given the carrier may have two or three characters and the flight may have a suffix
     When I enter U2 004A, BAW0398 or a city name
     Then only service numbers are split and their leading zeros and suffix are preserved
+
+  @edge_case @FS34 @testUnmatchedQueryExplainsTheEmptyList
+  Scenario: Understand a search with no matching flights
+    Given the board is reachable
+    When I enter a query with no matching operations
+    Then the screen explains that no flights matched
