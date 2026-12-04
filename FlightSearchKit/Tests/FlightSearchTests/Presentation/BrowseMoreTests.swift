@@ -5,7 +5,7 @@ import XCTest
 
 @MainActor
 final class BrowseMoreTests: XCTestCase {
-    private struct Board {
+    @MainActor private struct Board {
         let model: SearchBoard
         let calls: PendingCalls<PageCursor, PageChange>
         let first: FlightPage

@@ -6,7 +6,7 @@ import XCTest
 final class TypingIntervalTests: XCTestCase {
     func testDebounceSendsOnlySettledInput() async throws {
         let recorder = TimedRepository()
-        let model = SearchBoard(search: FindFlights(repository: recorder))
+        let model = SearchBoard(search: FindFlights(repository: recorder), paging: PagingDouble())
         let edits = ["M", "Ma", "Mad"].map { model.edit($0) }
         let lastEdit = ContinuousClock.now
         for edit in edits { await edit?.value }

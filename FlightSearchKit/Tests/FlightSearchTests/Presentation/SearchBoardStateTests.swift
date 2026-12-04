@@ -7,7 +7,7 @@ import XCTest
 final class SearchBoardStateTests: XCTestCase {
     func testRetryAfterUnavailableBoard() async throws {
         let calls = PendingCalls<SearchTerm, FlightPage>(2)
-        let model = SearchBoard(search: FindFlights(repository: SearchDouble(firstPage: calls.send)))
+        let model = SearchBoard(search: FindFlights(repository: SearchDouble(firstPage: calls.send)), paging: PagingDouble(), wait: { _ in })
         let failed = try XCTUnwrap(model.edit("Madrid"))
         XCTAssertEqual(model.phase, .searching)
         try await calls.request(0).fail(URLError(.notConnectedToInternet))
@@ -25,7 +25,7 @@ final class SearchBoardStateTests: XCTestCase {
 
     func testEmptyAndBlankHaveDifferentStates() async throws {
         let calls = PendingCalls<SearchTerm, FlightPage>(1)
-        let model = SearchBoard(search: FindFlights(repository: SearchDouble(firstPage: calls.send)))
+        let model = SearchBoard(search: FindFlights(repository: SearchDouble(firstPage: calls.send)), paging: PagingDouble(), wait: { _ in })
         XCTAssertNil(model.edit(" -- "))
         XCTAssertEqual(model.phase, .idle)
         let search = try XCTUnwrap(model.edit("Rome"))

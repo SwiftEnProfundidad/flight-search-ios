@@ -10,7 +10,7 @@ struct SearchSession {
     init(capacity: Int) {
         let calls = PendingCalls<SearchTerm, FlightPage>(capacity)
         self.calls = calls
-        model = SearchBoard(search: FindFlights(repository: SearchDouble(firstPage: calls.send)))
+        model = SearchBoard(search: FindFlights(repository: SearchDouble(firstPage: calls.send)), paging: PagingDouble(), wait: { _ in })
     }
 
     func start(_ text: String, at index: Int) async throws -> (Task<Void, Never>, PendingCalls<SearchTerm, FlightPage>.Call) {
