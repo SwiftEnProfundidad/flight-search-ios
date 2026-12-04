@@ -16,6 +16,7 @@ let package = Package(
         .target(name: "FlightDomain", dependencies: [], path: "Sources/FlightSearch/Domain"),
         .target(name: "FlightData", dependencies: ["FlightDomain"], path: "Sources/FlightSearch/Data"),
         .target(name: "FlightPresentation", dependencies: ["FlightDomain", "FlightApplication"], path: "Sources/FlightSearch/Presentation", resources: [.process("Resources")]),
+        .testTarget(name: "DeliveryValidationTests"),
         .testTarget(name: "FlightSearchTests", dependencies: ["FlightApplication", "FlightDomain", "FlightData", "FlightPresentation"])
     ]
 )
