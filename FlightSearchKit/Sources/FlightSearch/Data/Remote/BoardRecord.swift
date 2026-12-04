@@ -10,7 +10,21 @@ struct BoardRecord: Decodable {
 
     private struct Fields: Decodable {
         let carrier, number, airline, direction, airportCode, airportName, scheduled: String
-        let terminal, status: String?
+        let terminal: Terminal?
+        let status: String?
+
+        struct Terminal: Decodable {
+            let label: String?
+
+            init(from decoder: any Decoder) throws {
+                let field = try decoder.singleValueContainer()
+                if let number = try? field.decode(Int.self) {
+                    label = String(number)
+                } else {
+                    label = try? field.decode(String.self)
+                }
+            }
+        }
 
         enum CodingKeys: String, CodingKey {
             case carrier = "CHOPER", number = "CHFLTN", airline = "CHOPERD"
@@ -24,7 +38,7 @@ struct BoardRecord: Decodable {
                   let kind = ["A": FlightDirection.arrival, "D": .departure][direction] else { return nil }
             return FlightOperation(service: carrier + number, airline: airline, direction: kind,
                                    counterpart: Airport(code: code, name: name), scheduled: time,
-                                   terminal: clean(terminal), status: clean(status))
+                                   terminal: clean(terminal?.label), status: clean(status))
         }
 
         private func clean(_ text: String?) -> String? {
