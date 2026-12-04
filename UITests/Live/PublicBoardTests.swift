@@ -26,15 +26,15 @@ final class PublicBoardTests: XCTestCase {
             broken[field] = invalid
             records.append(broken)
         }
-        let invalid = try JSONSerialization.data(withJSONObject: ["success": true, "result": ["records": records]])
-        XCTAssertNil(try candidate(in: invalid))
+        let invalid = try JSONSerialization.data(withJSONObject: ["success": true, "result": ["records": records, "total": records.count]])
+        XCTAssertNil(try PublishedPage(data: invalid).candidate)
         records.append(usable)
-        let mixed = try JSONSerialization.data(withJSONObject: ["success": true, "result": ["records": records]])
-        let report = try XCTUnwrap(candidate(in: mixed))
+        let mixed = try JSONSerialization.data(withJSONObject: ["success": true, "result": ["records": records, "total": records.count]])
+        let report = try XCTUnwrap(PublishedPage(data: mixed).candidate)
         XCTAssertEqual(report.carrier + report.number, "IB0398")
     }
 
-    private func sampleFromPublisher() async throws -> Report {
+    private func sampleFromPublisher() async throws -> PublishedPage.Service {
         var address = URLComponents()
         address.scheme = "https"
         address.host = "data.gov.il"
@@ -42,25 +42,19 @@ final class PublicBoardTests: XCTestCase {
         address.queryItems = [URLQueryItem(name: "resource_id", value: "e83f763b-b7d7-479e-b172-ae981ddc6de5"),
                               URLQueryItem(name: "limit", value: "10"),
                               URLQueryItem(name: "sort", value: "CHSTOL asc, _id asc")]
-        let (data, response) = try await URLSession.shared.data(from: XCTUnwrap(address.url))
-        let http = try XCTUnwrap(response as? HTTPURLResponse)
-        XCTAssertEqual(http.statusCode, 200, "The public board must be available for the live check")
-        return try XCTUnwrap(candidate(in: data))
-    }
-
-    private func candidate(in data: Data) throws -> Report? {
-        let board = try JSONDecoder().decode(PublishedBoard.self, from: data)
-        return board.result.records.first { !$0.carrier.isEmpty && !$0.number.isEmpty }
-    }
-
-    private struct Report: Decodable {
-        let carrier: String
-        let number: String
-        enum CodingKeys: String, CodingKey { case carrier = "CHOPER", number = "CHFLTN" }
-    }
-
-    private struct PublishedBoard: Decodable {
-        struct Page: Decodable { let records: [Report] }
-        let result: Page
+        let settings = address.queryItems ?? []
+        let session = URLSession(configuration: .ephemeral)
+        defer { session.finishTasksAndInvalidate() }
+        var offset = 0
+        repeat {
+            address.queryItems = settings + [URLQueryItem(name: "offset", value: String(offset))]
+            let (data, response) = try await session.data(from: XCTUnwrap(address.url))
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+            let page = try PublishedPage(data: data)
+            if let found = page.candidate { return found }
+            offset += page.count
+            if page.count == 0 || offset >= page.total { break }
+        } while true
+        throw XCTSkip("The public board contains no navigable service")
     }
 }
