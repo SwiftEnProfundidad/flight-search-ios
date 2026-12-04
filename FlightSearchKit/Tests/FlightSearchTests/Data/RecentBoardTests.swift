@@ -8,23 +8,19 @@ final class RecentBoardTests: XCTestCase {
     private let rome = SearchTerm.prefixes(["rome"])
 
     func testCacheBoundaryMeasuredFromLoad() async throws {
-        let clock = TestBoardClock()
-        let feed = ScriptedFeed([.success(.sample(["FIRST"])), .success(.sample(["FRESH"]))])
-        let board = RecentBoard(feed: feed, now: clock.now)
+        let (sut, feed, clock) = makeSUT(replies: [.success(.sample(["FIRST"])), .success(.sample(["FRESH"]))])
         for (second, expected) in [(0, "FIRST"), (179, "FIRST"), (180, "FRESH"), (181, "FRESH")] {
             clock.set(seconds: second)
-            let page = try await board.first(for: madrid)
+            let page = try await sut.first(for: madrid)
             XCTAssertEqual(page.flights.map(\.service), [expected], "Second " + String(second))
         }
-        let calls = await feed.requests
-        XCTAssertEqual(calls.map(\.offset), [0, 0])
+        await assertOffsets([0, 0], from: feed)
     }
 
     func testEmptyResultsAreCachedIndependently() async throws {
-        let feed = ScriptedFeed([.success(.sample([])), .success(.sample(["ROM"]))])
-        let board = RecentBoard(feed: feed)
+        let (sut, feed, _) = makeSUT(replies: [.success(.sample([])), .success(.sample(["ROM"]))])
         for (query, expected) in [(madrid, []), (rome, ["ROM"]), (madrid, []), (rome, ["ROM"])] {
-            let page = try await board.first(for: query)
+            let page = try await sut.first(for: query)
             XCTAssertEqual(page.flights.map(\.service), expected)
         }
         let calls = await feed.requests
@@ -32,16 +28,14 @@ final class RecentBoardTests: XCTestCase {
     }
 
     func testFailedRefreshRemainsRetryable() async throws {
-        let clock = TestBoardClock()
-        let feed = ScriptedFeed([.success(.sample(["OLD"])), .failure(URLError(.timedOut)), .success(.sample(["NEW"]))])
-        let board = RecentBoard(feed: feed, now: clock.now)
-        _ = try await board.first(for: madrid)
+        let (sut, _, clock) = makeSUT(replies: [.success(.sample(["OLD"])), .failure(URLError(.timedOut)), .success(.sample(["NEW"]))])
+        _ = try await sut.first(for: madrid)
         clock.set(seconds: 180)
         do {
-            _ = try await board.first(for: madrid)
+            _ = try await sut.first(for: madrid)
             XCTFail("Expired data cannot satisfy a refresh")
         } catch { XCTAssertEqual((error as? URLError)?.code, .timedOut) }
-        let retried = try await board.first(for: madrid)
+        let retried = try await sut.first(for: madrid)
         XCTAssertEqual(retried.flights.map(\.service), ["NEW"])
     }
 }

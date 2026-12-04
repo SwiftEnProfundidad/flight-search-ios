@@ -6,35 +6,31 @@ final class OverlappingReaderTests: XCTestCase {
     private let term = SearchTerm.prefixes(["mad"])
 
     func testOlderFirstPageCannotOverwriteNewerSuccess() async throws {
-        let feed = ControlledFeed(2)
-        let board = RecentBoard(feed: feed)
+        let (sut, feed, _) = makeSUT(pending: 2)
         let term = self.term
-        try await finishNewestFirst(feed: feed, offset: 0) { try await board.first(for: term) }
-        let cached = try await board.first(for: term)
+        try await finishNewestFirst(feed: feed, offset: 0) { try await sut.first(for: term) }
+        let cached = try await sut.first(for: term)
         XCTAssertEqual(cached.flights.map(\.service), ["NEW"])
     }
 
     func testNewestSuccessfulContinuationOwnsTheCache() async throws {
-        let feed = ControlledFeed(3)
-        let board = RecentBoard(feed: feed)
+        let (sut, feed, _) = makeSUT(pending: 3)
         let term = self.term
-        let first = Task { try await board.first(for: term) }
+        let first = Task { try await sut.first(for: term) }
         try await feed.calls.request(0).succeed(.sample(["FIRST"], total: 3))
         let page = try await first.value
         let cursor = try XCTUnwrap(page.next)
-        try await finishNewestFirst(feed: feed, offset: 1) { try await board.more(cursor).page }
-        let cached = try await board.more(cursor)
+        try await finishNewestFirst(feed: feed, offset: 1) { try await sut.more(cursor).page }
+        let cached = try await sut.more(cursor)
         XCTAssertEqual(cached.page.flights.map(\.service), ["NEW"])
     }
 
     func testObsoleteResponseCannotRestartAnExpiredWindow() async throws {
-        let clock = TestBoardClock()
-        let feed = ControlledFeed(3)
-        let board = RecentBoard(feed: feed, now: clock.now)
+        let (sut, feed, clock) = makeSUT(pending: 3)
         let city = term
-        let older = Task { try await board.first(for: city) }
+        let older = Task { try await sut.first(for: city) }
         let obsolete = try await feed.calls.request(0)
-        let newer = Task { try await board.first(for: city) }
+        let newer = Task { try await sut.first(for: city) }
         try await feed.calls.request(1).succeed(.sample(["NEWER"]))
         _ = try await newer.value
         clock.set(seconds: 180)
@@ -45,7 +41,7 @@ final class OverlappingReaderTests: XCTestCase {
             return XCTFail("An obsolete reply must trigger a fresh first page at the deadline")
         }
         let returned = try await older.value
-        let cached = try await board.first(for: city)
+        let cached = try await sut.first(for: city)
         XCTAssertEqual(returned.flights.map(\.service), ["CURRENT"])
         XCTAssertEqual(returned, cached)
     }

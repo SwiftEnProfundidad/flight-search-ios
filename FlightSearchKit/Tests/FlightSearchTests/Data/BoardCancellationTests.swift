@@ -13,20 +13,19 @@ final class BoardCancellationTests: XCTestCase {
     }
 
     private func exercise(paging: Bool, lateFailure: Bool) async throws {
-        let feed = ControlledFeed(paging ? 3 : 2)
-        let board = RecentBoard(feed: feed)
+        let (sut, feed, _) = makeSUT(pending: paging ? 3 : 2)
         let term = SearchTerm.prefixes(["mad"])
         var cursor: PageCursor?
         if paging {
-            let initial = Task { try await board.first(for: term) }
+            let initial = Task { try await sut.first(for: term) }
             try await feed.calls.request(0).succeed(.sample(["FIRST"], total: 2))
             let first = try await initial.value
             cursor = try XCTUnwrap(first.next)
         }
         let bookmark = cursor
         let read: @Sendable () async throws -> FlightPage = {
-            if let bookmark { return try await board.more(bookmark).page }
-            return try await board.first(for: term)
+            if let bookmark { return try await sut.more(bookmark).page }
+            return try await sut.first(for: term)
         }
         let index = paging ? 1 : 0
         let cancelled = Task { try await read() }

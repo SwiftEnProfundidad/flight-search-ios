@@ -15,7 +15,7 @@ final class SessionCancellationTests: XCTestCase {
         configuration.protocolClasses = [HangingTransfer.self]
         let session = URLSession(configuration: configuration)
         defer { session.invalidateAndCancel() }
-        let search = RecentBoard(feed: CKANBoard(session: session))
+        let search = makeSUT(feed: CKANBoard(session: session))
 
         let task = Task { try await search.first(for: term) }
         await fulfillment(of: [events.started], timeout: 3)
