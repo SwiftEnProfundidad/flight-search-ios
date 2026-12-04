@@ -17,10 +17,7 @@ final class BoardCancellationTests: XCTestCase {
         let term = SearchTerm.prefixes(["mad"])
         var cursor: PageCursor?
         if paging {
-            let initial = Task { try await sut.first(for: term) }
-            try await feed.calls.request(0).succeed(.sample(["FIRST"], total: 2))
-            let first = try await initial.value
-            cursor = try XCTUnwrap(first.next)
+            cursor = try await feed.nextCursor(on: sut, for: term, first: .sample(["FIRST"], total: 2))
         }
         let bookmark = cursor
         let read: @Sendable () async throws -> FlightPage = {

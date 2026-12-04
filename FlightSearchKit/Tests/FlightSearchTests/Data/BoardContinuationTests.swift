@@ -54,10 +54,7 @@ final class BoardContinuationTests: XCTestCase {
     func testExpiryDuringContinuationDiscardsItsRows() async throws {
         let (sut, feed, clock) = makeSUT(pending: 3)
         let term = city
-        let first = Task { try await sut.first(for: term) }
-        try await feed.calls.request(0).succeed(.sample(["FIRST"], total: 3))
-        let page = try await first.value
-        let cursor = try XCTUnwrap(page.next)
+        let cursor = try await feed.nextCursor(on: sut, for: term, first: .sample(["FIRST"], total: 3))
         let load = Task { try await sut.more(cursor) }
         let stale = try await feed.calls.request(1)
         clock.set(seconds: 180)
