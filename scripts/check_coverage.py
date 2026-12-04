@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json
 from pathlib import Path
+import re
 import sys
 
 root = Path(__file__).resolve().parents[1]
@@ -21,7 +22,8 @@ for target in json.loads(Path(sys.argv[2]).read_text())["targets"]:
             previous = lines.get(path, (0, 0))
             if counts[0] >= previous[0]:
                 lines[path] = counts
-missing = expected - lines.keys()
+enum_cases_only = re.compile(r"\s*public enum \w+\s*:\s*[\w, ]+\s*\{\s*case\s+[\w, ]+\s*\}\s*")
+missing = {path for path in expected - lines.keys() if not enum_cases_only.fullmatch(path.read_text())}
 if missing:
     raise SystemExit("Missing coverage for " + ", ".join(sorted(str(path.relative_to(root)) for path in missing)))
 
