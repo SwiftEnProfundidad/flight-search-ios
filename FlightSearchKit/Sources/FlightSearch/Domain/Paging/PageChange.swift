@@ -1,10 +1,16 @@
-public enum PageChange: Equatable, Sendable {
-    case replace(FlightPage)
-    case append(FlightPage)
+public struct PageChange: Equatable, Sendable {
+    private enum Mode { case append, replace }
 
-    public var page: FlightPage {
-        switch self {
-        case let .replace(page), let .append(page): page
+    public let page: FlightPage
+    private let mode: Mode
+
+    public static func append(_ page: FlightPage) -> Self { Self(page: page, mode: .append) }
+    public static func replace(_ page: FlightPage) -> Self { Self(page: page, mode: .replace) }
+
+    func applied(to visible: FlightPage) -> FlightPage {
+        switch mode {
+        case .append: FlightPage(flights: visible.flights + page.flights, total: page.total, next: page.next)
+        case .replace: page
         }
     }
 }

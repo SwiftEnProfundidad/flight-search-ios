@@ -14,9 +14,6 @@ public struct FlightPage: Equatable, Sendable {
     }
 
     public func applying(_ change: PageChange) -> Self {
-        switch change {
-        case let .replace(page): page
-        case let .append(page): Self(flights: flights + page.flights, total: page.total, next: page.next)
-        }
+        change.applied(to: self)
     }
 }
