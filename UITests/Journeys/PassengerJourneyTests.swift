@@ -35,6 +35,7 @@ final class PassengerJourneyTests: XCTestCase {
         let board = makeSUT(preferences: ["fr-FR", "es-ES", "en-US"], region: "fr_FR")
         XCTAssertTrue(board.app.navigationBars["Buscar vuelos"].waitForExistence(timeout: PassengerJourney.timeout))
         board.search("IB0398")
+        XCTAssertTrue(board.app.staticTexts["Vuelos mostrados: 2 de 2"].waitForExistence(timeout: PassengerJourney.timeout))
         try board.openOccurrence(at: 0)
         XCTAssertEqual(board.value("status"), "Aterrizado")
     }
