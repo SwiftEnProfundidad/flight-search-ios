@@ -1,3 +1,4 @@
+import FlightApplication
 import FlightDomain
 import Observation
 
@@ -15,15 +16,15 @@ public final class SearchBoard {
     @ObservationIgnored private var current: Task<Void, Never>?
     public private(set) var footer: PageFooter = .ready
     private let search: FindFlights
-    private let paging: any FlightPaging
+    private let loadNext: LoadNextFlights
 
     private let typingDelay = Duration.milliseconds(300)
     private let wait: @Sendable (Duration) async throws -> Void
 
-    public init(search: FindFlights, paging: any FlightPaging,
+    public init(search: FindFlights, loadNext: LoadNextFlights,
                 wait: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
         self.search = search
-        self.paging = paging
+        self.loadNext = loadNext
         self.wait = wait
     }
 
@@ -35,7 +36,7 @@ public final class SearchBoard {
         current = nil
         footer = .ready
         query = text
-        guard SearchTerm.parse(text) != nil else {
+        guard let term = SearchTerm.parse(text) else {
             phase = .idle
             return nil
         }
@@ -44,7 +45,7 @@ public final class SearchBoard {
             do {
                 try await wait(typingDelay)
                 try Task.checkCancellation()
-                guard let page = try await search(text) else { return }
+                let page = try await search(term)
                 try Task.checkCancellation()
                 self?.show(page)
             } catch {
@@ -58,13 +59,13 @@ public final class SearchBoard {
 
     @discardableResult
     public func loadMore() -> Task<Void, Never>? {
-        guard case let .matches(list) = phase, let cursor = list.next, footer != .loading else { return nil }
+        guard case let .matches(list) = phase, list.next != nil, footer != .loading else { return nil }
         footer = .loading
-        let task = Task { [weak self, paging] in
+        let task = Task { [weak self, loadNext] in
             do {
-                let change = try await paging.more(cursor)
+                let page = try await loadNext(after: list)
                 try Task.checkCancellation()
-                self?.show(list.applying(change))
+                self?.show(page)
                 self?.footer = .ready
             } catch {
                 guard !Task.isCancelled else { return }

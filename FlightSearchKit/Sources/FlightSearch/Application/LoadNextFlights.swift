@@ -7,6 +7,7 @@ public struct LoadNextFlights: Sendable {
 
     public func callAsFunction(after visible: FlightPage) async throws -> FlightPage {
         guard let cursor = visible.next else { return visible }
-        return try await visible.applying(paging.more(cursor))
+        let change = try await paging.more(cursor)
+        return visible.applying(change)
     }
 }

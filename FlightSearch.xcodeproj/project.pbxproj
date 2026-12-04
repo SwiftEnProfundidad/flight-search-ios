@@ -12,12 +12,14 @@
 		23C39A990D07E6EB1AB53688 /* BoardLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3267C6D5F041D2BACB17CFF1 /* BoardLaunchTests.swift */; };
 		24AC47AD66F9D78BF3C53B41 /* PassengerJourney.swift in Sources */ = {isa = PBXBuildFile; fileRef = D021EDA9C6FB725803CC2DB9 /* PassengerJourney.swift */; };
 		2D6C2ADB784E5ED70E6050A2 /* PublicBoardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CC45B77470962FDBC3F4313 /* PublicBoardTests.swift */; };
+		32AF2BCF2C99E1149A2671C1 /* FlightPresentation in Frameworks */ = {isa = PBXBuildFile; productRef = 38C1EBDDD1EEEA996DBE438C /* FlightPresentation */; };
 		3B0853193E5063E0AFC7D3DE /* FlightBoardRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8590AF5D7DDE59DC18A23BD3 /* FlightBoardRoot.swift */; };
 		3B91C12CC436309A873BAB40 /* FlightBoardRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8590AF5D7DDE59DC18A23BD3 /* FlightBoardRoot.swift */; };
 		6251EE1284828C353B504D50 /* SearchBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837CD0C1C7F67146F9E02A1D /* SearchBoardView.swift */; };
-		70D1E7804567C47739A935A6 /* FlightPresentation in Frameworks */ = {isa = PBXBuildFile; productRef = 5D0D302AE5488C51553C7CFC /* FlightPresentation */; };
+		70D1E7804567C47739A935A6 /* FlightData in Frameworks */ = {isa = PBXBuildFile; productRef = C856D01A443959BBB9F56EE1 /* FlightData */; };
 		8AD2C4CAE900CD1EA8BC8BC4 /* FlightRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F00D612D8AA4D169C41E23 /* FlightRow.swift */; };
-		9B16E5402575A44000246F25 /* FlightPresentation in Frameworks */ = {isa = PBXBuildFile; productRef = 38C1EBDDD1EEEA996DBE438C /* FlightPresentation */; };
+		921F4C4DB05325F3F30E0174 /* FlightPresentation in Frameworks */ = {isa = PBXBuildFile; productRef = 5D0D302AE5488C51553C7CFC /* FlightPresentation */; };
+		9B16E5402575A44000246F25 /* FlightData in Frameworks */ = {isa = PBXBuildFile; productRef = 2264E8C130A26F4A26860F81 /* FlightData */; };
 		9F1754BFDF04B04B3CBDCE3E /* SampleTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC3D3EBFBAF147C047BF5EF /* SampleTransport.swift */; };
 		A6ED32345A9A4CA40EED0675 /* BoardResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6897F3A74E0EA56859420CB0 /* BoardResultsView.swift */; };
 		A99A66D52B939319117AFCA3 /* FlightRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F00D612D8AA4D169C41E23 /* FlightRow.swift */; };
@@ -26,12 +28,12 @@
 		B0DBC0048FBDF7E71B3CCB5A /* SampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0D344558A973F58B80932A /* SampleApp.swift */; };
 		B10152D1F2BA92CCDEB93908 /* recurring-services.json in Resources */ = {isa = PBXBuildFile; fileRef = 68FD1DF73EB662AF3B379FC8 /* recurring-services.json */; };
 		B53721094ED2E82495D3A4C2 /* FlightDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 8D6AD624012175443B44F400 /* FlightDomain */; };
-		B6E7E98C98DA930BC08C9972 /* FlightData in Frameworks */ = {isa = PBXBuildFile; productRef = C856D01A443959BBB9F56EE1 /* FlightData */; };
+		B6E7E98C98DA930BC08C9972 /* FlightApplication in Frameworks */ = {isa = PBXBuildFile; productRef = BA61BC5331F307142CF3C4AA /* FlightApplication */; };
 		B73EDF934EAF07AB4031584B /* FlightDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0230A8E0A0046705549B2C2F /* FlightDetailView.swift */; };
 		BF16214E8F74AAF938D3F4F7 /* SearchBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837CD0C1C7F67146F9E02A1D /* SearchBoardView.swift */; };
 		D0A93C2C4C315A98F9AC7A99 /* FlightSearchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21B749C92E2F01115B1BC22D /* FlightSearchApp.swift */; };
 		D0B6626A5205A7FE797AA1D6 /* FlightDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 2D93815086837ECC6277E5C4 /* FlightDomain */; };
-		D76BB599D95D05E7B98507D6 /* FlightData in Frameworks */ = {isa = PBXBuildFile; productRef = 2264E8C130A26F4A26860F81 /* FlightData */; };
+		D76BB599D95D05E7B98507D6 /* FlightApplication in Frameworks */ = {isa = PBXBuildFile; productRef = 5B069B223237C98A7F99EA46 /* FlightApplication */; };
 		E29EC10ADF23093D9D444E2C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3D062872AE59A9FF01E487BD /* Localizable.xcstrings */; };
 		FBB5A03870C69C6B2E9E89E4 /* BoardResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6897F3A74E0EA56859420CB0 /* BoardResultsView.swift */; };
 /* End PBXBuildFile section */
@@ -97,8 +99,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				B53721094ED2E82495D3A4C2 /* FlightDomain in Frameworks */,
-				D76BB599D95D05E7B98507D6 /* FlightData in Frameworks */,
-				9B16E5402575A44000246F25 /* FlightPresentation in Frameworks */,
+				D76BB599D95D05E7B98507D6 /* FlightApplication in Frameworks */,
+				9B16E5402575A44000246F25 /* FlightData in Frameworks */,
+				32AF2BCF2C99E1149A2671C1 /* FlightPresentation in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -107,8 +110,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				D0B6626A5205A7FE797AA1D6 /* FlightDomain in Frameworks */,
-				B6E7E98C98DA930BC08C9972 /* FlightData in Frameworks */,
-				70D1E7804567C47739A935A6 /* FlightPresentation in Frameworks */,
+				B6E7E98C98DA930BC08C9972 /* FlightApplication in Frameworks */,
+				70D1E7804567C47739A935A6 /* FlightData in Frameworks */,
+				921F4C4DB05325F3F30E0174 /* FlightPresentation in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -375,6 +379,7 @@
 			name = SampleBoard;
 			packageProductDependencies = (
 				2D93815086837ECC6277E5C4 /* FlightDomain */,
+				BA61BC5331F307142CF3C4AA /* FlightApplication */,
 				C856D01A443959BBB9F56EE1 /* FlightData */,
 				5D0D302AE5488C51553C7CFC /* FlightPresentation */,
 			);
@@ -397,6 +402,7 @@
 			name = FlightSearch;
 			packageProductDependencies = (
 				8D6AD624012175443B44F400 /* FlightDomain */,
+				5B069B223237C98A7F99EA46 /* FlightApplication */,
 				2264E8C130A26F4A26860F81 /* FlightData */,
 				38C1EBDDD1EEEA996DBE438C /* FlightPresentation */,
 			);
@@ -934,6 +940,10 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = FlightPresentation;
 		};
+		5B069B223237C98A7F99EA46 /* FlightApplication */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightApplication;
+		};
 		5D0D302AE5488C51553C7CFC /* FlightPresentation */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = FlightPresentation;
@@ -941,6 +951,10 @@
 		8D6AD624012175443B44F400 /* FlightDomain */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = FlightDomain;
+		};
+		BA61BC5331F307142CF3C4AA /* FlightApplication */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightApplication;
 		};
 		C856D01A443959BBB9F56EE1 /* FlightData */ = {
 			isa = XCSwiftPackageProductDependency;
