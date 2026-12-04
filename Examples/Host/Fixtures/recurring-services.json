@@ -1,30 +1,35 @@
-{
-  "success": true,
-  "result": {
-    "total": 2,
-    "records": [
-      {
-        "CHOPER": "IB",
-        "CHFLTN": "0398",
-        "CHOPERD": "Iberia",
-        "CHAORD": "A",
-        "CHLOC1": "MAD",
-        "CHLOC1T": "Madrid",
-        "CHTERM": "4",
-        "CHRMINE": "LANDED",
-        "CHSTOL": "2026-10-10T12:15:00"
-      },
-      {
-        "CHOPER": "IB",
-        "CHFLTN": "0398",
-        "CHOPERD": "Iberia Regional Air Nostrum International Passenger Services",
-        "CHAORD": "A",
-        "CHLOC1": "MAD",
-        "CHLOC1T": "Madrid",
-        "CHTERM": "4",
-        "CHRMINE": "LANDED",
-        "CHSTOL": "2026-10-11T12:15:00"
-      }
-    ]
+[
+  {
+    "CHOPER": "IB",
+    "CHFLTN": "0398",
+    "CHOPERD": "Iberia",
+    "CHAORD": "A",
+    "CHLOC1": "MAD",
+    "CHLOC1T": "Madrid",
+    "CHTERM": "4",
+    "CHRMINE": "LANDED",
+    "CHSTOL": "2026-10-10T12:15:00"
+  },
+  {
+    "CHOPER": "IB",
+    "CHFLTN": "0398",
+    "CHOPERD": "Iberia Regional Air Nostrum International Passenger Services",
+    "CHAORD": "A",
+    "CHLOC1": "MAD",
+    "CHLOC1T": "Madrid",
+    "CHTERM": "4",
+    "CHRMINE": "LANDED",
+    "CHSTOL": "2026-10-11T12:15:00"
+  },
+  {
+    "CHOPER": "IB",
+    "CHFLTN": "0412",
+    "CHOPERD": "Iberia",
+    "CHAORD": "A",
+    "CHLOC1": "MAD",
+    "CHLOC1T": "Madrid",
+    "CHTERM": "4",
+    "CHRMINE": "LANDED",
+    "CHSTOL": "2026-10-12T12:15:00"
   }
-}
+]

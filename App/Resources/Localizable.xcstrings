@@ -51,6 +51,16 @@
         }
       }
     },
+    "Flight board unavailable": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El panel de vuelos no está disponible"
+          }
+        }
+      }
+    },
     "Flight details": {
       "localizations": {
         "es": {
@@ -81,12 +91,62 @@
         }
       }
     },
+    "Flights shown: %lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelos mostrados: %lld de %lld"
+          }
+        }
+      }
+    },
+    "Load more flights": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargar más vuelos"
+          }
+        }
+      }
+    },
+    "Loading more flights": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando más vuelos"
+          }
+        }
+      }
+    },
+    "No matching flights": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han encontrado vuelos"
+          }
+        }
+      }
+    },
     "Origin": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Origen"
+          }
+        }
+      }
+    },
+    "Retry loading more": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar la carga"
           }
         }
       }
@@ -111,6 +171,16 @@
         }
       }
     },
+    "Searching flights": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando vuelos"
+          }
+        }
+      }
+    },
     "Status": {
       "localizations": {
         "es": {
@@ -127,6 +197,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminal"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
           }
         }
       }

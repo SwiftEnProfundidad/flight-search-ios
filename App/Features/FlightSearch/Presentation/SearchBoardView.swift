@@ -16,12 +16,7 @@ struct SearchBoardView: View {
                     .submitLabel(.search)
                     .onSubmit { editing = false }
                     .accessibilityIdentifier("flightQuery")
-                if case let .matches(page) = model.phase {
-                    ForEach(page.flights) { flight in
-                        NavigationLink(value: flight) { FlightRow(flight: flight) }
-                            .accessibilityIdentifier("operationRow")
-                    }
-                }
+                BoardResultsView(model: model)
             }
             .navigationTitle("Search flights")
             .navigationDestination(for: FlightOperation.self) { FlightDetailView(flight: $0) }

@@ -1,18 +1,13 @@
 import FlightData
-import Foundation
 import SwiftUI
 
 @main
 struct SampleApp: App {
+    private let transport = SampleTransport()
+
     var body: some Scene {
         WindowGroup {
-            FlightBoardRoot(feed: CKANBoard { url in
-                guard let fixture = Bundle.main.url(forResource: "recurring-services", withExtension: "json"),
-                      let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil) else {
-                    throw URLError(.resourceUnavailable)
-                }
-                return (try Data(contentsOf: fixture), response)
-            })
+            FlightBoardRoot(feed: CKANBoard { try await transport.load($0) })
         }
     }
 }
