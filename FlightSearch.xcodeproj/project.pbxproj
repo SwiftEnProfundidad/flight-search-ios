@@ -1,0 +1,454 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D0A93C2C4C315A98F9AC7A99 /* FlightSearchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21B749C92E2F01115B1BC22D /* FlightSearchApp.swift */; };
+		DE29613053072FD2373108A4 /* BoardLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60A20AA9B8BB0479A1FB2576 /* BoardLaunchTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A33FD18B1642B6CC9D83460E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AC4A59847FE2BC90D801EF3E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1BE4F9E00A28B92907B6210;
+			remoteInfo = FlightSearch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		21B749C92E2F01115B1BC22D /* FlightSearchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightSearchApp.swift; sourceTree = "<group>"; };
+		27EBF7E9A44CE25EC6D40738 /* FlightSearch.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FlightSearch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3044141331258C4548014F24 /* product.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = product.md; sourceTree = "<group>"; };
+		433C6BCF9565BC9E53D13E06 /* 03_search_cache.feature */ = {isa = PBXFileReference; path = 03_search_cache.feature; sourceTree = "<group>"; };
+		60A20AA9B8BB0479A1FB2576 /* BoardLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardLaunchTests.swift; sourceTree = "<group>"; };
+		7095E4A99F7B0A81DB07DD9E /* 05_flight_board_regressions.feature */ = {isa = PBXFileReference; path = 05_flight_board_regressions.feature; sourceTree = "<group>"; };
+		738D802D5BD6BFCE20742A6F /* 02_search_cancellation.feature */ = {isa = PBXFileReference; path = 02_search_cancellation.feature; sourceTree = "<group>"; };
+		7E27141318AE789327D6FBFB /* decisions.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = decisions.md; sourceTree = "<group>"; };
+		96D5DC004C91AA8488B4EBF9 /* BoardUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BoardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AEE04CE3BC19FE468955C0E5 /* 01_flight_search_and_details.feature */ = {isa = PBXFileReference; path = 01_flight_search_and_details.feature; sourceTree = "<group>"; };
+		F0874F74077538909C406169 /* 04_flight_pagination.feature */ = {isa = PBXFileReference; path = 04_flight_pagination.feature; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		01D5E914742571B179C8FC62 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				1204354754310E362C959DAB /* Composition */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1204354754310E362C959DAB /* Composition */ = {
+			isa = PBXGroup;
+			children = (
+				21B749C92E2F01115B1BC22D /* FlightSearchApp.swift */,
+			);
+			path = Composition;
+			sourceTree = "<group>";
+		};
+		3AD0386F3D09F95D69441503 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				993A8048077780A0474B8B57 /* Search */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		56FF15A50B366FE9938E59F8 /* architecture */ = {
+			isa = PBXGroup;
+			children = (
+				7E27141318AE789327D6FBFB /* decisions.md */,
+			);
+			path = architecture;
+			sourceTree = "<group>";
+		};
+		605D3DC71B9F0DA88C1A79ED /* features */ = {
+			isa = PBXGroup;
+			children = (
+				AEE04CE3BC19FE468955C0E5 /* 01_flight_search_and_details.feature */,
+				738D802D5BD6BFCE20742A6F /* 02_search_cancellation.feature */,
+				433C6BCF9565BC9E53D13E06 /* 03_search_cache.feature */,
+				F0874F74077538909C406169 /* 04_flight_pagination.feature */,
+				7095E4A99F7B0A81DB07DD9E /* 05_flight_board_regressions.feature */,
+			);
+			path = features;
+			sourceTree = "<group>";
+		};
+		7EBA3986B4E0765C985054EC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				96D5DC004C91AA8488B4EBF9 /* BoardUITests.xctest */,
+				27EBF7E9A44CE25EC6D40738 /* FlightSearch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		993A8048077780A0474B8B57 /* Search */ = {
+			isa = PBXGroup;
+			children = (
+				60A20AA9B8BB0479A1FB2576 /* BoardLaunchTests.swift */,
+			);
+			path = Search;
+			sourceTree = "<group>";
+		};
+		BECA9FF37158096D5A7C1C18 = {
+			isa = PBXGroup;
+			children = (
+				01D5E914742571B179C8FC62 /* App */,
+				DA159F5D9947C079AF9F0B38 /* docs */,
+				CDDF76273A61AA0022BAD2EE /* specs */,
+				3AD0386F3D09F95D69441503 /* UITests */,
+				7EBA3986B4E0765C985054EC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CDDF76273A61AA0022BAD2EE /* specs */ = {
+			isa = PBXGroup;
+			children = (
+				605D3DC71B9F0DA88C1A79ED /* features */,
+			);
+			path = specs;
+			sourceTree = "<group>";
+		};
+		DA159F5D9947C079AF9F0B38 /* docs */ = {
+			isa = PBXGroup;
+			children = (
+				3044141331258C4548014F24 /* product.md */,
+				56FF15A50B366FE9938E59F8 /* architecture */,
+			);
+			path = docs;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		188A7FFCEAB377F2A5465116 /* BoardUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 67A9F49DE28C4002363A4555 /* Build configuration list for PBXNativeTarget "BoardUITests" */;
+			buildPhases = (
+				F86860C476131CCA90CACADF /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2DBEFD1EF0761730B0C7F766 /* PBXTargetDependency */,
+			);
+			name = BoardUITests;
+			packageProductDependencies = (
+			);
+			productName = BoardUITests;
+			productReference = 96D5DC004C91AA8488B4EBF9 /* BoardUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A1BE4F9E00A28B92907B6210 /* FlightSearch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0966189D0908AC6CB80A5A0C /* Build configuration list for PBXNativeTarget "FlightSearch" */;
+			buildPhases = (
+				21710AD9F87D034CA8E3195F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlightSearch;
+			packageProductDependencies = (
+			);
+			productName = FlightSearch;
+			productReference = 27EBF7E9A44CE25EC6D40738 /* FlightSearch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AC4A59847FE2BC90D801EF3E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					188A7FFCEAB377F2A5465116 = {
+						TestTargetID = A1BE4F9E00A28B92907B6210;
+					};
+				};
+			};
+			buildConfigurationList = A5C71074233C50BF8EB73B58 /* Build configuration list for PBXProject "FlightSearch" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = BECA9FF37158096D5A7C1C18;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				188A7FFCEAB377F2A5465116 /* BoardUITests */,
+				A1BE4F9E00A28B92907B6210 /* FlightSearch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		21710AD9F87D034CA8E3195F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0A93C2C4C315A98F9AC7A99 /* FlightSearchApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F86860C476131CCA90CACADF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE29613053072FD2373108A4 /* BoardLaunchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2DBEFD1EF0761730B0C7F766 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1BE4F9E00A28B92907B6210 /* FlightSearch */;
+			targetProxy = A33FD18B1642B6CC9D83460E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3EFB19532AF9F233AB672686 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.flightboard.search;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5CAEACBB673A0854F2264821 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		72D7CBB73123A817E631BFE0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		8C84ECB99D63F7A1D5C517BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.flightboard.search.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FlightSearch;
+			};
+			name = Debug;
+		};
+		B0F9222EC6898F06ACEFF7EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.flightboard.search.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FlightSearch;
+			};
+			name = Release;
+		};
+		CA6AAB49D1839C8A2AB233BE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.flightboard.search;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0966189D0908AC6CB80A5A0C /* Build configuration list for PBXNativeTarget "FlightSearch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3EFB19532AF9F233AB672686 /* Debug */,
+				CA6AAB49D1839C8A2AB233BE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		67A9F49DE28C4002363A4555 /* Build configuration list for PBXNativeTarget "BoardUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8C84ECB99D63F7A1D5C517BB /* Debug */,
+				B0F9222EC6898F06ACEFF7EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A5C71074233C50BF8EB73B58 /* Build configuration list for PBXProject "FlightSearch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				72D7CBB73123A817E631BFE0 /* Debug */,
+				5CAEACBB673A0854F2264821 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AC4A59847FE2BC90D801EF3E /* Project object */;
+}
