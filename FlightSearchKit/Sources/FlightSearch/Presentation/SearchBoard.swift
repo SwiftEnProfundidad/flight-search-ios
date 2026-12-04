@@ -13,7 +13,13 @@ public final class SearchBoard {
     @ObservationIgnored private var current: Task<Void, Never>?
     private let search: FindFlights
 
-    public init(search: FindFlights) { self.search = search }
+    private let typingDelay = Duration.milliseconds(300)
+    private let wait: @Sendable (Duration) async throws -> Void
+
+    public init(search: FindFlights, wait: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
+        self.search = search
+        self.wait = wait
+    }
 
     @discardableResult
     public func edit(_ text: String) -> Task<Void, Never>? {
@@ -25,8 +31,10 @@ public final class SearchBoard {
             return nil
         }
         phase = .searching
-        let task = Task { [weak self, search] in
+        let task = Task { [weak self, search, wait, typingDelay] in
             do {
+                try await wait(typingDelay)
+                try Task.checkCancellation()
                 guard let page = try await search(text) else { return }
                 try Task.checkCancellation()
                 self?.phase = page.flights.isEmpty ? .noMatches : .matches(page)
