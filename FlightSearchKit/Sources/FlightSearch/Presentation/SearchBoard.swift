@@ -14,6 +14,7 @@ public final class SearchBoard {
     public private(set) var query = ""
     public private(set) var phase: SearchPhase = .idle
     @ObservationIgnored private var current: Task<Void, Never>?
+    @ObservationIgnored private var revision: UInt64 = 0
     public private(set) var footer: PageFooter = .ready
     private let search: FindFlights
     private let loadNext: LoadNextFlights
@@ -32,6 +33,7 @@ public final class SearchBoard {
 
     @discardableResult
     public func edit(_ text: String) -> Task<Void, Never>? {
+        revision += 1
         current?.cancel()
         current = nil
         footer = .ready
@@ -41,36 +43,41 @@ public final class SearchBoard {
             return nil
         }
         phase = .searching
-        let task = Task { [weak self, search, wait, typingDelay] in
-            do {
-                try await wait(typingDelay)
-                try Task.checkCancellation()
-                let page = try await search(term)
-                try Task.checkCancellation()
-                self?.show(page)
-            } catch {
-                guard !Task.isCancelled else { return }
-                self?.phase = .unavailable
-            }
-        }
-        current = task
-        return task
+        return perform({ [wait, typingDelay, search] in
+            try await wait(typingDelay)
+            try Task.checkCancellation()
+            return try await search(term)
+        }, onFailure: { board, cancelled in
+            board.phase = cancelled ? .idle : .unavailable
+        })
     }
 
     @discardableResult
     public func loadMore() -> Task<Void, Never>? {
         guard case let .matches(list) = phase, list.next != nil, footer != .loading else { return nil }
         footer = .loading
-        let task = Task { [weak self, loadNext] in
+        return perform({ [loadNext] in
+            try await loadNext(after: list)
+        }, onFailure: { board, cancelled in
+            board.footer = cancelled ? .ready : .retry
+        })
+    }
+
+    private func perform(_ load: @escaping @MainActor () async throws -> FlightPage,
+                         onFailure: @escaping @MainActor (SearchBoard, Bool) -> Void) -> Task<Void, Never> {
+        let owner = revision
+        let task = Task { [weak self] in
             do {
-                let page = try await loadNext(after: list)
+                let page = try await load()
                 try Task.checkCancellation()
-                self?.show(page)
-                self?.footer = .ready
+                guard let self, revision == owner else { return }
+                show(page)
+                footer = .ready
             } catch {
-                guard !Task.isCancelled else { return }
-                self?.footer = .retry
+                guard let self, revision == owner else { return }
+                onFailure(self, Task.isCancelled)
             }
+            self?.current = nil
         }
         current = task
         return task
