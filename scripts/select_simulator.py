@@ -19,7 +19,8 @@ def choose(inventory, eligible, minimum):
         if release + (0,) * max(0, len(minimum) - len(release)) < minimum:
             continue
         for device in devices:
-            if device["isAvailable"] and device["udid"] in eligible and device["name"].startswith("iPhone"):
+            is_phone = device.get("deviceTypeIdentifier", "").startswith("com.apple.CoreSimulator.SimDeviceType.iPhone-")
+            if is_phone and device["isAvailable"] and device["udid"] in eligible:
                 candidates.append((device["state"] == "Booted", release, device["udid"]))
     if not candidates:
         raise SystemExit("Install an iPhone simulator compatible with the FlightSearch scheme")

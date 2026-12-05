@@ -10,11 +10,13 @@ public actor RecentBoard: FlightRepository, FlightPaging {
     private final class Entry {
         let edition: UUID
         let first: FlightPage
+        var reportedTotal: Int
         var pages: [Int: SavedPage] = [:]
 
         init(edition: UUID, first: FlightPage) {
             self.edition = edition
             self.first = first
+            reportedTotal = first.total
         }
     }
 
@@ -36,8 +38,9 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         self.now = now ?? { origin.duration(to: .now) }
     }
 
-    public func first(for term: SearchTerm) async throws -> FlightPage {
+    public func first(for input: SearchTerm) async throws -> FlightPage {
         try Task.checkCancellation()
+        let term = input.publisherQuery
         if let entry = validEntry(for: term) { return entry.first }
         let request = nextSequence()
         firstReaders[term, default: Readers()].count += 1
@@ -55,21 +58,23 @@ public actor RecentBoard: FlightRepository, FlightPaging {
 
     public func more(_ cursor: PageCursor) async throws -> PageChange {
         try Task.checkCancellation()
-        guard let entry = validEntry(for: cursor.term), entry.edition == cursor.edition else {
-            return .replace(try await first(for: cursor.term))
+        let term = cursor.term.publisherQuery
+        guard let entry = validEntry(for: term), entry.edition == cursor.edition else {
+            return .replace(try await first(for: term))
         }
         if let cached = entry.pages[cursor.offset] { return .append(cached.page) }
         let request = nextSequence()
-        let batch = try await fetch(cursor.term, offset: cursor.offset)
-        guard let current = validEntry(for: cursor.term), current.edition == cursor.edition else {
-            return .replace(try await first(for: cursor.term))
+        let batch = try await fetch(term, offset: cursor.offset)
+        guard let current = validEntry(for: term), current.edition == cursor.edition else {
+            return .replace(try await first(for: term))
         }
         if let latest = current.pages[cursor.offset], latest.sequence > request { return .append(latest.page) }
-        if batch.total < cursor.offset + batch.received {
-            entries.removeValue(for: cursor.term)
-            return .replace(try await first(for: cursor.term))
+        if batch.total < current.reportedTotal || batch.total < cursor.offset + batch.received {
+            entries.removeValue(for: term)
+            return .replace(try await first(for: term))
         }
-        let page = batch.page(for: cursor.term, offset: cursor.offset, edition: cursor.edition)
+        let page = batch.page(for: term, offset: cursor.offset, edition: cursor.edition)
+        current.reportedTotal = batch.total
         current.pages[cursor.offset] = SavedPage(sequence: request, page: page)
         return .append(page)
     }

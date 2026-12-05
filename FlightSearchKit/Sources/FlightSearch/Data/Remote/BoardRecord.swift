@@ -11,7 +11,15 @@ struct BoardRecord: Decodable {
     private struct Fields: Decodable {
         let carrier, number, airline, direction, airportCode, airportName, scheduled: String
         let terminal: Terminal?
-        let status: String?
+        let status: Status?
+
+        struct Status: Decodable {
+            let text: String?
+
+            init(from decoder: any Decoder) {
+                text = try? decoder.singleValueContainer().decode(String.self)
+            }
+        }
 
         struct Terminal: Decodable {
             let label: String?
@@ -38,7 +46,7 @@ struct BoardRecord: Decodable {
                   let kind = ["A": FlightDirection.arrival, "D": .departure][direction] else { return nil }
             return FlightOperation(service: carrier + number, airline: airline, direction: kind,
                                    counterpart: Airport(code: code, name: name), scheduled: time,
-                                   terminal: clean(terminal?.label), status: clean(status))
+                                   terminal: clean(terminal?.label), status: clean(status?.text))
         }
 
         private func clean(_ text: String?) -> String? {

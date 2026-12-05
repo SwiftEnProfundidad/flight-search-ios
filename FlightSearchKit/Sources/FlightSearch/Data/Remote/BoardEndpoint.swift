@@ -18,10 +18,12 @@ public struct BoardEndpoint: Sendable {
             URLQueryItem(name: "offset", value: String(offset)),
             URLQueryItem(name: "sort", value: "CHSTOL asc, _id asc")
         ]
-        switch term {
+        switch term.publisherQuery {
         case let .prefixes(words):
+            guard !words.isEmpty else { break }
             parameters += [URLQueryItem(name: "q", value: words.map { $0 + ":*" }.joined(separator: " & ")),
-                           URLQueryItem(name: "plain", value: "false")]
+                           URLQueryItem(name: "plain", value: "false"),
+                           URLQueryItem(name: "language", value: "simple")]
         case let .service(carrier, number):
             let filters = try JSONEncoder().encode(["CHOPER": carrier, "CHFLTN": number])
             parameters.append(URLQueryItem(name: "filters", value: String(decoding: filters, as: UTF8.self)))
