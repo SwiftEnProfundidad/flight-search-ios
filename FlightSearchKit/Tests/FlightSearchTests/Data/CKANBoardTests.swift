@@ -13,7 +13,7 @@ final class CKANBoardTests: XCTestCase {
         let body = """
         {"success":true,"result":{"total":19,"records":[\(valid),\(departure),\(skipped),{}]}}
         """
-        let page = try await makeSUT(body: body).read(.prefixes(["madrid"]), offset: 0)
+        let page = try await makeSUT(body: Data(body.utf8)).read(.prefixes(["madrid"]), offset: 0)
         XCTAssertEqual(page.received, 4)
         XCTAssertEqual(page.total, 19)
         XCTAssertEqual(page.flights, [FlightSamples.operation("IB0398", terminal: "3", status: "LANDED"),
@@ -30,7 +30,7 @@ final class CKANBoardTests: XCTestCase {
         ]
         for (body, status, matches) in cases {
             do {
-                _ = try await makeSUT(body: body, status: status).read(.prefixes(["mad"]), offset: 0)
+                _ = try await makeSUT(body: Data(body.utf8), status: status).read(.prefixes(["mad"]), offset: 0)
                 XCTFail("Accepted invalid board response with HTTP \(status)")
             } catch {
                 XCTAssertTrue(matches(error), "Unexpected error for HTTP \(status): \(error)")
@@ -44,31 +44,38 @@ final class CKANBoardTests: XCTestCase {
     """
 
     func testNumericAndUnexpectedOptionalTerminalsKeepTheFlight() async throws {
-        for (wire, expected) in [("3", "3"), ("\"T4S\"", "T4S"), ("null", nil), ("{}", nil)] {
-            let record = Self.arrival.replacingOccurrences(of: "\"CHTERM\":\"3\"", with: "\"CHTERM\":" + wire)
-            let body = #"{"success":true,"result":{"total":1,"records":["# + record + "]}}"
-            let batch = try await makeSUT(body: body).read(.service(carrier: "IB", number: "0398"), offset: 0)
-            let flight = try XCTUnwrap(batch.flights.first, "Valid flight disappeared for terminal " + wire)
+        let cases: [(Any, String?)] = [(3, "3"), ("T4S", "T4S"), (NSNull(), nil), ([String: String](), nil)]
+        for (wire, expected) in cases {
+            let flight = try await arrival(changing: "CHTERM", to: wire)
             XCTAssertEqual(flight.terminal, expected)
         }
     }
 
     func testUnreadableOptionalStatusKeepsTheFlight() async throws {
-        for field in [#"42"#, #"{}"#, #"[]"#, #"false"#, #"null"#, nil] as [String?] {
-            let record = Self.arrival.replacingOccurrences(of: #","CHRMINE":"LANDED""#,
-                                                          with: field.map { #","CHRMINE":"# + $0 } ?? "")
-            let body = #"{"success":true,"result":{"total":1,"records":["# + record + "]}}"
-            let batch = try await makeSUT(body: body).read(.service(carrier: "IB", number: "0398"), offset: 0)
-            XCTAssertEqual(batch.received, 1)
-            XCTAssertEqual(batch.flights, [FlightSamples.operation("IB0398", terminal: "3")], String(describing: field))
+        for wire: Any? in [42, [String: String](), [Int](), false, NSNull(), nil] {
+            let flight = try await arrival(changing: "CHRMINE", to: wire)
+            XCTAssertEqual(flight, FlightSamples.operation("IB0398", terminal: "3"))
         }
     }
 
-    private func makeSUT(body: String, status: Int = 200) -> CKANBoard {
+    private func arrival(changing field: String, to value: Any?,
+                         file: StaticString = #filePath, line: UInt = #line) async throws -> FlightOperation {
+        let template = try JSONSerialization.jsonObject(with: Data(Self.arrival.utf8))
+        var record = try XCTUnwrap(template as? [String: Any], file: file, line: line)
+        record[field] = value
+        let result: [String: Any] = ["total": 1, "records": [record]]
+        let body = try JSONSerialization.data(withJSONObject: ["success": true, "result": result])
+        let batch = try await makeSUT(body: body).read(.service(carrier: "IB", number: "0398"), offset: 0)
+        XCTAssertEqual(batch.received, 1, file: file, line: line)
+        return try XCTUnwrap(batch.flights.first, "Valid flight disappeared for \(field) = \(String(describing: value))",
+                             file: file, line: line)
+    }
+
+    private func makeSUT(body: Data, status: Int = 200) -> CKANBoard {
         CKANBoard { url in
             let response = try XCTUnwrap(HTTPURLResponse(url: url, statusCode: status,
                                                         httpVersion: nil, headerFields: nil))
-            return (Data(body.utf8), response)
+            return (body, response)
         }
     }
 }
