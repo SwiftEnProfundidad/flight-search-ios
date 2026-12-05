@@ -64,8 +64,8 @@ struct PublishedPage {
                   !value.isEmpty else { return nil }
             return value
         }
-        guard let carrier = text("CHOPER"), carrier.wholeMatch(of: /[A-Z]{3}|[A-Z0-9]{2}/) != nil,
-              carrier.contains(where: \.isLetter), let number = text("CHFLTN"),
+        guard let carrier = row["CHOPER"] as? String, carrier.wholeMatch(of: /[A-Z]{3}|[A-Z0-9]{2}/) != nil,
+              carrier.contains(where: \.isLetter), let number = row["CHFLTN"] as? String,
               number.wholeMatch(of: /[0-9]{1,4}[A-Z]?/) != nil, text("CHOPERD") != nil,
               let direction = row["CHAORD"] as? String, ["A", "D"].contains(direction),
               let code = text("CHLOC1"), let name = text("CHLOC1T"),

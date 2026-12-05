@@ -80,7 +80,7 @@ The acceptance changes in `235c4a7` cover short airline prefixes, the local end 
 | A repeated number opened the first occurrence | The simulator opens the row with the published number, route and local date and time. The detail must match both airports and that schedule. |
 | Renaming a simulator changed which destination ran | Selection uses the CoreSimulator device type, scheme eligibility and deployment target before preferring a booted iPhone. |
 
-The two simulator regressions ran red in `0c1717d` and passed with `b1917ad`. The deterministic journey samples the second day of a recurring service. The live journey independently reads the provider's raw record and exercises the shipping app. In an isolated checkout, swapping the detail airports and substituting a fixed time caused three separate assertion failures in the real-provider journey.
+The two simulator regressions ran red in `0c1717d` and passed with `b1917ad`. The deterministic journey samples the second day of a recurring service. The live journey independently reads the provider's raw record and exercises the shipping app. The sampling fixture also rejects padded carrier and flight numbers that exact CKAN filters cannot look up. That check failed at `092662b` before the sampler preserved the raw service key. In an isolated checkout, swapping the detail airports and substituting a fixed time caused three separate assertion failures in the real-provider journey.
 
 ## Reproduce
 
