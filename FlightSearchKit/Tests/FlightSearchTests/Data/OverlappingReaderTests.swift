@@ -16,7 +16,7 @@ final class OverlappingReaderTests: XCTestCase {
     func testNewestSuccessfulContinuationOwnsTheCache() async throws {
         let (sut, feed, _) = makeSUT(pending: 3)
         let term = self.term
-        let cursor = try await feed.nextCursor(on: sut, for: term, first: .sample(["FIRST"], total: 3))
+        let cursor = try await feed.nextCursor(on: sut, for: term, first: .sample(["FIRST"], total: 2))
         try await finishNewestFirst(feed: feed, offset: 1) { try await sut.more(cursor).page }
         let cached = try await sut.more(cursor)
         XCTAssertEqual(cached.page.flights.map(\.service), ["NEW"])

@@ -22,6 +22,28 @@ final class BoardContinuationTests: XCTestCase {
         await assertOffsets([0, 50, 0], from: feed)
     }
 
+    func testRemovingAnEarlierFlightReplacesShiftedPages() async throws {
+        let initial = BoardBatch.sample(["A", "B"], total: 3)
+        let renewed = BoardBatch.sample(["B", "C"])
+        let grown = BoardBatch.sample(["C"], total: 5)
+        for (middle, shifted) in [([BoardBatch](), BoardBatch.sample([], total: 2)),
+                                  ([grown], .sample(["E"], total: 4))] {
+            let (sut, feed, _) = makeSUT(replies: ([initial] + middle + [shifted, renewed]).map { .success($0) })
+            var visible = try await sut.first(for: city)
+            for _ in middle {
+                let more = try await sut.more(XCTUnwrap(visible.next))
+                visible = visible.applying(more)
+            }
+            let change = try await sut.more(XCTUnwrap(visible.next))
+            let replacement = FlightPage(flights: renewed.flights)
+            XCTAssertEqual(change, .replace(replacement))
+            XCTAssertEqual(visible.applying(change), replacement)
+            let cached = try await sut.first(for: city)
+            XCTAssertEqual(cached, replacement)
+            await assertOffsets(middle.isEmpty ? [0, 2, 0] : [0, 2, 3, 0], from: feed)
+        }
+    }
+
     func testCachedPagesShareFirstDeadline() async throws {
         let (sut, feed, clock) = makeSUT(replies: [.success(.sample(["FIRST"], total: 3)), .success(.sample(["LAST"], total: 3, raw: 2)),
                                  .success(.sample(["RENEWED"]))])

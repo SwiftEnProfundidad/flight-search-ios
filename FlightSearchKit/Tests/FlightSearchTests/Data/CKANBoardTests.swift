@@ -53,6 +53,17 @@ final class CKANBoardTests: XCTestCase {
         }
     }
 
+    func testUnreadableOptionalStatusKeepsTheFlight() async throws {
+        for field in [#"42"#, #"{}"#, #"[]"#, #"false"#, #"null"#, nil] as [String?] {
+            let record = Self.arrival.replacingOccurrences(of: #","CHRMINE":"LANDED""#,
+                                                          with: field.map { #","CHRMINE":"# + $0 } ?? "")
+            let body = #"{"success":true,"result":{"total":1,"records":["# + record + "]}}"
+            let batch = try await makeSUT(body: body).read(.service(carrier: "IB", number: "0398"), offset: 0)
+            XCTAssertEqual(batch.received, 1)
+            XCTAssertEqual(batch.flights, [FlightSamples.operation("IB0398", terminal: "3")], String(describing: field))
+        }
+    }
+
     private func makeSUT(body: String, status: Int = 200) -> CKANBoard {
         CKANBoard { url in
             let response = try XCTUnwrap(HTTPURLResponse(url: url, statusCode: status,

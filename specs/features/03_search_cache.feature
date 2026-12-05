@@ -22,7 +22,7 @@ Feature: Reuse recent board results
   @happy_path @FS49 @testReorderedAndRepeatedPrefixesReuseCachedPages
   Scenario: Revisit an equivalent search while offline
     Given I have browsed Madrid Iberia and its next page
-    When I search for Iberia Madrid or repeat a prefix within three minutes
+    When I search for Iberia Madrid or repeat a prefix within three minutes, including the board's own airport
     Then both pages remain available from memory through either spelling
 
   @sad_path @FS10 @testFailedRefreshRemainsRetryable

@@ -47,6 +47,17 @@ final class RecentBoardTests: XCTestCase {
         await assertOffsets([0], from: feed)
     }
 
+    func testReorderedAndRepeatedPrefixesReuseCachedPages() async throws {
+        let (sut, feed, _) = makeSUT(replies: [.success(.sample(["FIRST"], total: 2)), .success(.sample(["NEXT"], total: 2))])
+        for spelling in ["Madrid Iberia", "Iberia Madrid", "Madrid Iberia Madrid", "TLV Iberia Madrid"] {
+            let query = try XCTUnwrap(SearchTerm.parse(spelling))
+            let first = try await sut.first(for: query)
+            let next = try await sut.more(XCTUnwrap(first.next))
+            XCTAssertEqual(first.applying(next).flights.map(\.service), ["FIRST", "NEXT"], spelling)
+        }
+        await assertOffsets([0, 1], from: feed)
+    }
+
     func testCacheBoundaryMeasuredFromLoad() async throws {
         let (sut, feed, clock) = makeSUT(replies: [.success(.sample(["FIRST"])), .success(.sample(["FRESH"]))])
         for (second, expected) in [(0, "FIRST"), (179, "FIRST"), (180, "FRESH"), (181, "FRESH")] {
