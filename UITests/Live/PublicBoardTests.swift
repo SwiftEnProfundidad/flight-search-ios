@@ -3,15 +3,14 @@ import XCTest
 
 @MainActor
 final class PublicBoardTests: XCTestCase {
+    private let liveSearchTimeout: TimeInterval = 20
+
     func testLiveSearchDisplaysReportedOperation() async throws {
         let flight = try await sampleFromPublisher()
         let board = makeSUT()
-        board.search(flight.carrier + flight.number)
-        try board.openPublishedOccurrence(flight, timeout: 20)
-        XCTAssertEqual(board.value("flightNumber"), flight.carrier + flight.number)
-        for key in ["origin", "destination", "scheduled"] {
-            XCTAssertFalse(board.value(key).isEmpty, key)
-        }
+        board.search(flight.service)
+        try board.openPublishedOccurrence(flight, timeout: liveSearchTimeout)
+        board.assertDetails(of: flight)
     }
 
     func testPublisherSampleSkipsUnsearchableRows() throws {
@@ -28,7 +27,10 @@ final class PublicBoardTests: XCTestCase {
         XCTAssertNil(try PublisherFixture.page(records).candidate)
         records.append(usable)
         let report = try XCTUnwrap(PublisherFixture.page(records).candidate)
-        XCTAssertEqual(report.carrier + report.number, "IB0398")
+        XCTAssertEqual(report.service, "IB0398")
+        XCTAssertEqual(report.route, "MAD → TLV")
+        let departure = try XCTUnwrap(PublisherFixture.page([PublisherFixture.record(direction: "D")]).candidate)
+        XCTAssertEqual(departure.route, "TLV → MAD")
     }
 
     func testPublisherDistinguishesEmptyAndUnrecognizableBoards() async throws {
@@ -52,7 +54,7 @@ final class PublicBoardTests: XCTestCase {
         XCTAssertNotNil(recovered)
     }
 
-    private func sampleFromPublisher() async throws -> PublishedPage.Service {
+    private func sampleFromPublisher() async throws -> PublishedPage.Operation {
         var address = URLComponents()
         address.scheme = "https"
         address.host = "data.gov.il"
@@ -60,16 +62,17 @@ final class PublicBoardTests: XCTestCase {
         address.queryItems = [URLQueryItem(name: "resource_id", value: "e83f763b-b7d7-479e-b172-ae981ddc6de5"),
                               URLQueryItem(name: "limit", value: "10"),
                               URLQueryItem(name: "sort", value: "CHSTOL asc, _id asc")]
-        let settings = address.queryItems ?? []
+        let base = address
         let session = URLSession(configuration: .ephemeral)
         defer { session.finishTasksAndInvalidate() }
         let sample = try await PublishedPage.firstNavigable { offset in
-            address.queryItems = settings + [URLQueryItem(name: "offset", value: String(offset))]
-            let (data, response) = try await session.data(from: XCTUnwrap(address.url))
+            var page = base
+            page.queryItems = (base.queryItems ?? []) + [URLQueryItem(name: "offset", value: String(offset))]
+            let (data, response) = try await session.data(from: XCTUnwrap(page.url))
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
             return try PublishedPage(data: data)
         }
-        guard let sample else { throw XCTSkip("The public board contains no navigable service") }
+        guard let sample else { throw XCTSkip("The public board reports zero flights") }
         return sample
     }
 }

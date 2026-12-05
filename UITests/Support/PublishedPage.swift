@@ -1,24 +1,42 @@
 import Foundation
 
 struct PublishedPage {
-    struct Service {
-        let carrier: String
-        let number: String
+    struct Airport {
+        let code: String
+        let name: String
+        var displayName: String { "\(name) (\(code))" }
     }
 
-    let candidate: Service?
-    let count: Int
-    let total: Int
+    struct Operation {
+        let service: String
+        let origin: Airport
+        let destination: Airport
+        let time: Date
 
-    @MainActor
-    static func firstNavigable(load: (Int) async throws -> Self) async throws -> Service? {
+        var route: String { "\(origin.code) → \(destination.code)" }
+
+        var scheduled: String {
+            time.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: Locale(identifier: "en_US"),
+                                            calendar: Calendar(identifier: .gregorian), timeZone: .gmt))
+        }
+    }
+
+    let candidate: Operation?
+    private let count: Int
+    private let total: Int
+
+    static func firstNavigable(load: @Sendable (Int) async throws -> Self) async throws -> Operation? {
         var offset = 0
-        repeat {
+        while true {
             let page = try await load(offset)
             if let found = page.candidate { return found }
+            if offset == 0 && page.count == 0 && page.total == 0 { return nil }
             offset += page.count
-            if page.count == 0 || offset >= page.total { return nil }
-        } while true
+            guard page.count > 0 && offset < page.total else {
+                throw URLError(.cannotParseResponse, userInfo: [NSLocalizedDescriptionKey:
+                    "No recognizable operation after reading \(offset) records. The last reported total was \(page.total)."])
+            }
+        }
     }
 
     init(data: Data) throws {
@@ -36,18 +54,26 @@ struct PublishedPage {
         clock.isLenient = false
         self.total = total
         count = records.count
-        candidate = records.lazy.compactMap { record -> Service? in
-            guard let row = record as? [String: Any],
-                  let carrier = row["CHOPER"] as? String, carrier.wholeMatch(of: /[A-Z]{3}|[A-Z0-9]{2}/) != nil,
-                  carrier.contains(where: \.isLetter), let number = row["CHFLTN"] as? String,
-                  number.wholeMatch(of: /[0-9]{1,4}[A-Z]?/) != nil,
-                  let direction = row["CHAORD"] as? String, ["A", "D"].contains(direction),
-                  ["CHLOC1", "CHLOC1T", "CHOPERD"].allSatisfy({ field in
-                      (row[field] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
-                  }),
-                  let stamp = row["CHSTOL"] as? String, let date = clock.date(from: stamp),
-                  clock.string(from: date) == stamp else { return nil }
-            return Service(carrier: carrier, number: number)
-        }.first
+        candidate = records.lazy.compactMap { Self.operation(in: $0, clock: clock) }.first
+    }
+
+    private static func operation(in record: Any, clock: DateFormatter) -> Operation? {
+        guard let row = record as? [String: Any] else { return nil }
+        func text(_ key: String) -> String? {
+            guard let value = (row[key] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !value.isEmpty else { return nil }
+            return value
+        }
+        guard let carrier = text("CHOPER"), carrier.wholeMatch(of: /[A-Z]{3}|[A-Z0-9]{2}/) != nil,
+              carrier.contains(where: \.isLetter), let number = text("CHFLTN"),
+              number.wholeMatch(of: /[0-9]{1,4}[A-Z]?/) != nil, text("CHOPERD") != nil,
+              let direction = row["CHAORD"] as? String, ["A", "D"].contains(direction),
+              let code = text("CHLOC1"), let name = text("CHLOC1T"),
+              let stamp = row["CHSTOL"] as? String, let date = clock.date(from: stamp),
+              clock.string(from: date) == stamp else { return nil }
+        let local = Airport(code: "TLV", name: "Tel Aviv")
+        let remote = Airport(code: code, name: name)
+        let (origin, destination) = direction == "A" ? (remote, local) : (local, remote)
+        return Operation(service: carrier + number, origin: origin, destination: destination, time: date)
     }
 }

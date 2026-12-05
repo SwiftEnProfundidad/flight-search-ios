@@ -14,19 +14,34 @@ struct PassengerJourney {
 
     func openOccurrence(at index: Int, timeout: TimeInterval = Self.timeout,
                         file: StaticString = #filePath, line: UInt = #line) throws {
-        let row = rows.element(boundBy: index)
+        try open(rows.element(boundBy: index), description: "row \(index)", timeout: timeout, file: file, line: line)
+    }
+
+    func openPublishedOccurrence(_ flight: PublishedPage.Operation, timeout: TimeInterval = Self.timeout,
+                                 file: StaticString = #filePath, line: UInt = #line) throws {
+        let match = NSPredicate(format: "label CONTAINS %@ AND label CONTAINS %@ AND label CONTAINS %@",
+                                flight.service, flight.route, flight.scheduled)
+        try open(rows.matching(match).firstMatch, description: "\(flight.service), \(flight.route), \(flight.scheduled)",
+                 timeout: timeout, file: file, line: line)
+    }
+
+    func assertDetails(of flight: PublishedPage.Operation, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertEqual(value("flightNumber"), flight.service, "Published service", file: file, line: line)
+        XCTAssertEqual(value("origin"), flight.origin.displayName, "Published origin", file: file, line: line)
+        XCTAssertEqual(value("destination"), flight.destination.displayName, "Published destination", file: file, line: line)
+        XCTAssertEqual(value("scheduled"), flight.scheduled, "Published scheduled time", file: file, line: line)
+    }
+
+    private func open(_ row: XCUIElement, description: String, timeout: TimeInterval,
+                      file: StaticString, line: UInt) throws {
         guard row.waitForExistence(timeout: timeout) else {
-            XCTFail("Missing flight at index \(index)", file: file, line: line)
+            XCTFail("Missing flight: \(description). Visible rows: \(rows.allElementsBoundByIndex.map(\.label))",
+                    file: file, line: line)
             throw JourneyError.missingFlight
         }
         if !row.isHittable { app.swipeUp() }
         row.tap()
         XCTAssertTrue(element("flightNumber").waitForExistence(timeout: Self.timeout), file: file, line: line)
-    }
-
-    func openPublishedOccurrence(_ flight: PublishedPage.Service, timeout: TimeInterval = Self.timeout,
-                                 file: StaticString = #filePath, line: UInt = #line) throws {
-        try openOccurrence(at: 0, timeout: timeout, file: file, line: line)
     }
 
     func element(_ identifier: String) -> XCUIElement {
