@@ -7,7 +7,7 @@ final class PublicBoardTests: XCTestCase {
         let flight = try await sampleFromPublisher()
         let board = makeSUT()
         board.search(flight.carrier + flight.number)
-        try board.openOccurrence(at: 0, timeout: 20)
+        try board.openPublishedOccurrence(flight, timeout: 20)
         XCTAssertEqual(board.value("flightNumber"), flight.carrier + flight.number)
         for key in ["origin", "destination", "scheduled"] {
             XCTAssertFalse(board.value(key).isEmpty, key)
@@ -15,8 +15,7 @@ final class PublicBoardTests: XCTestCase {
     }
 
     func testPublisherSampleSkipsUnsearchableRows() throws {
-        let usable = ["CHOPER": "IB", "CHFLTN": "0398", "CHOPERD": "Iberia", "CHAORD": "A",
-                      "CHLOC1": "MAD", "CHLOC1T": "Madrid", "CHSTOL": "2024-02-29T12:15:00"]
+        let usable = PublisherFixture.record()
         var records: [Any] = [NSNull()]
         for (field, invalid) in [("CHFLTN", ""), ("CHOPER", "12"), ("CHFLTN", "12-7"),
                                  ("CHSTOL", "2025-02-29T12:15:00"), ("CHSTOL", "2026-10-10T25:00:00"),
@@ -26,12 +25,31 @@ final class PublicBoardTests: XCTestCase {
             broken[field] = invalid
             records.append(broken)
         }
-        let invalid = try JSONSerialization.data(withJSONObject: ["success": true, "result": ["records": records, "total": records.count]])
-        XCTAssertNil(try PublishedPage(data: invalid).candidate)
+        XCTAssertNil(try PublisherFixture.page(records).candidate)
         records.append(usable)
-        let mixed = try JSONSerialization.data(withJSONObject: ["success": true, "result": ["records": records, "total": records.count]])
-        let report = try XCTUnwrap(PublishedPage(data: mixed).candidate)
+        let report = try XCTUnwrap(PublisherFixture.page(records).candidate)
         XCTAssertEqual(report.carrier + report.number, "IB0398")
+    }
+
+    func testPublisherDistinguishesEmptyAndUnrecognizableBoards() async throws {
+        let noFlights = try await PublishedPage.firstNavigable { _ in try PublisherFixture.page([]) }
+        XCTAssertNil(noFlights)
+        let unreadable = PublisherFixture.record(stamp: "unrecognized schedule")
+        for pages in [[try PublisherFixture.page([unreadable])], [try PublisherFixture.page([], total: 1)],
+                      [try PublisherFixture.page([unreadable], total: 2), try PublisherFixture.page([])]] {
+            do {
+                _ = try await PublishedPage.firstNavigable { offset in
+                    try XCTUnwrap(pages.indices.contains(offset) ? pages[offset] : nil)
+                }
+                XCTFail("Unusable published records must fail verification")
+            } catch {
+                XCTAssertEqual((error as? URLError)?.code, .cannotParseResponse)
+            }
+        }
+        let recovered = try await PublishedPage.firstNavigable { offset in
+            try PublisherFixture.page(offset == 0 ? [unreadable] : [PublisherFixture.record()], total: 2)
+        }
+        XCTAssertNotNil(recovered)
     }
 
     private func sampleFromPublisher() async throws -> PublishedPage.Service {
@@ -45,16 +63,13 @@ final class PublicBoardTests: XCTestCase {
         let settings = address.queryItems ?? []
         let session = URLSession(configuration: .ephemeral)
         defer { session.finishTasksAndInvalidate() }
-        var offset = 0
-        repeat {
+        let sample = try await PublishedPage.firstNavigable { offset in
             address.queryItems = settings + [URLQueryItem(name: "offset", value: String(offset))]
             let (data, response) = try await session.data(from: XCTUnwrap(address.url))
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-            let page = try PublishedPage(data: data)
-            if let found = page.candidate { return found }
-            offset += page.count
-            if page.count == 0 || offset >= page.total { break }
-        } while true
-        throw XCTSkip("The public board contains no navigable service")
+            return try PublishedPage(data: data)
+        }
+        guard let sample else { throw XCTSkip("The public board contains no navigable service") }
+        return sample
     }
 }

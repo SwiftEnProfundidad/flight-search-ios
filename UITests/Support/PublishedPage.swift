@@ -10,6 +10,17 @@ struct PublishedPage {
     let count: Int
     let total: Int
 
+    @MainActor
+    static func firstNavigable(load: (Int) async throws -> Self) async throws -> Service? {
+        var offset = 0
+        repeat {
+            let page = try await load(offset)
+            if let found = page.candidate { return found }
+            offset += page.count
+            if page.count == 0 || offset >= page.total { return nil }
+        } while true
+    }
+
     init(data: Data) throws {
         let object = try JSONSerialization.jsonObject(with: data)
         guard let envelope = object as? [String: Any], envelope["success"] as? Bool == true,

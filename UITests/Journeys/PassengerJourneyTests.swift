@@ -33,6 +33,18 @@ final class PassengerJourneyTests: XCTestCase {
         XCTAssertEqual(board.app.textFields["flightQuery"].value as? String, "IB0398")
     }
 
+    func testPublishedOccurrenceDistinguishesRepeatedFlightNumbers() throws {
+        let page = try PublisherFixture.page([PublisherFixture.record(stamp: "2026-10-11T12:15:00")])
+        let report = try XCTUnwrap(page.candidate)
+        let board = makeSUT()
+        board.search(report.carrier + report.number)
+        try board.openPublishedOccurrence(report)
+        XCTAssertEqual(board.value("airline"), longAirline, "The later occurrence must be opened")
+        XCTAssertEqual(board.value("origin"), "Madrid (MAD)")
+        XCTAssertEqual(board.value("destination"), "Tel Aviv (TLV)")
+        XCTAssertTrue(board.value("scheduled").contains("Oct 11, 2026"))
+    }
+
     func testLongAirlineAtAccessibilitySize() throws {
         let board = makeSUT(language: "es", accessibilitySize: true)
         XCTAssertTrue(board.app.navigationBars["Buscar vuelos"].waitForExistence(timeout: PassengerJourney.timeout))

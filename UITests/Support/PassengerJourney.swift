@@ -24,6 +24,11 @@ struct PassengerJourney {
         XCTAssertTrue(element("flightNumber").waitForExistence(timeout: Self.timeout), file: file, line: line)
     }
 
+    func openPublishedOccurrence(_ flight: PublishedPage.Service, timeout: TimeInterval = Self.timeout,
+                                 file: StaticString = #filePath, line: UInt = #line) throws {
+        try openOccurrence(at: 0, timeout: timeout, file: file, line: line)
+    }
+
     func element(_ identifier: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: identifier).firstMatch
     }
