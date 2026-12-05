@@ -65,9 +65,9 @@ Feature: Find a flight on the airport board
 
   @sad_path @FS39 @testPublisherSampleSkipsUnsearchableRows
   Scenario: Choose a navigable service from a mixed publisher page
-    Given some published rows lack a searchable service, route or valid local time
+    Given some published rows lack an exact searchable service, a route or a valid local time
     When the live check chooses a service from that page
-    Then one independently usable record supplies the service and incomplete records cannot prevent navigation
+    Then one independently usable record supplies the service and records with padded carrier or flight numbers cannot prevent navigation
 
   @sad_path @FS52 @testPublisherDistinguishesEmptyAndUnrecognizableBoards
   Scenario: Detect a change in the publisher's record format
