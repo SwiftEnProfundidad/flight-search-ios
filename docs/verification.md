@@ -65,6 +65,23 @@ The review scenarios and amended acceptance criteria were committed in `f1c9509`
 
 Domain and presentation regressions were introduced in `c4cc55f`. Cache lifetime and transport policy have further checks in `db3905f`. The simulator and provider tests begin in `af75c42`, the negative controls for asynchronous and wire errors in `e6164ae`, and the host validation tests in `6270484`.
 
+## Airport searches and changing board totals
+
+The acceptance changes in `235c4a7` cover short airline prefixes, the local end of a route, equivalent searches, withdrawn flights, unreadable status, recurring services and simulator identification. Five package tests failed against the previous search and paging behavior in `1eb6cfa`. The host fixture in `c7a882d` also failed when an iPad had an iPhone display name. The fixes in `80de1e2` passed the package suite.
+
+| Regression | Observable result |
+| --- | --- |
+| The default text analyzer ignored TO in TO París | Both prefixes reach CKAN with its simple analyzer. Exact service filters preserve the reported number. |
+| Searching for the local airport returned no flights | TLV and Tel Aviv can browse the entire board. Adding Iberia keeps its airline filter. |
+| Reordering words caused a second network request | Reordered or repeated prefixes reuse both saved pages while the feed is unavailable. |
+| Withdrawing A from A, B, C left A, B visible | A drop from three flights to two reloads B, C. A drop after an intervening increase also starts at offset zero. |
+| A numeric status hid an otherwise valid flight | The operation and terminal remain available when the status is missing, null or another JSON type. |
+| Unreadable records caused a successful skip | A first page reporting zero records may skip. Exhausting nonempty records without a navigable operation fails the live check. |
+| A repeated number opened the first occurrence | The simulator opens the row with the published number, route and local date and time. The detail must match both airports and that schedule. |
+| Renaming a simulator changed which destination ran | Selection uses the CoreSimulator device type, scheme eligibility and deployment target before preferring a booted iPhone. |
+
+The two simulator regressions ran red in `0c1717d` and passed with `b1917ad`. The deterministic journey samples the second day of a recurring service. The live journey independently reads the provider's raw record and exercises the shipping app. In an isolated checkout, swapping the detail airports and substituting a fixed time caused three separate assertion failures in the real-provider journey.
+
 ## Reproduce
 
 Run `./scripts/validate.sh --live` from the repository root. The command prints its evidence directory, checks Xcode's BDD group, runs SwiftPM and simulator XCTest, checks production line coverage and exercises the live board. Inspect the resulting `Checks.xcresult` and `Live.xcresult` in Xcode. The live check requires network access and a nonempty public board.

@@ -40,9 +40,9 @@ Feature: Find a flight on the airport board
   @happy_path @FS48 @testLocalAirportPrefixesSearchBothRouteEnds
   Scenario: Search for flights through the board's own airport
     Given every arrival and departure passes through Tel Aviv (TLV)
-    When I search for TLV or Tel Aviv I can browse the entire board
-    And when I add an airline or another airport to that search
-    Then the board matches every remaining prefix across arrivals and departures
+    When I search for TLV or Tel Aviv, alone or with other words
+    Then a local-only search can browse every arrival and departure
+    And adding an airline or airport keeps every remaining prefix
 
   @happy_path @FS30 @testLiveSearchDisplaysReportedOperation
   Scenario: Find an operation reported by the public board

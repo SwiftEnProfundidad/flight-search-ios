@@ -6,7 +6,8 @@ sequenceDiagram
   Passenger->>UI: Edit the search text
   UI->>UI: Cancel the previous task and clear its results
   UI->>UI: Wait 300 ms for stable input
-  UI->>Cache: Read folded city prefixes or an exact service
+  UI->>Cache: Search by words or exact service
+  Cache->>Cache: Sort distinct prefixes that still need a publisher match
   Cache->>Cache: Release snapshots past their deadline
   alt Valid first page in memory
     Cache-->>UI: Return saved results
@@ -19,7 +20,7 @@ sequenceDiagram
   UI->>UI: Publish only while the task is current
   Passenger->>UI: Load the next page
   UI->>Cache: Read the cursor's edition and offset
-  alt Current edition and consistent range
+  alt Current edition, consistent range and no drop in total
     Cache-->>UI: Append a saved or freshly fetched page
   else Expired, superseded or smaller board
     Cache-->>UI: Replace the list and total from the first page
