@@ -7,14 +7,21 @@ final class DeliveryValidationTests: XCTestCase {
         let run = makeSUT()
         let result = try run("""
         from select_simulator import choose
-        phones = {"devices": {
-            "com.apple.CoreSimulator.SimRuntime.iOS-16-4": [{"udid": "older", "name": "iPhone 14", "state": "Booted", "isAvailable": True}],
-            "com.apple.CoreSimulator.SimRuntime.iOS-17-0": [{"udid": "ready", "name": "iPhone 15", "state": "Shutdown", "isAvailable": True}],
-            "com.apple.CoreSimulator.SimRuntime.iOS-18-1": [{"udid": "newest", "name": "iPhone 16", "state": "Shutdown", "isAvailable": True}]}}
-        allowed = {"older", "ready", "newest"}
-        assert choose(phones, allowed, (17, 0)) == "newest"
-        phones["devices"]["com.apple.CoreSimulator.SimRuntime.iOS-17-0"][0]["state"] = "Booted"
-        assert choose(phones, allowed, (17, 0)) == "ready"
+        def device(udid, model, name, state="Shutdown"):
+            return {"udid": udid, "name": name, "state": state, "isAvailable": True,
+                    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType." + model}
+        older = device("older", "iPhone-14", "iPhone 14", "Booted")
+        ready = device("ready", "iPhone-15", "QA Passenger")
+        newest = device("newest", "iPhone-16", "iPhone 16")
+        tablet = device("tablet", "iPad-Pro", "iPhone for QA", "Booted")
+        blocked = device("blocked", "iPhone-17", "iPhone 17", "Booted")
+        phones = {"devices": {"com.apple.CoreSimulator.SimRuntime.iOS-16-4": [older],
+                              "com.apple.CoreSimulator.SimRuntime.iOS-17-0": [ready],
+                              "com.apple.CoreSimulator.SimRuntime.iOS-18-1": [newest, tablet, blocked]}}
+        allowed = {"older", "ready", "newest", "tablet"}
+        assert choose(phones, allowed, (17, 0)) == "newest", "A tablet display name cannot make it a phone"
+        ready["state"] = "Booted"
+        assert choose(phones, allowed, (17, 0)) == "ready", "Renaming a phone must not change its eligibility"
         """)
         XCTAssertEqual(result.status, 0, result.output)
     }
