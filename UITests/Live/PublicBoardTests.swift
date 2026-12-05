@@ -17,6 +17,7 @@ final class PublicBoardTests: XCTestCase {
         let usable = PublisherFixture.record()
         var records: [Any] = [NSNull()]
         for (field, invalid) in [("CHFLTN", ""), ("CHOPER", "12"), ("CHFLTN", "12-7"),
+                                 ("CHOPER", " IB "), ("CHFLTN", " 0398 "),
                                  ("CHSTOL", "2025-02-29T12:15:00"), ("CHSTOL", "2026-10-10T25:00:00"),
                                  ("CHLOC1", " "), ("CHLOC1T", ""), ("CHAORD", "?"), ("CHOPERD", "")] {
             var broken = usable
