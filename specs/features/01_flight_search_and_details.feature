@@ -31,11 +31,24 @@ Feature: Find a flight on the airport board
     When I search the sample board for a specific service
     Then only matching carrier and number pairs are returned and incomplete filters return no flights
 
+  @happy_path @FS47 @testWordSearchKeepsShortCarrierPrefixes
+  Scenario: Find only the requested airline in a city
+    Given several carriers fly to Paris, including the carrier TO
+    When I search for TO París
+    Then the airport must match both prefixes, including the two-letter carrier
+
+  @happy_path @FS48 @testLocalAirportPrefixesSearchBothRouteEnds
+  Scenario: Search for flights through the board's own airport
+    Given every arrival and departure passes through Tel Aviv (TLV)
+    When I search for TLV or Tel Aviv I can browse the entire board
+    And when I add an airline or another airport to that search
+    Then the board matches every remaining prefix across arrivals and departures
+
   @happy_path @FS30 @testLiveSearchDisplaysReportedOperation
   Scenario: Find an operation reported by the public board
     Given the public board is online and contains a current operation
     When I search the shipping app for that service number
-    Then I can open a reported occurrence and read its route and scheduled time
+    Then I can open that particular occurrence and its origin, destination and local date and time match the published record
 
   @sad_path @FS04 @testRetryAfterUnavailableBoard @testRejectsHTTPFailureInvalidEnvelopeAndMalformedJSON
   Scenario: Recover from an unavailable board
@@ -55,6 +68,18 @@ Feature: Find a flight on the airport board
     Given some published rows lack a searchable service, route or valid local time
     When the live check chooses a service from that page
     Then one independently usable record supplies the service and incomplete records cannot prevent navigation
+
+  @sad_path @FS52 @testPublisherDistinguishesEmptyAndUnrecognizableBoards
+  Scenario: Detect a change in the publisher's record format
+    Given the public board reports flights but none have a usable route and schedule
+    When all available pages have been checked
+    Then live verification fails and only a genuinely empty board may be skipped
+
+  @edge_case @FS53 @testPublishedOccurrenceDistinguishesRepeatedFlightNumbers
+  Scenario: Identify a published occurrence of a recurring service
+    Given several records share a service number on different dates or in opposite directions
+    When I open the sampled occurrence
+    Then its number, route and scheduled time identify its own row and detail
 
   @edge_case @FS03 @testBlankInputSkipsRepository @testEmptyAndBlankHaveDifferentStates
   Scenario: Ignore blank input

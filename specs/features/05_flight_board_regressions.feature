@@ -36,3 +36,9 @@ Feature: Read the board in the passenger's language
     Given the airport sometimes sends a numeric terminal and sometimes a text label
     When I inspect a flight with either form or an unreadable optional terminal
     Then a number or label is displayed as reported and the flight remains visible even without a usable terminal
+
+  @edge_case @FS51 @testUnreadableOptionalStatusKeepsTheFlight
+  Scenario: Read a flight whose optional status is unusable
+    Given an operation has a valid service, route and scheduled time
+    When its status is missing or published in an unexpected format
+    Then the flight remains available without a status

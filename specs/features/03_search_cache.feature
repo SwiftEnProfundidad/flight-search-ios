@@ -19,6 +19,12 @@ Feature: Reuse recent board results
     When the shipping flight board opens its transport
     Then requests bypass the HTTP cache and the session retains no URL cache
 
+  @happy_path @FS49 @testReorderedAndRepeatedPrefixesReuseCachedPages
+  Scenario: Revisit an equivalent search while offline
+    Given I have browsed Madrid Iberia and its next page
+    When I search for Iberia Madrid or repeat a prefix within three minutes
+    Then both pages remain available from memory through either spelling
+
   @sad_path @FS10 @testFailedRefreshRemainsRetryable
   Scenario: Retry an expired query after a failure
     Given the entry has expired

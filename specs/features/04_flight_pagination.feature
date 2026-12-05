@@ -60,3 +60,10 @@ Feature: Browse the rest of a board
     Given the board has reported 50 of 51 records
     When the continuation reports only 49 records in total
     Then the list restarts at the beginning and the count and rows come from the refreshed board
+
+  @edge_case @FS50 @testRemovingAnEarlierFlightReplacesShiftedPages
+  Scenario: Remove a flight before the next page begins
+    Given I have browsed part of a board and an earlier flight is withdrawn
+    When the next response reports fewer flights than the last observed total
+    Then the board reloads from the beginning even if the offset and returned rows still fit
+    And only flights from the refreshed board remain visible
