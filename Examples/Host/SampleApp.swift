@@ -7,7 +7,7 @@ struct SampleApp: App {
 
     var body: some Scene {
         WindowGroup {
-            FlightBoardRoot(feed: CKANBoard { try await transport.load($0) })
+            FlightBoardRoot(feed: CKANBoard(pageSize: 2) { try await transport.load($0) })
         }
     }
 }

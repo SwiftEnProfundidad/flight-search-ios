@@ -23,7 +23,7 @@ Feature: Find a flight on the airport board
   Scenario: Find the same flight with either spelling of a city
     Given the airport publishes a Paris flight
     When I search for París and then Paris within three minutes
-    Then both spellings return the same flights through one paris prefix request
+    Then both spellings return the same flights from one cached search
 
   @happy_path @FS38 @testSampleSearchHonoursBothServiceFilters
   Scenario: Select exactly the requested sample service
@@ -105,8 +105,33 @@ Feature: Find a flight on the airport board
     When I enter a query with no matching operations
     Then the screen explains that no flights matched
 
+  @edge_case @FS54 @testKeywordMatchesOnlyPassengerSearchFields @testCountsMatchesBeyondTheFirstCandidatePage
+  Scenario: Count flights matching passenger search fields
+    Given the publisher also indexes status reports and terminal information
+    When I search by one or more prefixes
+    Then every result matches all prefixes across its flight number, airline, city or airport
+    And the count includes matches beyond the first candidate page
+
+  @edge_case @FS55 @testUnavailableCappedSnapshotCanBeRetried @testCappedSearchUsesOneCompletePublicationDespiteIdenticalFileHashes @testAtomicPublicationPreservesExactServiceKeysAndEmptyBoards
+  Scenario: Search one publication when the provider caps the candidate list
+    Given the provider returns only part of the list and may import new rows at any time
+    When I search for flights
+    Then the matches come from one complete publication and a failed read can be retried
+
   @edge_case @FS58 @testDirectPrefixesUseTheSameSpellingForLookupAndMatching
   Scenario: Search with a mixed-case or accented prefix
     Given Madrid is listed as a destination
     When I request MAD, Mád or mad directly
     Then all spellings use the same publisher query and return the same flights
+
+  @edge_case @FS59 @testRejectsInconsistentPublisherCountBeforeFiltering
+  Scenario: Retry an inconsistent count
+    Given a response contains more records than its declared total
+    When I search by a word prefix
+    Then the inconsistent response is rejected and I can retry with a valid board
+
+  @edge_case @FS62 @testAirportWordSearchIncludesRowsMissedByThePublisherTokenizer
+  Scenario: Search every passenger-visible word in a punctuated airport name
+    Given the board includes JFK airports written as J.F.KENNEDY and another airport containing Kennedy
+    When I search for Kennedy alone or with a carrier or city prefix
+    Then every matching flight is included even if the publisher text index finds zero or only some of them

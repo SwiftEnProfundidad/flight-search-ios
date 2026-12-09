@@ -1,7 +1,13 @@
 import FlightDomain
 
 public protocol BoardFeed: Sendable {
+    func open(_ term: SearchTerm) async throws -> BoardBatch
     func read(_ term: SearchTerm, offset: Int) async throws -> BoardBatch
+}
+
+public extension BoardFeed {
+    /// Begin a fresh edition. A complete result can travel with its first batch.
+    func open(_ term: SearchTerm) async throws -> BoardBatch { try await read(term, offset: 0) }
 }
 
 public struct BoardBatch: Sendable {
@@ -10,6 +16,7 @@ public struct BoardBatch: Sendable {
     public let total: Int
     let precedingIDs: [FlightOperation.ID]?
     let precedingFlights: [FlightOperation]?
+    var snapshot: BoardSnapshot?
 
     /// Mutable feeds pass earlier flights in source order so the repository can compare their visible fields.
     public init(flights: [FlightOperation], received: Int, total: Int, precedingIDs: [FlightOperation.ID]? = nil,
@@ -19,5 +26,19 @@ public struct BoardBatch: Sendable {
         self.total = total
         self.precedingIDs = precedingIDs
         self.precedingFlights = precedingFlights
+    }
+}
+
+struct BoardSnapshot: Sendable {
+    let query: SearchTerm
+    let revision: String
+    let rows: [FlightOperation?]
+    let pageSize: Int
+
+    func batch(at offset: Int) -> BoardBatch {
+        let slice = rows.dropFirst(offset).prefix(pageSize)
+        var batch = BoardBatch(flights: slice.compactMap { $0 }, received: slice.count, total: rows.count)
+        batch.snapshot = self
+        return batch
     }
 }

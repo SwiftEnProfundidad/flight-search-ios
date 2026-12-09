@@ -13,7 +13,7 @@ final class SessionCancellationTests: XCTestCase {
 
     func testCancellingSearchStopsURLSession() async throws {
         let term = SearchTerm.prefixes([UUID().uuidString.lowercased()])
-        let url = try BoardEndpoint().url(for: term, offset: 0)
+        let url = try BoardEndpoint().snapshotURL()
         let events = TransportWitness()
         HangingTransfer.witnesses.withLock { $0[url] = events }
         defer { HangingTransfer.witnesses.withLock { $0[url] = nil } }
