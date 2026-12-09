@@ -92,7 +92,13 @@ public actor CKANBoard: BoardFeed {
 
     private func aggregate<T: Decodable>(_ type: T.Type, at url: URL) async throws -> T {
         try Task.checkCancellation()
-        let (data, response) = try await load(url)
+        let (data, response): (Data, URLResponse)
+        do {
+            (data, response) = try await load(url)
+        } catch {
+            try Task.checkCancellation()
+            throw error
+        }
         try Task.checkCancellation()
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             throw URLError(.badServerResponse)

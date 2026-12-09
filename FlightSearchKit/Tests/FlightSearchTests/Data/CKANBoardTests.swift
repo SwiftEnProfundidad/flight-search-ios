@@ -4,6 +4,32 @@ import Foundation
 import XCTest
 
 final class CKANBoardTests: XCTestCase {
+    func testPublicFeedReportsCancellationAfterALateTransportFailure() async throws {
+        let calls = makePendingCalls(3) as PendingCalls<URL, (Data, URLResponse)>
+        let feed = makeSUT(load: calls.send)
+        let query = SearchTerm.prefixes(["TLV"])
+        func assertCancelledOpen(at index: Int) async throws {
+            let request = Task { try await feed.open(query) }
+            let pending = try await calls.request(index)
+            request.cancel()
+            pending.fail(URLError(.timedOut))
+            do { _ = try await request.value; XCTFail("Expected cancellation") }
+            catch { XCTAssertTrue(error is CancellationError, "Received \(error)") }
+        }
+
+        try await assertCancelledOpen(at: 0)
+        let retry = Task { try await feed.open(query) }
+        let next = try await calls.request(1)
+        next.succeed(try await EditionPublisher([3, 4]).load(next.input))
+        let page = try await retry.value
+        XCTAssertEqual(page.total, 2)
+
+        try await assertCancelledOpen(at: 2)
+        let cached = try await feed.read(query, offset: 1)
+        XCTAssertEqual(cached.flights.map(\.service), ["IB4"])
+        XCTAssertEqual(calls.count, 3)
+    }
+
     func testUnsearchableDirectInputCannotOpenTheWholeBoard() async throws {
         let publisher = EditionPublisher([1, 2, 3])
         let feed = makeSUT(publisher: publisher, pageSize: 1)

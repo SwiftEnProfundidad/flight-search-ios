@@ -19,11 +19,12 @@ Feature: Change a search in progress
     When I enter another query before the original request completes
     Then the original task is cancelled immediately and neither its rows nor its error appear
 
-  @sad_path @FS26 @testCancellationWinsOverTransportError
+  @sad_path @FS26 @testCancellationWinsOverTransportError @testPublicFeedReportsCancellationAfterALateTransportFailure
   Scenario: Discard errors reported after cancellation
     Given a transport will fail after its caller cancels
     When the response eventually arrives
     Then the caller receives cancellation and the next search retries the network
+    And a direct flight feed caller receives the same cancellation when opening or refreshing a publication
 
   @sad_path @FS40 @testCancellingCurrentSearchAllowsRetry
   Scenario: Cancel the active search
