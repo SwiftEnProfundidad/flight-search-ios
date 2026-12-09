@@ -1,0 +1,92 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="overview" name="Layered architecture overview">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1192" pageHeight="623" background="#0F172A">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" parent="1" value="" style="rounded=0;fillColor=#0F172A;strokeColor=none;locked=1;pointerEvents=0;" vertex="1" connectable="0">
+          <mxGeometry x="0" y="0" width="1192" height="623" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" value="Layered architecture overview" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontStyle=1;fontSize=33;fontColor=#FF9A32;" vertex="1">
+          <mxGeometry x="25" y="15" width="1142" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="app-target" parent="1" value="&lt;div style=&quot;font-size:21px;font-weight:bold;line-height:1.16;&quot;&gt;FlightSearch app target&lt;/div&gt;&lt;div style=&quot;margin-top:5px;font-size:17px;line-height:1.22;color:#CBD5E1;&quot;&gt;FlightSearchApp · FlightBoardRoot&lt;br/&gt;SwiftUI search and detail views&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#1E293B;strokeColor=#FBBF24;strokeWidth=1.7;fontColor=#F1F5F9;fontFamily=Helvetica;fontSize=18;spacing=6;" vertex="1">
+          <mxGeometry x="377" y="86" width="438" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="package" parent="1" value="FlightSearchKit" style="rounded=1;arcSize=8;container=1;collapsible=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=17;spacingTop=11;fillColor=#111D33;strokeColor=#64748B;strokeWidth=1.6;fontFamily=Helvetica;fontSize=19;fontStyle=1;fontColor=#CBD5E1;" vertex="1">
+          <mxGeometry x="26" y="215" width="1140" height="342" as="geometry" />
+        </mxCell>
+        <mxCell id="presentation" parent="package" value="&lt;div style=&quot;font-size:21px;font-weight:bold;line-height:1.16;&quot;&gt;FlightPresentation&lt;/div&gt;&lt;div style=&quot;margin-top:5px;font-size:17px;line-height:1.22;color:#CBD5E1;&quot;&gt;SearchBoard · @MainActor&lt;br/&gt;Search state and formatting&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#1E293B;strokeColor=#60A5FA;strokeWidth=1.7;fontColor=#F1F5F9;fontFamily=Helvetica;fontSize=18;spacing=6;" vertex="1">
+          <mxGeometry x="29" y="59" width="294" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="application" parent="package" value="&lt;div style=&quot;font-size:21px;font-weight:bold;line-height:1.16;&quot;&gt;FlightApplication&lt;/div&gt;&lt;div style=&quot;margin-top:5px;font-size:17px;line-height:1.22;color:#CBD5E1;&quot;&gt;LoadNextFlights&lt;br/&gt;Apply a page change&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#1E293B;strokeColor=#FBBF24;strokeWidth=1.7;fontColor=#F1F5F9;fontFamily=Helvetica;fontSize=18;spacing=6;" vertex="1">
+          <mxGeometry x="423" y="59" width="294" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="infrastructure" parent="package" value="&lt;div style=&quot;font-size:21px;font-weight:bold;line-height:1.16;&quot;&gt;FlightData&lt;/div&gt;&lt;div style=&quot;margin-top:5px;font-size:17px;line-height:1.22;color:#CBD5E1;&quot;&gt;RecentBoard · CKANBoard&lt;br/&gt;Cache and publisher access&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#1E293B;strokeColor=#AE94FF;strokeWidth=1.7;fontColor=#F1F5F9;fontFamily=Helvetica;fontSize=18;spacing=6;" vertex="1">
+          <mxGeometry x="817" y="59" width="294" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="domain" parent="package" value="&lt;div style=&quot;font-size:21px;font-weight:bold;line-height:1.16;&quot;&gt;FlightDomain&lt;/div&gt;&lt;div style=&quot;margin-top:5px;font-size:17px;line-height:1.22;color:#CBD5E1;&quot;&gt;FindFlights · FlightOperation&lt;br/&gt;FlightRepository · FlightPaging&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#1E293B;strokeColor=#38BDF8;strokeWidth=1.7;fontColor=#F1F5F9;fontFamily=Helvetica;fontSize=18;spacing=6;" vertex="1">
+          <mxGeometry x="382" y="223" width="376" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-import-label" parent="1" value="Imports the target at the arrowhead" style="text;html=0;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontColor=#CBD5E1;fontFamily=Helvetica;fontSize=17;" vertex="1">
+          <mxGeometry x="94" y="574" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="imports-app-presentation" parent="1" source="app-target" target="presentation" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#BBCBDE;dashed=1;dashPattern=7 4;fontSize=15;fontFamily=Helvetica;fontColor=#BBCBDE;labelBackgroundColor=#111D33;exitX=0.2;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="464.6" y="193" />
+              <mxPoint x="202" y="193" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imports-app-application" parent="1" source="app-target" target="application" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#BBCBDE;dashed=1;dashPattern=7 4;fontSize=15;fontFamily=Helvetica;fontColor=#BBCBDE;labelBackgroundColor=#111D33;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="imports-app-infrastructure" parent="1" source="app-target" target="infrastructure" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#BBCBDE;dashed=1;dashPattern=7 4;fontSize=15;fontFamily=Helvetica;fontColor=#BBCBDE;labelBackgroundColor=#111D33;exitX=0.8;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="727.4" y="193" />
+              <mxPoint x="990" y="193" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imports-app-domain" parent="1" source="app-target" target="domain" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#BBCBDE;dashed=1;dashPattern=7 4;fontSize=15;fontFamily=Helvetica;fontColor=#BBCBDE;labelBackgroundColor=#111D33;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1152" y="128.5" />
+              <mxPoint x="1152" y="485" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imports-presentation-application" parent="1" source="presentation" target="application" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#BBCBDE;dashed=1;dashPattern=7 4;fontSize=15;fontFamily=Helvetica;fontColor=#BBCBDE;labelBackgroundColor=#111D33;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="imports-application-domain" parent="1" source="application" target="domain" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#BBCBDE;dashed=1;dashPattern=7 4;fontSize=15;fontFamily=Helvetica;fontColor=#BBCBDE;labelBackgroundColor=#111D33;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="imports-presentation-domain" parent="1" source="presentation" target="domain" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#BBCBDE;dashed=1;dashPattern=7 4;fontSize=15;fontFamily=Helvetica;fontColor=#BBCBDE;labelBackgroundColor=#111D33;exitX=0.5;exitY=1;entryX=0.18;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="202" y="405" />
+              <mxPoint x="475.68" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imports-infrastructure-domain" parent="1" source="infrastructure" target="domain" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#BBCBDE;dashed=1;dashPattern=7 4;fontSize=15;fontFamily=Helvetica;fontColor=#BBCBDE;labelBackgroundColor=#111D33;exitX=0.5;exitY=1;entryX=0.82;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="990" y="405" />
+              <mxPoint x="716.32" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-import-arrow" parent="1" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#BBCBDE;dashed=1;dashPattern=7 4;fontSize=15;fontFamily=Helvetica;fontColor=#BBCBDE;labelBackgroundColor=#111D33;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="44" y="589" as="sourcePoint" />
+            <mxPoint x="86" y="589" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

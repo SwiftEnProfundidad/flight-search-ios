@@ -31,6 +31,18 @@ Each normalized query owns a snapshot with an edition and an exclusive three-min
 
 ## Diagrams
 
-![Module dependencies](dependencies.svg)
+### Module dependencies
+
+![The app target composes the four Swift package modules. Dashed arrows point to direct dependencies.](architecture-overview.drawio.png)
+
+[Editable module diagram](architecture-overview.drawio) · [Vector image](dependencies.svg) · [Package manifest](../../FlightSearchKit/Package.swift)
+
+### Flight search feature
+
+![The search model calls separate use cases for the first page and continuations. RecentBoard implements the domain protocols and reads CKAN through BoardFeed.](flight-search-feature-detail.drawio.png)
+
+[Editable feature diagram](flight-search-feature-detail.drawio) · [Composition root](../../App/Composition/Assembly/FlightBoardRoot.swift)
+
+### Search and pagination
 
 ![Passenger search and pagination sequence](search-lifecycle.svg)

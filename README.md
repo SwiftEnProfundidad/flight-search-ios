@@ -15,13 +15,24 @@ cd FlightSearch
 
 Open `FlightSearch.xcodeproj`, select the **FlightSearch** scheme and an iPhone simulator running iOS 17 or later, then press **⌘R**. The SwiftUI interface follows the device’s English or Spanish language preference. The project was verified with Xcode 26.3.
 
-## Design
+## Architecture
 
-- `FlightDomain` defines flight models and repository protocols. `FlightApplication` coordinates pagination, `FlightData` adapts CKAN and owns the cache, and `FlightPresentation` manages screen state on the main actor. The app composes these modules and groups SwiftUI views by feature. [Architecture decisions](docs/architecture/decisions.md)
+### Module dependencies
+
+![The FlightSearch app assembles the four FlightSearchKit modules. Arrows point from each importer to its dependency.](docs/architecture/architecture-overview.drawio.png)
+
+The SwiftUI views live in the app target. `FlightBoardRoot` injects the same `RecentBoard` into the first-page and pagination use cases. [Editable draw.io diagram](docs/architecture/architecture-overview.drawio) · [Package manifest](FlightSearchKit/Package.swift) · [Composition root](App/Composition/Assembly/FlightBoardRoot.swift)
+
+### Flight search feature
+
+![SearchBoard calls FindFlights for the first page and LoadNextFlights for later pages. RecentBoard implements both domain ports, and CKANBoard supplies the published flights. Selecting a row opens FlightDetailView.](docs/architecture/flight-search-feature-detail.drawio.png)
+
+Selecting a row passes its `FlightOperation` straight to the detail view. The dashed arrows show which concrete types implement the repository and feed protocols. [Editable draw.io diagram](docs/architecture/flight-search-feature-detail.drawio) · [Architecture decisions](docs/architecture/decisions.md)
+
+### Search behavior
+
 - **Each edit cancels the previous task immediately.** After 300 ms of stable input, the new search starts. Only the current search can publish results or an error. Cancelling a page request keeps the visible rows and allows a retry.
 - **Cached pages share a 180-second deadline** from the first successful load. Keyword searches filter one publication and serve subsequent pages from memory. Case, accents, word order and repeated prefixes share an entry. When a continuation reads the publisher again, a smaller total or a change to an earlier flight refreshes the list. [Search and pagination sequence](docs/architecture/search-lifecycle.svg)
-
-![Module dependencies](docs/architecture/dependencies.svg)
 
 ## Tests
 
