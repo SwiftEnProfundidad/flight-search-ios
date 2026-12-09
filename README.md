@@ -17,17 +17,17 @@ Open `FlightSearch.xcodeproj`, select the **FlightSearch** scheme and an iPhone 
 
 ## Architecture
 
-### Module dependencies
-
-![The FlightSearch app assembles the four FlightSearchKit modules. Arrows point from each importer to its dependency.](docs/architecture/architecture-overview.drawio.png)
-
-The SwiftUI views live in the app target. `FlightBoardRoot` injects the same `RecentBoard` into the first-page and pagination use cases. [Editable draw.io diagram](docs/architecture/architecture-overview.drawio) · [Package manifest](FlightSearchKit/Package.swift) · [Composition root](App/Composition/Assembly/FlightBoardRoot.swift)
-
 ### Flight search feature
 
-![SearchBoard calls FindFlights for the first page and LoadNextFlights for later pages. RecentBoard implements both domain ports, and CKANBoard supplies the published flights. Selecting a row opens FlightDetailView.](docs/architecture/flight-search-feature-detail.drawio.png)
+![Flight Search feature detail. SearchBoard uses FindFlights for the first page and LoadNextFlights for later pages. Both use the same RecentBoard. Below the four layers, the composition and navigation panel shows how a selected FlightOperation reaches FlightDetailView.](docs/architecture/flight-search-feature-detail.drawio.png)
 
-Selecting a row passes its `FlightOperation` straight to the detail view. The dashed arrows show which concrete types implement the repository and feed protocols. [Editable draw.io diagram](docs/architecture/flight-search-feature-detail.drawio) · [Architecture decisions](docs/architecture/decisions.md)
+`FlightBoardRoot` injects the same `RecentBoard` into both use cases. Selecting a row passes its `FlightOperation` to the detail screen through SwiftUI navigation. [Full-size diagram](docs/architecture/flight-search-feature-detail.drawio.png) · [Editable draw.io source](docs/architecture/flight-search-feature-detail.drawio) · [Composition root](App/Composition/Assembly/FlightBoardRoot.swift)
+
+### Module dependencies
+
+![The app shell composes FlightPresentation, FlightApplication, FlightData and FlightDomain. Dashed arrows between panels point from each importer to its dependency.](docs/architecture/architecture-overview.drawio.png)
+
+The SwiftUI views belong to the app target. `SearchBoard` lives in `FlightPresentation`, `FindFlights` in `FlightDomain`, and `LoadNextFlights` in `FlightApplication`. [Full-size diagram](docs/architecture/architecture-overview.drawio.png) · [Editable draw.io source](docs/architecture/architecture-overview.drawio) · [Package manifest](FlightSearchKit/Package.swift)
 
 ### Search behavior
 

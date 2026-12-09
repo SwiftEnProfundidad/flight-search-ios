@@ -31,17 +31,17 @@ Each normalized query owns a snapshot with an edition and an exclusive three-min
 
 ## Diagrams
 
+### Flight search feature
+
+![Four layers connect the search and paging use cases to the live flight board. The lower panel follows assembly and the selected flight through navigation.](flight-search-feature-detail.drawio.png)
+
+`FlightSearchApp` creates the live feed. `FlightBoardRoot` owns the observable model and supplies it to the search view. The results list passes the selected operation through the navigation stack to `FlightDetailView`. [Editable feature diagram](flight-search-feature-detail.drawio) · [Composition root](../../App/Composition/Assembly/FlightBoardRoot.swift) · [Search view](../../App/Features/FlightSearch/Presentation/SearchBoardView.swift)
+
 ### Module dependencies
 
 ![The app target composes the four Swift package modules. Dashed arrows point to direct dependencies.](architecture-overview.drawio.png)
 
 [Editable module diagram](architecture-overview.drawio) · [Vector image](dependencies.svg) · [Package manifest](../../FlightSearchKit/Package.swift)
-
-### Flight search feature
-
-![The search model calls separate use cases for the first page and continuations. RecentBoard implements the domain protocols and reads CKAN through BoardFeed.](flight-search-feature-detail.drawio.png)
-
-[Editable feature diagram](flight-search-feature-detail.drawio) · [Composition root](../../App/Composition/Assembly/FlightBoardRoot.swift)
 
 ### Cancelling a search
 
