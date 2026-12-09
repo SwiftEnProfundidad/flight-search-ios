@@ -7,14 +7,15 @@ actor SampleTransport {
         let parameters = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         let words = parameters.first { $0.name == "q" }?.value
         let offset = Int(parameters.first { $0.name == "offset" }?.value ?? "") ?? 0
-        if words == "madrid:*", attemptedOffsets.insert(offset).inserted {
+        let wholeBoard = words == nil && !parameters.contains { $0.name == "filters" }
+        if ProcessInfo.processInfo.arguments.contains("-SimulateBoardOutage"), wholeBoard, attemptedOffsets.insert(offset).inserted {
             throw URLError(.notConnectedToInternet)
         }
 
         let rows = try reportedRows()
         let visible: [[String: Any]]
         let total: Int
-        if words == "madrid:*" {
+        if wholeBoard || words == "madrid:*" {
             total = rows.count
             visible = Array(rows.dropFirst(offset).prefix(2))
         } else if words == nil, let filters = parameters.first(where: { $0.name == "filters" })?.value,

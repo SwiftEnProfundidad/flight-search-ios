@@ -60,10 +60,12 @@ extension XCTestCase {
     }
 
     @MainActor
-    func makeSUT(preferences: [String], region: String, accessibilitySize: Bool = false) -> PassengerJourney {
+    func makeSUT(preferences: [String], region: String, accessibilitySize: Bool = false,
+                 simulateOutage: Bool = false) -> PassengerJourney {
         let app = XCUIApplication()
         let languages = "(" + preferences.joined(separator: ",") + ")"
         app.launchArguments = ["-AppleLanguages", languages, "-AppleLocale", region]
+        if simulateOutage { app.launchArguments.append("-SimulateBoardOutage") }
         if accessibilitySize {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         }

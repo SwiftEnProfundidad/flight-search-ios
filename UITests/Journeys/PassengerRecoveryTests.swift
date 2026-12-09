@@ -3,8 +3,8 @@ import XCTest
 @MainActor
 final class PassengerRecoveryTests: XCTestCase {
     func testPassengerRetriesSearchAndLaterPage() {
-        let board = makeSUT()
-        board.search("Madrid")
+        let board = makeSUT(preferences: ["en"], region: "en_US", simulateOutage: true)
+        board.search("TLV")
         let retry = board.app.buttons["Try again"]
         guard retry.waitForExistence(timeout: PassengerJourney.timeout) else {
             return XCTFail("The passenger needs a retry action when search fails")
