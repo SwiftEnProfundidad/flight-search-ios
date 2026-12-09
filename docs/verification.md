@@ -82,6 +82,24 @@ The acceptance changes in `235c4a7` cover short airline prefixes, the local end 
 
 The two simulator regressions ran red in `0c1717d` and passed with `b1917ad`. The deterministic journey samples the second day of a recurring service. The live journey independently reads the provider's raw record and exercises the shipping app. The sampling fixture also rejects padded carrier and flight numbers that exact CKAN filters cannot look up. That check failed at `092662b` before the sampler preserved the raw service key. In an isolated checkout, swapping the detail airports and substituting a fixed time caused three separate assertion failures in the real-provider journey.
 
+## Punctuated airport names and publication changes
+
+The regression tests in FS62–FS64 first reproduced three problems. A prefix search missed a flight to J.F.KENNEDY, an offset read returned IB2 after a new first page showed IB3, and paging through a 151-row fixture transferred 1,351 rows. The corrected fixture returns both Kennedy matches, continues with IB4, and transfers the 151 rows once. The tests also exercise overlapping opens, failed refreshes and changes to an earlier flight's details. FS65 covers a growing board with an unchanged visible prefix. FS66 rejects a direct search containing only separators before it can reuse the full-board cache.
+
+On 9 December 2026 the live board contained 2,175 operations. The passenger repository found 111 Kennedy matches and browsed the whole board with one transfer of flight rows and 44 requests for the publication fingerprint across both searches. The board size and flights depend on the time of the request.
+
+A separate check replayed that publication against the Release adapter. A Python reference built an index of all observed word prefixes and calculated expected rows for 6,213 keyword queries and 873 exact-service queries. All 160,645 ordered flight comparisons agreed, including route, schedule, terminal and status.
+
+An independent paging check exercised 4,680 transitions using whole-board, exact-service and keyword searches. It introduced insertions, withdrawals, reordering, duplicates, unreadable rows, and terminal and status changes at different positions. For page sizes one through four it checked every reachable continuation of the starting board, whether the page appended or restarted, and the final rows and total.
+
+The local validation linked 67 Gherkin scenarios, passed the simulator and live-provider tests, and measured 764 of 769 executable product lines (99.35%). A clean source copy also passed all 73 SwiftPM tests and built in Release for an unsigned generic iOS device.
+
+FS26 also exercises cancellation through the public feed. With a controlled transport, cancelling an initial open or a later refresh and then delivering a timeout produced two failing assertions. The adapter now reports cancellation in both cases. The test retries the initial open and reads the saved edition after cancelling the refresh. The adapter tests use weak teardown checks for their feeds and publisher doubles.
+
+In an isolated copy, removing the update to the first page's count made the FS65 test report seven flights after the board had grown to nine. This control was run after implementation. The FS27 simulator journey also runs the system text contrast audit on the flight detail at the largest Dynamic Type setting.
+
+With Xcode 26.3 and Swift 6.2.4, all 74 SwiftPM tests passed. Local validation linked 67 scenarios, passed the simulator and live-provider suites, and measured 769 of 775 executable product lines (99.23%). The unsigned iOS Release build succeeded.
+
 ## Reproduce
 
 Run `./scripts/validate.sh --live` from the repository root. The command prints its evidence directory, checks Xcode's BDD group, runs SwiftPM and simulator XCTest, checks production line coverage and exercises the live board. Inspect the resulting `Checks.xcresult` and `Live.xcresult` in Xcode. The live check requires network access and a nonempty public board.

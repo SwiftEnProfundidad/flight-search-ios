@@ -2,7 +2,7 @@
 
 Search arrivals and departures at Tel Aviv’s Ben Gurion Airport by flight number, airline, city or airport. Try `TO París` for one carrier, `TLV` for the whole board, or `TLV Iberia` for flights matching Iberia. Open a flight to see its airline, origin, destination and scheduled local time. Available flights depend on the reporting window.
 
-The app uses the Israel Airports Authority’s public CKAN flight board. Searches call `datastore_search` without an API key. [Dataset metadata](https://data.gov.il/api/3/action/package_show?id=flydata) · [Sample API response](https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&limit=1)
+The app reads the Israel Airports Authority’s public CKAN flight board without an API key. A fixed read-only DataStore query returns the ordered flights, their count and a content fingerprint from one publication. Searches include airport names such as `NEW YORK - J.F.KENNEDY` when you enter `Kennedy`. [Dataset metadata](https://data.gov.il/api/3/action/package_show?id=flydata) · [Sample API response](https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&limit=1)
 
 ## Run
 
@@ -19,7 +19,7 @@ Open `FlightSearch.xcodeproj`, select the **FlightSearch** scheme and an iPhone 
 
 - `FlightDomain` defines flight models and repository protocols. `FlightApplication` coordinates pagination, `FlightData` adapts CKAN and owns the cache, and `FlightPresentation` manages screen state on the main actor. The app composes these modules and groups SwiftUI views by feature. [Architecture decisions](docs/architecture/decisions.md)
 - **Each edit cancels the previous task immediately.** After 300 ms of stable input, the new search starts. Only the current search can publish results or an error. Cancelling a page request keeps the visible rows and allows a retry.
-- **Cached pages share a 180-second deadline** from the first successful load. Queries that differ only by accents, word order or repeated prefixes reuse the same entry. After expiry, the next read fetches and caches a fresh first page. If the published total falls between pages, the list restarts at the first page. The ephemeral `URLSession` disables HTTP caching. [Search and pagination sequence](docs/architecture/search-lifecycle.svg)
+- **Cached pages share a 180-second deadline** from the first successful load. Keyword searches filter one publication and serve subsequent pages from memory. Case, accents, word order and repeated prefixes share an entry. When a continuation reads the publisher again, a smaller total or a change to an earlier flight refreshes the list. [Search and pagination sequence](docs/architecture/search-lifecycle.svg)
 
 ![Module dependencies](docs/architecture/dependencies.svg)
 
@@ -31,4 +31,4 @@ Press **⌘U** in **FlightSearch** for unit and deterministic UI tests. From the
 ./scripts/validate.sh --live
 ~~~
 
-Expand **BDD** in Xcode’s Project navigator to read the 54 scenarios across six English Gherkin files. The verified suite passed 65 distinct XCTest methods across Xcode and SwiftPM. [Behavior specifications](specs/features) · [BDD and TDD verification history](docs/verification.md)
+Expand **BDD** in Xcode’s Project navigator to read the English Gherkin scenarios and their linked XCTest methods. [Behavior specifications](specs/features) · [BDD and TDD verification history](docs/verification.md)

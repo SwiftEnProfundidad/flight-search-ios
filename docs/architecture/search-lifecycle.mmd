@@ -7,22 +7,30 @@ sequenceDiagram
   UI->>UI: Cancel the previous task and clear its results
   UI->>UI: Wait 300 ms for stable input
   UI->>Cache: Search by words or exact service
-  Cache->>Cache: Sort distinct prefixes that still need a publisher match
+  Cache->>Cache: Normalize distinct passenger search words
   Cache->>Cache: Release snapshots past their deadline
   alt Valid first page in memory
     Cache-->>UI: Return saved results
   else No current entry
     Cache->>API: Fetch with an ephemeral, uncached URLSession
-    API-->>Cache: Report movements and the raw record count
+    API-->>Cache: Return ordered movements, count and fingerprint
     Cache->>Cache: Check cancellation and response order
     Cache-->>UI: Save the page for 180 seconds and return it
   end
   UI->>UI: Publish only while the task is current
   Passenger->>UI: Load the next page
   UI->>Cache: Read the cursor's edition and offset
-  alt Current edition, consistent range and no drop in total
+  opt Uncached live continuation
+    Cache->>API: Check the publication fingerprint
+    API-->>Cache: Return fingerprint
+    opt Changed publication
+      Cache->>API: Request the complete current publication
+      API-->>Cache: Return movements, count and fingerprint together
+    end
+  end
+  alt Current edition, consistent prefix and range, stable or growing total
     Cache-->>UI: Append a saved or freshly fetched page
-  else Expired, superseded or smaller board
+  else Expired edition, changed earlier flights or inconsistent total
     Cache-->>UI: Replace the list and total from the first page
   end
   Passenger->>UI: Open a row
