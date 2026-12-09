@@ -5,6 +5,7 @@ public actor RecentBoard: FlightRepository, FlightPaging {
     private struct SavedPage {
         let sequence: UInt64
         let page: FlightPage
+        let orderedFlights: [FlightOperation]
     }
 
     private final class Entry {
@@ -68,14 +69,16 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         guard let current = validEntry(for: term), current.edition == cursor.edition else {
             return .replace(try await first(for: term))
         }
-        if let latest = current.pages[cursor.offset], latest.sequence > request { return .append(latest.page) }
-        if batch.total < current.reportedTotal || batch.total < cursor.offset + batch.received {
+        let latest = current.pages[cursor.offset]
+        if let latest, latest.sequence > request { return .append(latest.page) }
+        let page = batch.page(for: term, offset: cursor.offset, edition: cursor.edition)
+        let conflictingPage = latest.map { $0.orderedFlights != batch.flights || $0.page.next != page.next } ?? false
+        if conflictingPage || batch.total < current.reportedTotal || batch.total < cursor.offset + batch.received {
             entries.removeValue(for: term)
             return .replace(try await first(for: term))
         }
-        let page = batch.page(for: term, offset: cursor.offset, edition: cursor.edition)
         current.reportedTotal = batch.total
-        current.pages[cursor.offset] = SavedPage(sequence: request, page: page)
+        current.pages[cursor.offset] = SavedPage(sequence: request, page: page, orderedFlights: batch.flights)
         return .append(page)
     }
 

@@ -22,6 +22,27 @@ final class OverlappingReaderTests: XCTestCase {
         XCTAssertEqual(cached.page.flights.map(\.service), ["NEW"])
     }
 
+    func testConflictingContinuationsInvalidatePreviouslyIssuedCursors() async throws {
+        let (sut, feed, _) = makeSUT(pending: 4)
+        let cursor = try await feed.nextCursor(on: sut, for: term, first: .sample(["A"], total: 3))
+        let older = Task { try await sut.more(cursor) }
+        let first = try await feed.calls.request(1)
+        let newer = Task { try await sut.more(cursor) }
+        let second = try await feed.calls.request(2)
+        first.succeed(.sample(["B"], total: 3))
+        let accepted = try await older.value
+        let staleCursor = try XCTUnwrap(accepted.page.next)
+        second.succeed(.sample(["C"], total: 3))
+        let refresh = try await feed.calls.request(3)
+        XCTAssertEqual(refresh.input.offset, 0)
+        refresh.succeed(.sample(["A", "C", "D"]))
+        let replacement = try await newer.value
+        let current = try await sut.first(for: term)
+        XCTAssertEqual(replacement, .replace(current))
+        let resumed = try await sut.more(staleCursor)
+        XCTAssertEqual(resumed, replacement)
+    }
+
     func testObsoleteResponseCannotRestartAnExpiredWindow() async throws {
         let (sut, feed, clock) = makeSUT(pending: 3)
         let city = term

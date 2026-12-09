@@ -67,3 +67,9 @@ Feature: Browse the rest of a board
     When the next response reports fewer flights than the last observed total
     Then the board reloads from the beginning even if the offset and returned rows still fit
     And only flights from the refreshed board remain visible
+
+  @edge_case @FS57 @testConflictingContinuationsInvalidatePreviouslyIssuedCursors
+  Scenario: Two readers receive different flights for the same page
+    Given one reader has already received a cursor for a later page
+    When the newer request shows that the preceding page changed
+    Then both readers resume from the refreshed first page
