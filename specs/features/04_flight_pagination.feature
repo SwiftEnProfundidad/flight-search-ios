@@ -74,8 +74,21 @@ Feature: Browse the rest of a board
     When the newer request shows that the preceding page changed
     Then both readers resume from the refreshed first page
 
+  @edge_case @FS60 @testKeywordPagesReuseOneFilteredEditionUntilExpiry
+  Scenario: Browse a filtered board from memory
+    Given a keyword search has fetched all the candidates for this edition
+    When I load several more pages within three minutes
+    Then each page reuses the filtered flights and the next search after expiry reads a fresh board
+
   @edge_case @FS61 @testDeepContinuationComparesEveryPreviouslyAcceptedPageInOrder
   Scenario: An earlier flight receives a new status or terminal
     Given I have seen a flight on the first page
     When loading more reads a new status or terminal for that same operation
     Then the refreshed list and its flight details contain the newly reported value
+
+  @edge_case @FS63 @testPublicFeedContinuesItsLatestSuccessfulOpen @testLateOpenCannotOverwriteNewerPublication
+  Scenario: Continue the edition opened by the feed
+    Given I have already browsed this search and the publisher changes its flights
+    When I open it again and request a later offset
+    Then the next page comes from the latest successful open even if overlapping requests finish out of order
+    And an unsuccessful open preserves the last usable edition

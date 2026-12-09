@@ -7,6 +7,8 @@ public actor CKANBoard: BoardFeed {
     private let load: Load
     private let endpoint = BoardEndpoint()
     private let pageSize: Int
+    private let origin = ContinuousClock.now
+    private var editions = ExpiringCache<SearchTerm, BoardSnapshot>()
     private var latest: (request: UInt64, publication: Publication)?
     private var sequence: UInt64 = 0
 
@@ -20,11 +22,46 @@ public actor CKANBoard: BoardFeed {
         self.init { try await session.data(from: $0) }
     }
 
+    public func open(_ term: SearchTerm) async throws -> BoardBatch {
+        try await acquire(term.publisherQuery, offset: 0)
+    }
+
     public func read(_ term: SearchTerm, offset: Int) async throws -> BoardBatch {
         try Task.checkCancellation()
         guard offset >= 0 else { throw URLError(.badURL) }
-        let publication = try await currentPublication()
-        return try makeSnapshot(publication, for: term.publisherQuery).batch(at: offset)
+        let query = term.publisherQuery
+        if let edition = editions.value(for: query, at: origin.duration(to: .now)) {
+            return edition.batch(at: offset)
+        }
+        return try await acquire(query, offset: offset)
+    }
+
+    public func read(_ term: SearchTerm, offset: Int, continuing edition: BoardBatch) async throws -> BoardBatch {
+        try Task.checkCancellation()
+        let query = term.publisherQuery
+        guard offset >= 0, let snapshot = edition.snapshot, snapshot.query == query else { throw URLError(.badURL) }
+        if snapshot.checksForChanges {
+            let current = try await currentPublication()
+            if current.revision != snapshot.revision {
+                return try makeSnapshot(current, for: query).batch(at: offset)
+            }
+        }
+        return snapshot.batch(at: offset)
+    }
+
+    private func acquire(_ query: SearchTerm, offset: Int) async throws -> BoardBatch {
+        let fetched = try await currentPublication()
+        try Task.checkCancellation()
+        let current = latest?.publication ?? fetched
+        let now = origin.duration(to: .now)
+        let snapshot: BoardSnapshot
+        if let saved = editions.value(for: query, at: now), saved.revision == current.revision {
+            snapshot = saved
+        } else {
+            snapshot = try makeSnapshot(current, for: query)
+        }
+        editions.insert(snapshot, for: query, until: origin.duration(to: .now) + .seconds(180))
+        return snapshot.batch(at: offset)
     }
 
     private func makeSnapshot(_ publication: Publication, for query: SearchTerm) throws -> BoardSnapshot {

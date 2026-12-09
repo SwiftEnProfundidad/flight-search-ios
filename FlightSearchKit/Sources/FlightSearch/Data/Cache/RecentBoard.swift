@@ -12,6 +12,7 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         let edition: UUID
         let first: FlightPage
         let firstFlights: [FlightOperation]
+        let anchor: BoardBatch
         var reportedTotal: Int
         var pages: [Int: SavedPage] = [:]
 
@@ -19,6 +20,7 @@ public actor RecentBoard: FlightRepository, FlightPaging {
             self.edition = edition
             self.first = first
             firstFlights = batch.flights
+            anchor = batch
             reportedTotal = first.total
         }
 
@@ -75,7 +77,7 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         }
         if let cached = entry.pages[cursor.offset] { return .append(cached.page) }
         let request = nextSequence()
-        let batch = try await fetch(term, offset: cursor.offset)
+        let batch = try await fetch(term, offset: cursor.offset, continuing: entry.anchor)
         guard let current = validEntry(for: term), current.edition == cursor.edition else {
             return .replace(try await first(for: term))
         }
@@ -98,9 +100,13 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         return sequence
     }
 
-    private func fetch(_ term: SearchTerm, offset: Int) async throws -> BoardBatch {
+    private func fetch(_ term: SearchTerm, offset: Int, continuing edition: BoardBatch? = nil) async throws -> BoardBatch {
         do {
-            let batch = try await feed.read(term, offset: offset)
+            let batch = if let edition {
+                try await feed.read(term, offset: offset, continuing: edition)
+            } else {
+                try await feed.open(term)
+            }
             try Task.checkCancellation()
             return batch
         } catch {

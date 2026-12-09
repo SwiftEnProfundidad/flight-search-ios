@@ -20,12 +20,80 @@ final class CKANBoardTests: XCTestCase {
         }
     }
 
-    func testDirectPrefixesUseTheSameSpellingForLookupAndMatching() throws {
-        let endpoint = BoardEndpoint()
-        let expected = try endpoint.url(for: .prefixes(["mad"]), offset: 0)
-        for words in [["MAD"], ["Mád"], ["MAD", "TLV"]] {
-            XCTAssertEqual(try endpoint.url(for: .prefixes(words), offset: 0), expected)
+    func testPublicFeedContinuesItsLatestSuccessfulOpen() async throws {
+        for term in [SearchTerm.prefixes(["mad"]), .prefixes(["tlv"])] {
+            let source = EditionPublisher([1, 2])
+            let feed: any BoardFeed = makeSUT(publisher: source, pageSize: 1)
+            _ = try await feed.read(term, offset: 0)
+            await source.publish([3, 4])
+            let first = try await feed.open(term)
+            XCTAssertEqual(first.flights.map(\.service), ["IB3"])
+            await source.setOffline(true)
+            do { _ = try await feed.open(term); XCTFail("An unavailable fresh edition must fail") }
+            catch { XCTAssertEqual((error as? URLError)?.code, .notConnectedToInternet) }
+            let more = try await feed.read(term, offset: 1)
+            XCTAssertEqual(more.flights.map(\.service), ["IB4"])
         }
+    }
+
+    func testLateOpenCannotOverwriteNewerPublication() async throws {
+        let calls = makePendingCalls(2) as PendingCalls<URL, (Data, URLResponse)>
+        let feed = makeSUT(pageSize: 1, load: calls.send)
+        let term = SearchTerm.prefixes(["mad"])
+        let earlier = Task { try await feed.open(term) }
+        let a = try await calls.request(0)
+        let later = Task { try await feed.open(term) }
+        let b = try await calls.request(1)
+        b.succeed(try await EditionPublisher([3, 4]).load(b.input))
+        let latest = try await later.value
+        a.succeed(try await EditionPublisher([1, 2]).load(a.input))
+        let completed = try await earlier.value
+        XCTAssertEqual(completed.flights, latest.flights)
+        let next = try await feed.read(term, offset: 1)
+        XCTAssertEqual(next.flights.map(\.service), ["IB4"])
+        XCTAssertEqual(calls.count, 2)
+    }
+
+    func testDirectPrefixesUseTheSameSpellingForLookupAndMatching() async throws {
+        let publisher = ReviewPublisher(numbers: [1, 2, 3])
+        let feed = makeSUT(publisher: publisher)
+        for prefixes in [["MAD"], ["Mád"], ["MAD", "TLV"], ["mad"]] {
+            let result = try await feed.read(.prefixes(prefixes), offset: 0)
+            XCTAssertEqual(result.flights.map(\.service), ["IB1", "IB2", "IB3"], prefixes.description)
+        }
+        let urls = await publisher.urls
+        XCTAssertEqual(urls, [try BoardEndpoint().snapshotURL()])
+    }
+
+    func testKeywordPagesReuseOneFilteredEditionUntilExpiry() async throws {
+        let publisher = ReviewPublisher(numbers: Array(1...151))
+        let feed = makeSUT(publisher: publisher)
+        let term = SearchTerm.prefixes(["mad"])
+        let clock = TestBoardClock()
+        let board = makeSUT(feed: feed, clock: clock)
+        var page = try await board.first(for: term)
+        let initialReads = await publisher.urls.count
+        for count in [100, 150, 151] {
+            let more = try await board.more(XCTUnwrap(page.next))
+            page = page.applying(more)
+            XCTAssertEqual(page.flights.count, count)
+        }
+        let reads = await publisher.urls.count
+        XCTAssertEqual(reads, initialReads)
+        await publisher.replace(with: [152])
+        clock.set(seconds: 180)
+        let renewed = try await board.first(for: term)
+        XCTAssertEqual(renewed.flights.map(\.service), ["IB152"])
+
+        await publisher.replace(with: Array(1...151))
+        _ = try await feed.open(term)
+        let directReads = await publisher.urls.count
+        let second = try await feed.read(term, offset: 50)
+        let third = try await feed.read(term, offset: 100)
+        XCTAssertEqual(second.flights.first?.service, "IB51")
+        XCTAssertEqual(third.flights.first?.service, "IB101")
+        let finalReads = await publisher.urls.count
+        XCTAssertEqual(finalReads, directReads)
     }
 
     func testCappedSearchUsesOneCompletePublicationDespiteIdenticalFileHashes() async throws {

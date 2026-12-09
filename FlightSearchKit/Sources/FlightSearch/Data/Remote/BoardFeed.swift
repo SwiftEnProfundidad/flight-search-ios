@@ -3,11 +3,15 @@ import FlightDomain
 public protocol BoardFeed: Sendable {
     func open(_ term: SearchTerm) async throws -> BoardBatch
     func read(_ term: SearchTerm, offset: Int) async throws -> BoardBatch
+    func read(_ term: SearchTerm, offset: Int, continuing edition: BoardBatch) async throws -> BoardBatch
 }
 
 public extension BoardFeed {
     /// Begin a fresh edition. A complete result can travel with its first batch.
     func open(_ term: SearchTerm) async throws -> BoardBatch { try await read(term, offset: 0) }
+    func read(_ term: SearchTerm, offset: Int, continuing edition: BoardBatch) async throws -> BoardBatch {
+        try await read(term, offset: offset)
+    }
 }
 
 public struct BoardBatch: Sendable {
@@ -34,6 +38,11 @@ struct BoardSnapshot: Sendable {
     let revision: String
     let rows: [FlightOperation?]
     let pageSize: Int
+
+    var checksForChanges: Bool {
+        if case let .prefixes(words) = query { return words.isEmpty }
+        return true
+    }
 
     func batch(at offset: Int) -> BoardBatch {
         let slice = rows.dropFirst(offset).prefix(pageSize)
