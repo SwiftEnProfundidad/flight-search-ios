@@ -29,7 +29,7 @@ public actor CKANBoard: BoardFeed {
     public func read(_ term: SearchTerm, offset: Int) async throws -> BoardBatch {
         try Task.checkCancellation()
         guard offset >= 0 else { throw URLError(.badURL) }
-        let query = term.publisherQuery
+        let query = try term.publisherQuery
         if let edition = editions.value(for: query, at: origin.duration(to: .now)) {
             return edition.batch(at: offset)
         }
@@ -38,7 +38,7 @@ public actor CKANBoard: BoardFeed {
 
     public func read(_ term: SearchTerm, offset: Int, continuing edition: BoardBatch) async throws -> BoardBatch {
         try Task.checkCancellation()
-        let query = term.publisherQuery
+        let query = try term.publisherQuery
         guard offset >= 0, let snapshot = edition.snapshot, snapshot.query == query else { throw URLError(.badURL) }
         if snapshot.checksForChanges {
             let current = try await currentPublication()

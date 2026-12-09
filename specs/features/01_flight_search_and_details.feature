@@ -135,3 +135,10 @@ Feature: Find a flight on the airport board
     Given the board includes JFK airports written as J.F.KENNEDY and another airport containing Kennedy
     When I search for Kennedy alone or with a carrier or city prefix
     Then every matching flight is included even if the publisher text index finds zero or only some of them
+
+  @edge_case @FS66 @testUnsearchableDirectInputCannotOpenTheWholeBoard
+  Scenario: Reject a direct search containing only separators
+    Given the full board has already been opened for Tel Aviv
+    When a client searches with prefixes containing only punctuation or whitespace
+    Then the feed and repository reject the input without using the full-board result or contacting the publisher
+    And a search containing an airport name with punctuation still succeeds

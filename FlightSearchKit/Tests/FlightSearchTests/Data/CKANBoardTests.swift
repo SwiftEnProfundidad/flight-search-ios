@@ -4,6 +4,29 @@ import Foundation
 import XCTest
 
 final class CKANBoardTests: XCTestCase {
+    func testUnsearchableDirectInputCannotOpenTheWholeBoard() async throws {
+        let publisher = EditionPublisher([1, 2, 3])
+        let feed = makeSUT(publisher: publisher, pageSize: 1)
+        let repository = makeSUT(feed: feed)
+        let page = try await repository.first(for: .prefixes(["TLV"]))
+        XCTAssertEqual(page.total, 3)
+        for words in [["---"], [" ", "..."]] {
+            let term = SearchTerm.prefixes(words)
+            do { _ = try await feed.open(term); XCTFail("Opened a separator-only query") }
+            catch { XCTAssertEqual((error as? URLError)?.code, .badURL) }
+            do { _ = try await feed.read(term, offset: 1); XCTFail("Continued a separator-only query") }
+            catch { XCTAssertEqual((error as? URLError)?.code, .badURL) }
+            do { _ = try await repository.first(for: term); XCTFail("Reused the full board") }
+            catch { XCTAssertEqual((error as? URLError)?.code, .badURL) }
+        }
+        let checks = await publisher.revisionsRead
+        let traffic = await publisher.transferred
+        XCTAssertEqual(checks, 0)
+        XCTAssertEqual(traffic, 3)
+        let punctuated = try await repository.first(for: .prefixes(["!", "J.F.Kennedy"]))
+        XCTAssertEqual(punctuated.flights.map(\.service), ["IB1"])
+    }
+
     func testAirportWordSearchIncludesRowsMissedByThePublisherTokenizer() async throws {
         let source = EditionPublisher([1, 2, 3])
         let sut = makeSUT(publisher: source, pageSize: 1)

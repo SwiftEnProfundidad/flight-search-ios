@@ -16,7 +16,7 @@ public struct BoardEndpoint: Sendable {
             URLQueryItem(name: "fields", value: Self.fields.joined(separator: ",")),
             URLQueryItem(name: "sort", value: "CHSTOL asc, _id asc")
         ]
-        switch term.publisherQuery {
+        switch try term.publisherQuery {
         case let .prefixes(words):
             guard !words.isEmpty else { break }
             parameters += [URLQueryItem(name: "q", value: words.map { $0 + ":*" }.joined(separator: " & ")),

@@ -55,7 +55,7 @@ public actor RecentBoard: FlightRepository, FlightPaging {
 
     public func first(for input: SearchTerm) async throws -> FlightPage {
         try Task.checkCancellation()
-        let term = input.publisherQuery
+        let term = try input.publisherQuery
         if let entry = validEntry(for: term) { return entry.first }
         let request = nextSequence()
         firstReaders[term, default: Readers()].count += 1
@@ -73,7 +73,7 @@ public actor RecentBoard: FlightRepository, FlightPaging {
 
     public func more(_ cursor: PageCursor) async throws -> PageChange {
         try Task.checkCancellation()
-        let term = cursor.term.publisherQuery
+        let term = try cursor.term.publisherQuery
         guard let entry = validEntry(for: term), entry.edition == cursor.edition else {
             return .replace(try await first(for: term))
         }
