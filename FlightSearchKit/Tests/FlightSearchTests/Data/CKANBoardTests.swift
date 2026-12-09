@@ -85,6 +85,25 @@ final class CKANBoardTests: XCTestCase {
         XCTAssertGreaterThan(checks, 0)
     }
 
+    func testTailGrowthPreservesTheVisibleRowsAndUpdatesEarlierCounts() async throws {
+        let publisher = EditionPublisher(Array(1...7))
+        let board = makeSUT(feed: makeSUT(publisher: publisher, pageSize: 2))
+        let term = SearchTerm.prefixes(["tlv"])
+        let first = try await board.first(for: term)
+        let cursor = try XCTUnwrap(first.next)
+        let second = first.applying(try await board.more(cursor))
+        await publisher.publish(Array(1...9))
+        let third = second.applying(try await board.more(XCTUnwrap(second.next)))
+        XCTAssertEqual(third.flights.map(\.service), (1...6).map { "IB\($0)" })
+        XCTAssertEqual(third.total, 9)
+        let reopened = try await board.first(for: term)
+        XCTAssertEqual(reopened.next, cursor)
+        XCTAssertEqual(reopened.total, 9)
+        let revisited = reopened.applying(try await board.more(cursor))
+        XCTAssertEqual(revisited.flights, second.flights)
+        XCTAssertEqual(revisited.total, 9)
+    }
+
     func testDirectPrefixesUseTheSameSpellingForLookupAndMatching() async throws {
         let publisher = ReviewPublisher(numbers: [1, 2, 3])
         let feed = makeSUT(publisher: publisher)

@@ -105,3 +105,9 @@ Feature: Browse the rest of a board
     When I browse the stable board to its end or the publisher changes an earlier flight
     Then paging a stable publication transfers each flight only once
     And a changed earlier flight is refreshed before later rows join the list
+
+  @edge_case @FS65 @testTailGrowthPreservesTheVisibleRowsAndUpdatesEarlierCounts
+  Scenario: The board grows after the visible pages
+    Given the first two pages have already been read
+    When the publication adds a flight after the visible range
+    Then the next page appends without losing my place and revisited pages show the current total

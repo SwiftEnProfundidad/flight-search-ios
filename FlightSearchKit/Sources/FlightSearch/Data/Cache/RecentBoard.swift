@@ -10,7 +10,7 @@ public actor RecentBoard: FlightRepository, FlightPaging {
 
     private final class Entry {
         let edition: UUID
-        let first: FlightPage
+        var first: FlightPage
         let firstFlights: [FlightOperation]
         var anchor: BoardBatch
         var deliveredEnd: Int
@@ -82,7 +82,12 @@ public actor RecentBoard: FlightRepository, FlightPaging {
             let batch = snapshot.batch(at: cursor.offset)
             return .append(batch.page(for: term, offset: cursor.offset, edition: entry.edition))
         }
-        if let cached = entry.pages[cursor.offset] { return .append(cached.page) }
+        if let cached = entry.pages[cursor.offset] {
+            if let snapshot = entry.anchor.snapshot {
+                return .append(snapshot.batch(at: cursor.offset).page(for: term, offset: cursor.offset, edition: entry.edition))
+            }
+            return .append(cached.page)
+        }
         let request = nextSequence()
         let anchor = entry.anchor
         let batch = try await fetch(term, offset: cursor.offset, continuing: anchor)
@@ -104,6 +109,7 @@ public actor RecentBoard: FlightRepository, FlightPaging {
                 return .replace(replacement)
             }
             current.anchor = fresh.batch(at: 0)
+            current.first = current.anchor.page(for: term, offset: 0, edition: current.edition)
         }
         let conflictingPage = latest.map { $0.orderedFlights != batch.flights || $0.page.next != page.next } ?? false
         if batch.total < current.reportedTotal || batch.total < cursor.offset + batch.received ||
