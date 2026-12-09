@@ -43,6 +43,18 @@ Each normalized query owns a snapshot with an edition and an exclusive three-min
 
 [Editable feature diagram](flight-search-feature-detail.drawio) · [Composition root](../../App/Composition/Assembly/FlightBoardRoot.swift)
 
-### Search and pagination
+### Cancelling a search
 
-![Passenger search and pagination sequence](search-lifecycle.svg)
+Editing Madrid to Rome cancels the in-flight Madrid request. After the debounce, Rome can use a cached first page. The model checks the current revision before it presents any result.
+
+![An edit cancels the Madrid request. Only the current Rome search can publish its cached page.](search-lifecycle.svg)
+
+[Editable cancellation sequence](search-lifecycle.mmd)
+
+### Loading the next page
+
+This sequence follows a whole-board or exact-service continuation with a current cursor. The adapter checks the fingerprint before fetching rows again. The repository compares the previously delivered rows and total to decide whether to append or restart at page one. Keyword searches page through their cached publication.
+
+![A live continuation checks the publisher fingerprint. An unchanged prefix with a stable or larger total permits an append. A changed prefix or a smaller total replaces the list.](pagination.svg)
+
+[Editable pagination sequence](pagination.mmd)

@@ -1,0 +1,43 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: Helvetica, Arial, sans-serif
+    background: '#0F172A'
+    actorBkg: '#1E293B'
+    actorBorder: '#60A5FA'
+    actorTextColor: '#F1F5F9'
+    actorLineColor: '#64748B'
+    signalColor: '#BBCBDE'
+    signalTextColor: '#F1F5F9'
+    labelBoxBkgColor: '#111D33'
+    labelBoxBorderColor: '#64748B'
+    labelTextColor: '#FBBF24'
+    loopTextColor: '#FBBF24'
+  sequence:
+    mirrorActors: false
+    actorMargin: 50
+    height: 44
+    messageMargin: 32
+    diagramMarginX: 18
+    diagramMarginY: 16
+---
+sequenceDiagram
+    participant N as LoadNextFlights
+    participant R as RecentBoard
+    participant B as CKANBoard
+    participant P as CKAN DataStore
+    N->>R: Continue from cursor
+    R->>B: Read next offset
+    B->>P: Check row fingerprint
+    P-->>B: Fingerprint
+    opt Publication changed
+        B->>P: Read complete publication
+        P-->>B: Ordered rows, count and fingerprint
+    end
+    B-->>R: Page from one edition
+    alt Prior rows intact and total stable or larger
+        R-->>N: Append page and update total
+    else Prior rows changed or total fell
+        R-->>N: Replace with first page
+    end

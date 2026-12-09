@@ -1,37 +1,38 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: Helvetica, Arial, sans-serif
+    background: '#0F172A'
+    actorBkg: '#1E293B'
+    actorBorder: '#60A5FA'
+    actorTextColor: '#F1F5F9'
+    actorLineColor: '#64748B'
+    signalColor: '#BBCBDE'
+    signalTextColor: '#F1F5F9'
+    labelBoxBkgColor: '#111D33'
+    labelBoxBorderColor: '#64748B'
+    labelTextColor: '#FBBF24'
+    loopTextColor: '#FBBF24'
+  sequence:
+    mirrorActors: false
+    actorMargin: 50
+    height: 44
+    messageMargin: 32
+    diagramMarginX: 18
+    diagramMarginY: 16
+---
 sequenceDiagram
-  actor Passenger
-  participant UI as SearchBoard
-  participant Cache as RecentBoard
-  participant API as Public flight board
-  Passenger->>UI: Edit the search text
-  UI->>UI: Cancel the previous task and clear its results
-  UI->>UI: Wait 300 ms for stable input
-  UI->>Cache: Search by words or exact service
-  Cache->>Cache: Normalize distinct passenger search words
-  Cache->>Cache: Release snapshots past their deadline
-  alt Valid first page in memory
-    Cache-->>UI: Return saved results
-  else No current entry
-    Cache->>API: Fetch with an ephemeral, uncached URLSession
-    API-->>Cache: Return ordered movements, count and fingerprint
-    Cache->>Cache: Check cancellation and response order
-    Cache-->>UI: Save the page for 180 seconds and return it
-  end
-  UI->>UI: Publish only while the task is current
-  Passenger->>UI: Load the next page
-  UI->>Cache: Read the cursor's edition and offset
-  opt Uncached live continuation
-    Cache->>API: Check the publication fingerprint
-    API-->>Cache: Return fingerprint
-    opt Changed publication
-      Cache->>API: Request the complete current publication
-      API-->>Cache: Return movements, count and fingerprint together
-    end
-  end
-  alt Current edition, consistent prefix and range, stable or growing total
-    Cache-->>UI: Append a saved or freshly fetched page
-  else Expired edition, changed earlier flights or inconsistent total
-    Cache-->>UI: Replace the list and total from the first page
-  end
-  Passenger->>UI: Open a row
-  UI-->>Passenger: Show the selected flight with no new request
+    participant V as SearchBoardView
+    participant M as SearchBoard
+    participant R as RecentBoard
+    participant B as CKANBoard
+    V->>M: Edit Madrid
+    M->>R: Find Madrid after 300 ms
+    R->>B: Open on cache miss
+    V->>M: Edit Rome
+    M->>M: Cancel Madrid and clear rows
+    B-->>R: Madrid request cancelled
+    M->>R: Find Rome after 300 ms
+    R-->>M: Cached first page for Rome
+    M-->>V: Show Rome if still current

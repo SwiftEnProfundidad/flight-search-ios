@@ -31,8 +31,8 @@ Selecting a row passes its `FlightOperation` straight to the detail view. The da
 
 ### Search behavior
 
-- **Each edit cancels the previous task immediately.** After 300 ms of stable input, the new search starts. Only the current search can publish results or an error. Cancelling a page request keeps the visible rows and allows a retry.
-- **Cached pages share a 180-second deadline** from the first successful load. Keyword searches filter one publication and serve subsequent pages from memory. Case, accents, word order and repeated prefixes share an entry. When a continuation reads the publisher again, a smaller total or a change to an earlier flight refreshes the list. [Search and pagination sequence](docs/architecture/search-lifecycle.svg)
+- **Each edit cancels the previous task immediately.** After 300 ms of stable input, the new search starts. Only the current search can publish results or an error. Cancelling a page request keeps the visible rows and allows a retry. [Search cancellation sequence](docs/architecture/search-lifecycle.svg)
+- **Cached pages share a 180-second deadline** from the first successful load. Keyword searches filter one publication and serve subsequent pages from memory. Case, accents, word order and repeated prefixes share an entry. When a continuation reads the publisher again, a smaller total or a change to an earlier flight refreshes the list. [Live pagination sequence](docs/architecture/pagination.svg)
 
 ## Tests
 

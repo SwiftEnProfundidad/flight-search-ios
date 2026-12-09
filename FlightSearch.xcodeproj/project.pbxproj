@@ -164,6 +164,7 @@
 		D2023E25DA1540561F1C441B /* FlightOperationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightOperationTests.swift; sourceTree = "<group>"; };
 		D3E31DEB93054D4595D92351 /* 01_flight_search_and_details.feature */ = {isa = PBXFileReference; path = 01_flight_search_and_details.feature; sourceTree = "<group>"; };
 		D698ED5ED132DA93F3B356F1 /* CKANBoardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CKANBoardTests.swift; sourceTree = "<group>"; };
+		D6B150FDE63FBCEFAFC5ADFC /* pagination.mmd */ = {isa = PBXFileReference; path = pagination.mmd; sourceTree = "<group>"; };
 		D785304EA970A494DA556143 /* search-lifecycle.mmd */ = {isa = PBXFileReference; path = "search-lifecycle.mmd"; sourceTree = "<group>"; };
 		D81510CFCADC78804338AEE5 /* BoardEndpointTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardEndpointTests.swift; sourceTree = "<group>"; };
 		DC7669AF078C6E5A15580DE3 /* LoadNextFlightsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadNextFlightsTests.swift; sourceTree = "<group>"; };
@@ -174,6 +175,7 @@
 		E9C738D4F8A52C62720CEC93 /* PassengerRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassengerRecoveryTests.swift; sourceTree = "<group>"; };
 		EF4228F9AB10F2A775A6798D /* 04_flight_pagination.feature */ = {isa = PBXFileReference; path = 04_flight_pagination.feature; sourceTree = "<group>"; };
 		F232D7482084C3520986122F /* BoardUnitTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BoardUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F402F5CCB6538A3072ABA5ED /* pagination.svg */ = {isa = PBXFileReference; path = pagination.svg; sourceTree = "<group>"; };
 		F5A0A179C2FA1B9BEA3F5ED3 /* architecture-overview.drawio */ = {isa = PBXFileReference; path = "architecture-overview.drawio"; sourceTree = "<group>"; };
 		F7D19B4F5EC7CB056E5E8C9D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FCD64E82E416A0E196270A85 /* 03_search_cache.feature */ = {isa = PBXFileReference; path = 03_search_cache.feature; sourceTree = "<group>"; };
@@ -332,6 +334,8 @@
 				BE4758568DF9739BE05D0360 /* dependencies.svg */,
 				DE20D655C0F3E75884ECBA2A /* flight-search-feature-detail.drawio */,
 				A06CA025EDD2C7EF02CE73A2 /* flight-search-feature-detail.drawio.png */,
+				D6B150FDE63FBCEFAFC5ADFC /* pagination.mmd */,
+				F402F5CCB6538A3072ABA5ED /* pagination.svg */,
 				D785304EA970A494DA556143 /* search-lifecycle.mmd */,
 				5663720A8632F26AB726B8ED /* search-lifecycle.svg */,
 			);
