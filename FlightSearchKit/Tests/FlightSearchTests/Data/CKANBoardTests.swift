@@ -4,6 +4,14 @@ import Foundation
 import XCTest
 
 final class CKANBoardTests: XCTestCase {
+    func testDirectPrefixesUseTheSameSpellingForLookupAndMatching() throws {
+        let endpoint = BoardEndpoint()
+        let expected = try endpoint.url(for: .prefixes(["mad"]), offset: 0)
+        for words in [["MAD"], ["Mád"], ["MAD", "TLV"]] {
+            XCTAssertEqual(try endpoint.url(for: .prefixes(words), offset: 0), expected)
+        }
+    }
+
     func testReadsUsableOperationsAndCountsAllRawRows() async throws {
         let valid = Self.arrival
         let departure = valid.replacingOccurrences(of: "\"A\"", with: "\"D\"")

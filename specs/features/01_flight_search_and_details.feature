@@ -104,3 +104,9 @@ Feature: Find a flight on the airport board
     Given the board is reachable
     When I enter a query with no matching operations
     Then the screen explains that no flights matched
+
+  @edge_case @FS58 @testDirectPrefixesUseTheSameSpellingForLookupAndMatching
+  Scenario: Search with a mixed-case or accented prefix
+    Given Madrid is listed as a destination
+    When I request MAD, Mád or mad directly
+    Then all spellings use the same publisher query and return the same flights

@@ -10,8 +10,12 @@ public enum SearchTerm: Hashable, Sendable {
            match.1.contains(where: \.isLetter) {
             return .service(carrier: String(match.1), number: String(match.2))
         }
-        let words = input.folding(options: [.diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
-            .lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init)
+        let words = normalizedWords(in: input)
         return words.isEmpty ? nil : .prefixes(words)
+    }
+
+    package static func normalizedWords(in text: String) -> [String] {
+        text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+            .split { !$0.isLetter && !$0.isNumber }.map(String.init)
     }
 }
