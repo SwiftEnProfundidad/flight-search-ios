@@ -73,3 +73,9 @@ Feature: Browse the rest of a board
     Given one reader has already received a cursor for a later page
     When the newer request shows that the preceding page changed
     Then both readers resume from the refreshed first page
+
+  @edge_case @FS61 @testDeepContinuationComparesEveryPreviouslyAcceptedPageInOrder
+  Scenario: An earlier flight receives a new status or terminal
+    Given I have seen a flight on the first page
+    When loading more reads a new status or terminal for that same operation
+    Then the refreshed list and its flight details contain the newly reported value

@@ -11,13 +11,23 @@ public actor RecentBoard: FlightRepository, FlightPaging {
     private final class Entry {
         let edition: UUID
         let first: FlightPage
+        let firstFlights: [FlightOperation]
         var reportedTotal: Int
         var pages: [Int: SavedPage] = [:]
 
-        init(edition: UUID, first: FlightPage) {
+        init(edition: UUID, first: FlightPage, batch: BoardBatch) {
             self.edition = edition
             self.first = first
+            firstFlights = batch.flights
             reportedTotal = first.total
+        }
+
+        func prefixChanged(in batch: BoardBatch, before offset: Int) -> Bool {
+            guard batch.precedingFlights != nil || batch.precedingIDs != nil else { return false }
+            let earlier = pages.filter { $0.key < offset }.sorted { $0.key < $1.key }
+            let visible = firstFlights + earlier.flatMap(\.value.orderedFlights)
+            if let prefix = batch.precedingFlights { return prefix != visible }
+            return batch.precedingIDs != visible.map(\.id)
         }
     }
 
@@ -52,7 +62,7 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         }
         let edition = UUID()
         let page = batch.page(for: term, offset: 0, edition: edition)
-        entries.insert(Entry(edition: edition, first: page), for: term, until: now() + lifetime)
+        entries.insert(Entry(edition: edition, first: page, batch: batch), for: term, until: now() + lifetime)
         firstReaders[term]?.lastSuccess = request
         return page
     }
@@ -73,7 +83,8 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         if let latest, latest.sequence > request { return .append(latest.page) }
         let page = batch.page(for: term, offset: cursor.offset, edition: cursor.edition)
         let conflictingPage = latest.map { $0.orderedFlights != batch.flights || $0.page.next != page.next } ?? false
-        if conflictingPage || batch.total < current.reportedTotal || batch.total < cursor.offset + batch.received {
+        if batch.total < current.reportedTotal || batch.total < cursor.offset + batch.received ||
+            current.prefixChanged(in: batch, before: cursor.offset) || conflictingPage {
             entries.removeValue(for: term)
             return .replace(try await first(for: term))
         }

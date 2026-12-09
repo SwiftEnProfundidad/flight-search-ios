@@ -6,6 +6,26 @@ import XCTest
 final class BoardContinuationTests: XCTestCase {
     private let city = SearchTerm.prefixes(["barcelona"])
 
+    func testDeepContinuationComparesEveryPreviouslyAcceptedPageInOrder() async throws {
+        let flights = ["A", "B", "C", "D"].map { FlightSamples.operation($0) }
+        let prefix = Array(flights.prefix(3))
+        var changed = prefix
+        changed[1] = FlightSamples.operation("B", status: "LANDED")
+        let unchangedPage = BoardBatch(flights: [flights[3]], received: 1, total: 4, precedingIDs: prefix.map(\.id))
+        let changedPage = BoardBatch(flights: [flights[3]], received: 1, total: 4, precedingFlights: changed)
+        for (last, expected, offsets) in [(unchangedPage, flights, [0, 1, 2, 3]),
+                                          (changedPage, changed + [flights[3]], [0, 1, 2, 3, 0])] {
+            let earlier = prefix.map { BoardBatch(flights: [$0], received: 1, total: 4) }
+            let refreshed = BoardBatch(flights: changed + [flights[3]], received: 4, total: 4)
+            let replies = (earlier + [last, refreshed]).map { Result<BoardBatch, URLError>.success($0) }
+            let (board, feed, _) = makeSUT(replies: replies)
+            var visible = try await board.first(for: city)
+            while let next = visible.next { visible = visible.applying(try await board.more(next)) }
+            XCTAssertEqual(visible.flights, expected)
+            await assertOffsets(offsets, from: feed)
+        }
+    }
+
     func testShrinkingBoardReplacesIncompatiblePages() async throws {
         let visible = (1...50).map { "FL\($0)" }
         let fresh = Array(visible.dropLast())
