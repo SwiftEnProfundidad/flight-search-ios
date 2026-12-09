@@ -50,6 +50,7 @@ final class PassengerJourneyTests: XCTestCase {
         try board.openOccurrence(at: 1)
         XCTAssertEqual(board.value("airline"), longAirline)
         try assertVisibleName(longAirline, on: board.element("airline"))
+        try board.app.performAccessibilityAudit(for: .contrast)
         let status = board.element("status")
         for _ in 0..<6 where !status.isHittable { board.app.swipeUp() }
         XCTAssertTrue(status.isHittable)

@@ -24,6 +24,7 @@ Feature: Read the board in the passenger's language
     Given I use the largest accessibility text size
     When I open a flight with a long airline name
     Then the entire airline name is visible on screen, VoiceOver reads the same name and I can scroll through the details
+    And the flight details meet the simulator's text contrast accessibility check
 
   @edge_case @FS28 @testMalformedClocksAreDiscarded
   Scenario: Reject malformed airport times
