@@ -1,6 +1,6 @@
 # Flight Search
 
-Search arrivals and departures at Tel Aviv’s Ben Gurion Airport by flight number, airline, city or airport. Try `TO París` for one carrier, `TLV` for the whole board, or `TLV Iberia` for flights matching Iberia. Open a flight to see its airline, origin, destination and scheduled local time. Available flights depend on the reporting window.
+Search arrivals and departures at Tel Aviv’s Ben Gurion Airport by flight number, airline, city or airport. Try `TO París` to match both word prefixes, `IB 0398` for an exact flight number, or `TLV` for the whole board. Open a flight to see its airline, origin, destination and scheduled local time. Available flights depend on the reporting window.
 
 The app reads the Israel Airports Authority’s public CKAN flight board without an API key. A fixed read-only DataStore query returns the ordered flights, their count and a content fingerprint from one publication. Searches include airport names such as `NEW YORK - J.F.KENNEDY` when you enter `Kennedy`. [Dataset metadata](https://data.gov.il/api/3/action/package_show?id=flydata) · [Sample API response](https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&limit=1)
 

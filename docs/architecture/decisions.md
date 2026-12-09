@@ -11,7 +11,7 @@ The app composes the shipping URLSession transport, the shared repository and th
 | FlightData | Build and decode CKAN requests, skip unusable rows and isolate shared cache state in an actor |
 | FlightPresentation | Manage user intents, task lifetime, localization and observable main-actor state |
 
-The repository has separate first-page and continuation ports. Both accept the same test doubles and production adapter through their public contracts. PageChange owns the decision to append or replace. Only the CKAN adapter knows how to encode exact service filters and word-prefix searches.
+The first-page use case calls `FlightRepository`. The continuation calls `FlightPaging`. In production, `RecentBoard` implements both ports and decides whether to append a page or replace the list. `LoadNextFlights` applies that `PageChange` to the visible page. `CKANBoard` reads the publication and filters its rows locally for both exact services and word prefixes.
 
 ## Board semantics
 
@@ -53,7 +53,7 @@ Editing Madrid to Rome cancels the in-flight Madrid request. After the debounce,
 
 ### Loading the next page
 
-This sequence follows a whole-board or exact-service continuation with a current cursor. The adapter checks the fingerprint before fetching rows again. The repository compares the previously delivered rows and total to decide whether to append or restart at page one. Keyword searches page through their cached publication.
+This sequence follows the first request for a new offset in a whole-board or exact-service search with a current cursor. The adapter checks the fingerprint before fetching rows again. The repository compares the previously delivered rows and total to decide whether to append or restart at page one. Revisiting a delivered offset uses the cached page. Keyword searches page through their cached publication.
 
 ![A live continuation checks the publisher fingerprint. An unchanged prefix with a stable or larger total permits an append. A changed prefix or a smaller total replaces the list.](pagination.svg)
 
