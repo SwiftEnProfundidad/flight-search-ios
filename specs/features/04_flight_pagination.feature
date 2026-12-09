@@ -68,6 +68,12 @@ Feature: Browse the rest of a board
     Then the board reloads from the beginning even if the offset and returned rows still fit
     And only flights from the refreshed board remain visible
 
+  @edge_case @FS56 @testContinuationRechecksEarlierFlightsWhenTheTotalIsStableOrGrows
+  Scenario: Replace an earlier flight while more flights arrive
+    Given I have loaded the first page of a board
+    When an earlier flight disappears and new flights keep the total stable or increase it
+    Then loading more refreshes the list and I can browse every flight on the updated board
+
   @edge_case @FS57 @testConflictingContinuationsInvalidatePreviouslyIssuedCursors
   Scenario: Two readers receive different flights for the same page
     Given one reader has already received a cursor for a later page
@@ -80,7 +86,7 @@ Feature: Browse the rest of a board
     When I load several more pages within three minutes
     Then each page reuses the filtered flights and the next search after expiry reads a fresh board
 
-  @edge_case @FS61 @testDeepContinuationComparesEveryPreviouslyAcceptedPageInOrder
+  @edge_case @FS61 @testRefreshedStatusAndTerminalReplacePreviouslyVisibleDetails @testDeepContinuationComparesEveryPreviouslyAcceptedPageInOrder
   Scenario: An earlier flight receives a new status or terminal
     Given I have seen a flight on the first page
     When loading more reads a new status or terminal for that same operation
@@ -92,3 +98,10 @@ Feature: Browse the rest of a board
     When I open it again and request a later offset
     Then the next page comes from the latest successful open even if overlapping requests finish out of order
     And an unsuccessful open preserves the last usable edition
+
+  @edge_case @FS64 @testStableBoardTransfersEachFlightOnlyOnce @testLiveContinuationChecksEarlierDetailsWithAFingerprint
+  Scenario: Browse every page of a live board
+    Given the board has more flights than fit on one page
+    When I browse the stable board to its end or the publisher changes an earlier flight
+    Then paging a stable publication transfers each flight only once
+    And a changed earlier flight is refreshed before later rows join the list

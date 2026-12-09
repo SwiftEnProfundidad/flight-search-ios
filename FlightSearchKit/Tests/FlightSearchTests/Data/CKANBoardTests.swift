@@ -54,6 +54,37 @@ final class CKANBoardTests: XCTestCase {
         XCTAssertEqual(calls.count, 2)
     }
 
+    func testStableBoardTransfersEachFlightOnlyOnce() async throws {
+        let source = EditionPublisher(Array(1...151))
+        let board = makeSUT(feed: makeSUT(publisher: source, pageSize: 10))
+        let term = SearchTerm.prefixes(["tlv"])
+        var page = try await board.first(for: term)
+        while let cursor = page.next { page = page.applying(try await board.more(cursor)) }
+        XCTAssertEqual(Set(page.flights.map(\.service)), Set((1...151).map { "IB\($0)" }))
+        let traffic = await source.transferred
+        let checks = await source.revisionsRead
+        XCTAssertEqual(traffic, 151)
+        XCTAssertGreaterThan(checks, 0)
+    }
+
+    func testLiveContinuationChecksEarlierDetailsWithAFingerprint() async throws {
+        let source = EditionPublisher(Array(1...7))
+        let board = makeSUT(feed: makeSUT(publisher: source, pageSize: 2))
+        let term = SearchTerm.prefixes(["tlv"])
+        let first = try await board.first(for: term)
+        let second = first.applying(try await board.more(XCTUnwrap(first.next)))
+        await source.publish(Array(1...7), landed: true)
+        let change = try await board.more(XCTUnwrap(second.next))
+        let current = try await board.first(for: term)
+        XCTAssertEqual(change, .replace(current))
+        XCTAssertEqual(current.flights.first?.status, "LANDED")
+        let oldCursor = try XCTUnwrap(first.next)
+        let old = try await board.more(oldCursor)
+        XCTAssertEqual(old, .replace(current))
+        let checks = await source.revisionsRead
+        XCTAssertGreaterThan(checks, 0)
+    }
+
     func testDirectPrefixesUseTheSameSpellingForLookupAndMatching() async throws {
         let publisher = ReviewPublisher(numbers: [1, 2, 3])
         let feed = makeSUT(publisher: publisher)
@@ -118,6 +149,21 @@ final class CKANBoardTests: XCTestCase {
         XCTAssertTrue(cleared.flights.isEmpty)
     }
 
+    func testRefreshedStatusAndTerminalReplacePreviouslyVisibleDetails() async throws {
+        for (field, value) in [("CHRMINE", "LANDED"), ("CHTERM", "4")] {
+            let publisher = ReviewPublisher(numbers: [1, 2, 3])
+            let board = makeSUT(feed: makeSUT(publisher: publisher, pageSize: 2))
+            let term = SearchTerm.prefixes(["tlv"])
+            let initial = try await board.first(for: term)
+            await publisher.updateFirst(field, to: value)
+            let change = try await board.more(XCTUnwrap(initial.next))
+            let cached = try await board.first(for: term)
+            XCTAssertEqual(change, .replace(cached))
+            let flight = try XCTUnwrap(cached.flights.first)
+            XCTAssertEqual(field == "CHTERM" ? flight.terminal : flight.status, value)
+        }
+    }
+
     func testRejectsInconsistentPublisherCountBeforeFiltering() async throws {
         let publisher = ReviewPublisher(numbers: Array(1...51), totalOnExpandedRead: 49)
         let board = makeSUT(feed: makeSUT(publisher: publisher))
@@ -147,6 +193,24 @@ final class CKANBoardTests: XCTestCase {
             let batch = try await makeSUT(body: body).read(.prefixes(words), offset: 0)
             XCTAssertEqual(batch.flights.map(\.service), expected, words.description)
             XCTAssertEqual(batch.total, expected.count, words.description)
+        }
+    }
+
+    func testContinuationRechecksEarlierFlightsWhenTheTotalIsStableOrGrows() async throws {
+        for extra in [0, 1] {
+            let source = EditionPublisher(Array(100...150))
+            let sut = makeSUT(feed: makeSUT(publisher: source))
+            let first = try await sut.first(for: .prefixes(["tlv"]))
+            await source.publish(Array(101...(151 + extra)))
+            let changed = try await sut.more(XCTUnwrap(first.next))
+            let fresh = first.applying(changed)
+            XCTAssertEqual(fresh.flights.count, 50)
+            XCTAssertFalse(fresh.flights.contains { $0.service == "IB100" })
+            XCTAssertTrue(fresh.flights.contains { $0.service == "IB150" })
+            let cached = try await sut.first(for: .prefixes(["tlv"]))
+            XCTAssertEqual(cached, fresh)
+            let end = try await sut.more(XCTUnwrap(fresh.next))
+            XCTAssertEqual(fresh.applying(end).flights.map(\.service), (101...(151 + extra)).map { "IB\($0)" })
         }
     }
 

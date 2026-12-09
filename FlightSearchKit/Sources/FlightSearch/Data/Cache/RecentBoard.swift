@@ -12,7 +12,8 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         let edition: UUID
         let first: FlightPage
         let firstFlights: [FlightOperation]
-        let anchor: BoardBatch
+        var anchor: BoardBatch
+        var deliveredEnd: Int
         var reportedTotal: Int
         var pages: [Int: SavedPage] = [:]
 
@@ -21,6 +22,7 @@ public actor RecentBoard: FlightRepository, FlightPaging {
             self.first = first
             firstFlights = batch.flights
             anchor = batch
+            deliveredEnd = batch.received
             reportedTotal = first.total
         }
 
@@ -75,15 +77,34 @@ public actor RecentBoard: FlightRepository, FlightPaging {
         guard let entry = validEntry(for: term), entry.edition == cursor.edition else {
             return .replace(try await first(for: term))
         }
+        guard cursor.offset >= 0 else { throw URLError(.badURL) }
+        if let snapshot = entry.anchor.snapshot, !snapshot.checksForChanges {
+            let batch = snapshot.batch(at: cursor.offset)
+            return .append(batch.page(for: term, offset: cursor.offset, edition: entry.edition))
+        }
         if let cached = entry.pages[cursor.offset] { return .append(cached.page) }
         let request = nextSequence()
-        let batch = try await fetch(term, offset: cursor.offset, continuing: entry.anchor)
+        let anchor = entry.anchor
+        let batch = try await fetch(term, offset: cursor.offset, continuing: anchor)
         guard let current = validEntry(for: term), current.edition == cursor.edition else {
             return .replace(try await first(for: term))
         }
         let latest = current.pages[cursor.offset]
+        if current.anchor.snapshot?.revision != anchor.snapshot?.revision { return try await more(cursor) }
         if let latest, latest.sequence > request { return .append(latest.page) }
         let page = batch.page(for: term, offset: cursor.offset, edition: cursor.edition)
+        if let previous = anchor.snapshot, let fresh = batch.snapshot, fresh.revision != previous.revision {
+            let end = max(cursor.offset, current.deliveredEnd)
+            if fresh.rows.count < previous.rows.count || !previous.rows.prefix(end).elementsEqual(fresh.rows.prefix(end)) {
+                let edition = UUID()
+                let first = fresh.batch(at: 0)
+                let replacement = first.page(for: term, offset: 0, edition: edition)
+                entries.insert(Entry(edition: edition, first: replacement, batch: first), for: term, until: now() + lifetime)
+                firstReaders[term]?.lastSuccess = request
+                return .replace(replacement)
+            }
+            current.anchor = fresh.batch(at: 0)
+        }
         let conflictingPage = latest.map { $0.orderedFlights != batch.flights || $0.page.next != page.next } ?? false
         if batch.total < current.reportedTotal || batch.total < cursor.offset + batch.received ||
             current.prefixChanged(in: batch, before: cursor.offset) || conflictingPage {
@@ -91,6 +112,7 @@ public actor RecentBoard: FlightRepository, FlightPaging {
             return .replace(try await first(for: term))
         }
         current.reportedTotal = batch.total
+        current.deliveredEnd = max(current.deliveredEnd, cursor.offset + batch.received)
         current.pages[cursor.offset] = SavedPage(sequence: request, page: page, orderedFlights: batch.flights)
         return .append(page)
     }
